@@ -1,0 +1,5 @@
+• Prayer times fixed (local time), 13 methods, Hanafi Asr, adjustments
+• Adhan notifications scheduled 7 days ahead
+• Quran: real surah loading, audio recitation, bookmarks, juz
+• 78 sourced azkar, 99 names of Allah
+• More accurate Qibla, adjustable Hijri calendar

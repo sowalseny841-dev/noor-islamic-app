@@ -12,65 +12,47 @@ Prayer Times, Quran, Dhikr, Tasbih & Islamic Calendar — نور
 
 ## Full Description (max 4000 characters)
 ```
-🌙 Noor (نور) — Your Complete Islamic Companion
+Noor (نور) is your daily Islamic companion: reliable prayer times, recited Quran, sourced azkar, tasbih and Qibla. The app interface is in French.
 
-Noor is the most comprehensive Islamic app for Muslim communities worldwide. Built with care and love for the Ummah, it brings together all essential features for your daily Islamic practice.
-
-🕌 PRAYER TIMES & AZAN
-• Precise prayer times based on your GPS location
-• 15+ calculation methods (Muslim World League, Egyptian, Karachi, ISNA, Dubai...)
-• Customizable Azan notifications with authentic adhan sounds
-• Full-screen Azan display with beautiful mosque imagery
-• Countdown to next prayer
+🕌 PRAYER TIMES
+• The 5 daily prayers from your GPS location or a city of your choice
+• 13 calculation methods: Muslim World League, UOIF, Morocco, Egypt, Umm al-Qura, Diyanet, ISNA…
+• Asr according to the majority or the Hanafi opinion
+• Per-minute adjustments to match your mosque, high-latitude rule
+• Adhan notifications scheduled for the next 7 days
+• Countdown to the next prayer
 
 📖 HOLY QURAN
-• Complete Quran in Arabic with full diacritics (harakat)
-• French & English translations verse by verse
-• Audio recitations by world-famous reciters (Mishary Alafasy, Abdul Rahman Al-Sudais...)
-• Offline download for favorite surahs
-• Bookmarks and last-read page memory
-• Browse by Surah, Juz, or page number
+• All 114 surahs in Uthmani script, with Muhammad Hamidullah's French translation
+• Verse-by-verse audio recitation: Alafasy, Abdul Basit, Al-Husary, Al-Minshawi, Al-Muaiqly, Al-Shatri, Al-Shuraim
+• Browse by surah or juz, bookmarks, resume last reading
+• Surahs you have opened stay available offline
 
-🌿 AZKAR & DUA
-• Morning and Evening Adhkar
-• Wake-up and Bedtime Dhikr
-• Post-prayer Azkar and Tashahhud Dua
-• Ruku and Sujood supplications
-• Daily progress tracking (e.g., 15/16 completed)
-• Hadith source for every dhikr
+🌿 AZKAR
+• 78 supplications: waking up, morning, evening, sleep, after prayer, opening, ruku', sujud, tashahhud
+• Arabic text, transliteration, translation and precise reference (Al-Bukhari, Muslim…)
+• Repetition counter and daily progress
 
-📿 DIGITAL TASBIH
-• Animated 3D prayer beads counter
-• 12 preset Tasbih entries with Arabic, translation & phonetics
-• Haptic feedback on each tap
-• Automatic round (lap) counter
-
-📅 ISLAMIC CALENDAR
-• Two-way Gregorian ↔ Hijri date converter
-• Islamic holidays: Ramadan, Eid al-Fitr, Eid al-Adha, Mawlid...
-• Prayer times for any selected date
-
-🧭 QIBLA COMPASS
-• Accurate compass pointing to Mecca (Al-Kaaba)
+📿 TASBIH
+• Counter with vibration, rounds and running total
+• 12 dhikr with their merits and references
 
 ✨ 99 NAMES OF ALLAH
-• All Beautiful Names with detailed meanings
-• Arabic, phonetics, and explanation
+• Arabic, transliteration and translation, with search
 
-🎨 PREMIUM DESIGN
-• Modern Islamic green theme with gold accents
-• Dark and light mode with auto-switching
-• Beautiful Arabic calligraphic fonts
-• Smooth animations and micro-interactions
-• Mosque silhouette illustrations
+🧭 QIBLA
+• Compass aligned to true north, Qibla needle and "turn left/right" guidance
+• Works offline
 
-⚙️ TECHNICAL
-• Full offline mode
-• No ads, no tracking, no data selling
-• Lightweight and fast
-• Regular updates
+📅 HIJRI CALENDAR
+• Gregorian ↔ Hijri converter with a ±2-day adjustment for your country
+• Upcoming dates: Ramadan, Eid al-Fitr, Arafah, Eid al-Adha, Ashura…
 
-JazakAllahu Khairan — May Allah reward you with goodness
+✨ ALSO
+• Light and dark mode
+• No ads, no account required
+
+بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
 ```
 
 ## Keywords

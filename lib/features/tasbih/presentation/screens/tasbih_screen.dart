@@ -121,7 +121,7 @@ class TasbihScreen extends StatelessWidget {
                   color: AppColors.textSecondaryLight),
             ),
             Obx(() => Text(
-                  'Tours: ${controller.rounds.value}',
+                  'Tour ${controller.rounds.value} · Total : ${controller.total.value}',
                   style: AppTextStyles.bodyMedium(),
                 )),
             const Spacer(),

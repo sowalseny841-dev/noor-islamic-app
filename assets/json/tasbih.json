@@ -1,4 +1,5 @@
 {
+  "note": "L'objectif affiché est un repère de comptage ; seuls les nombres cités dans la source sont issus de la Sunna.",
   "tasbih_list": [
     {
       "id": 1,
@@ -6,47 +7,47 @@
       "transliteration": "Subhanallah",
       "translation": "Gloire à Allah",
       "count": 33,
-      "benefit": "Récité 33 fois après chaque prière"
+      "benefit": "Après chaque prière : 33 fois, avec Alhamdulillah et Allahu akbar (Muslim 597)"
     },
     {
       "id": 2,
       "arabic": "الْحَمْدُ لِلَّهِ",
       "transliteration": "Alhamdulillah",
-      "translation": "Toute louange est à Allah",
+      "translation": "Louange à Allah",
       "count": 33,
-      "benefit": "Récité 33 fois après chaque prière"
+      "benefit": "« Alhamdulillah » remplit la balance (Muslim 223)"
     },
     {
       "id": 3,
       "arabic": "اللَّهُ أَكْبَرُ",
-      "transliteration": "Allahu Akbar",
+      "transliteration": "Allahu akbar",
       "translation": "Allah est le plus Grand",
       "count": 33,
-      "benefit": "Récité 33 fois après chaque prière"
+      "benefit": "Après chaque prière : 33 fois (Muslim 597)"
     },
     {
       "id": 4,
-      "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
-      "transliteration": "La ilaha illallahu wahdahu la shareeka lah",
-      "translation": "Il n'est de divinité qu'Allah, Seul sans associé",
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+      "transliteration": "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadir",
+      "translation": "Nulle divinité en dehors d'Allah, Seul, sans associé ; à Lui la royauté et la louange, et Il est capable de toute chose",
       "count": 100,
-      "benefit": "Équivaut à la libération de 10 esclaves (Al-Boukhâri)"
+      "benefit": "Cent fois par jour : équivaut à l'affranchissement de dix esclaves, cent bonnes actions inscrites, cent péchés effacés et une protection contre Satan jusqu'au soir (Al-Boukhârî 3293, Muslim 2691)"
     },
     {
       "id": 5,
       "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
-      "transliteration": "Subhanallahi wabihamdih",
-      "translation": "Gloire à Allah et louange à Lui",
+      "transliteration": "Subhanallahi wa bihamdih",
+      "translation": "Gloire et louange à Allah",
       "count": 100,
-      "benefit": "Efface les péchés même s'ils étaient aussi nombreux que l'écume de la mer (Muslim)"
+      "benefit": "Cent fois par jour : ses péchés sont effacés, fussent-ils aussi nombreux que l'écume de la mer (Al-Boukhârî 6405, Muslim 2691)"
     },
     {
       "id": 6,
-      "arabic": "سُبْحَانَ اللَّهِ الْعَظِيمِ",
-      "transliteration": "Subhanallahil-AAazim",
-      "translation": "Gloire à Allah le Très Grand",
+      "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+      "transliteration": "Subhanallahi wa bihamdih, subhanallahil-'Azim",
+      "translation": "Gloire et louange à Allah, gloire à Allah le Très Grand",
       "count": 33,
-      "benefit": "Deux paroles légères sur la langue, lourdes dans la balance (Al-Boukhâri)"
+      "benefit": "Deux paroles légères sur la langue, lourdes dans la balance, aimées du Tout Miséricordieux (Al-Boukhârî 6682, Muslim 2694)"
     },
     {
       "id": 7,
@@ -54,47 +55,47 @@
       "transliteration": "Astaghfirullaha wa atubu ilayh",
       "translation": "Je demande pardon à Allah et je me repens à Lui",
       "count": 100,
-      "benefit": "Le Prophète ﷺ le récitait 100 fois par jour"
+      "benefit": "Le Prophète ﷺ se repentait à Allah cent fois par jour (Muslim 2702 ; Al-Boukhârî 6307)"
     },
     {
       "id": 8,
       "arabic": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
       "transliteration": "La hawla wa la quwwata illa billah",
-      "translation": "Il n'y a de force et de puissance qu'en Allah",
+      "translation": "Il n'y a de force ni de puissance qu'en Allah",
       "count": 33,
-      "benefit": "Un trésor parmi les trésors du Paradis (Al-Boukhâri)"
+      "benefit": "Un trésor parmi les trésors du Paradis (Al-Boukhârî 4205, Muslim 2704)"
     },
     {
       "id": 9,
       "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",
-      "transliteration": "Allahumma salli AAala Muhammad",
-      "translation": "Ô Allah, envoie Tes bénédictions sur Muhammad",
+      "transliteration": "Allahumma salli 'ala Muhammad",
+      "translation": "Ô Allah, prie sur Muhammad",
       "count": 10,
-      "benefit": "Allah lui envoie 10 bénédictions en retour (Muslim)"
+      "benefit": "Qui prie sur le Prophète ﷺ une fois, Allah prie sur lui dix fois (Muslim 408)"
     },
     {
       "id": 10,
-      "arabic": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
-      "transliteration": "Bismillahir-rahmanir-rahim",
-      "translation": "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux",
-      "count": 21,
-      "benefit": "À réciter avant toute action importante"
+      "arabic": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",
+      "transliteration": "Subhanallah, walhamdulillah, wa la ilaha illallah, wallahu akbar",
+      "translation": "Gloire à Allah, louange à Allah, nulle divinité en dehors d'Allah, Allah est le plus Grand",
+      "count": 33,
+      "benefit": "Les paroles les plus aimées d'Allah (Muslim 2137)"
     },
     {
       "id": 11,
       "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
-      "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina AAadhaban-nar",
-      "translation": "Notre Seigneur, accorde-nous une belle récompense en ce monde et une belle récompense dans l'au-delà, et préserve-nous du châtiment du Feu.",
-      "count": 3,
-      "benefit": "La dua la plus complète (Al-Boukhâri)"
+      "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar",
+      "translation": "Seigneur, accorde-nous une belle part ici-bas et une belle part dans l'au-delà, et protège-nous du châtiment du Feu",
+      "count": 10,
+      "benefit": "L'invocation que le Prophète ﷺ faisait le plus souvent (Al-Boukhârî 6389 ; Coran 2:201)"
     },
     {
       "id": 12,
       "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
-      "transliteration": "Hasbunallahu wa niAAmal-wakil",
-      "translation": "Allah nous suffit, et quel excellent garant !",
-      "count": 7,
-      "benefit": "Prononcé par Ibrahim ﷺ quand il fut jeté dans le feu"
+      "transliteration": "Hasbunallahu wa ni'mal-wakil",
+      "translation": "Allah nous suffit, Il est notre meilleur garant",
+      "count": 33,
+      "benefit": "Parole d'Ibrahim ﷺ jeté dans le feu, et de Muhammad ﷺ face au danger (Al-Boukhârî 4563 ; Coran 3:173)"
     }
   ]
 }

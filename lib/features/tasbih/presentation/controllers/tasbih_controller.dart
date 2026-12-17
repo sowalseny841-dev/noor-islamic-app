@@ -35,6 +35,7 @@ class TasbihController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    total.value = _storage.tasbihCount;
     _loadTasbih();
   }
 
@@ -65,14 +66,23 @@ class TasbihController extends GetxController {
 
   int get targetCount => currentTasbih?.targetCount ?? 33;
 
+  /// Total cumulé de toutes les sessions (enregistré).
+  final RxInt total = 0.obs;
+
   void increment() {
-    HapticFeedback.lightImpact();
-    if (count.value < targetCount) {
-      count.value++;
-    } else {
-      count.value = 0;
+    if (count.value >= targetCount) {
+      // Le tap qui suit un tour terminé compte comme le premier du tour suivant.
+      count.value = 1;
       rounds.value++;
-      HapticFeedback.mediumImpact();
+    } else {
+      count.value++;
+    }
+    total.value++;
+    _storage.setTasbihCount(total.value);
+    if (count.value == targetCount) {
+      HapticFeedback.heavyImpact();
+    } else {
+      HapticFeedback.selectionClick();
     }
   }
 

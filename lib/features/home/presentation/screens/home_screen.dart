@@ -3,12 +3,14 @@ import 'package:get/get.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/constants/daily_verses.dart';
 import '../../../../core/utils/hijri_utils.dart';
 import '../../../../shared/services/storage_service.dart';
 import '../../../prayer/presentation/controllers/prayer_controller.dart';
 import '../../../azkar/presentation/screens/azkar_list_screen.dart';
 import '../../../quran/presentation/screens/quran_screen.dart';
 import '../../../tasbih/presentation/screens/tasbih_screen.dart';
+import '../../../names/presentation/screens/names_of_allah_screen.dart';
 import '../../../calendar/presentation/screens/calendar_screen.dart';
 import '../../../settings/presentation/screens/qibla_screen.dart';
 
@@ -205,16 +207,10 @@ class HomeScreen extends StatelessWidget {
           () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TasbihScreen()))),
       _Feature('Qibla', 'القبلة', '🧭', const Color(0xFF386641),
           () => Navigator.push(context, MaterialPageRoute(builder: (_) => const QiblaScreen()))),
-      _Feature('Mosquée', 'المسجد', '🕌', const Color(0xFF4A7C59),
-          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const _ComingSoonPage(title: 'Mosquée', nameAr: 'المسجد', emoji: '🕌')))),
       _Feature('Calendrier', 'التقويم', '📅', const Color(0xFF357A38),
           () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CalendarScreen()))),
-      _Feature('Dua', 'الدعاء', '🤲', const Color(0xFF5C8D4A),
-          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const _ComingSoonPage(title: 'Dua', nameAr: 'الدعاء', emoji: '🤲')))),
-      _Feature('Galerie', 'معرض', '🖼️', const Color(0xFF2F6F4E),
-          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const _ComingSoonPage(title: 'Galerie', nameAr: 'معرض', emoji: '🖼️')))),
       _Feature('99 Noms', 'أسماء الله', '✨', const Color(0xFF1E5631),
-          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const _ComingSoonPage(title: '99 Noms', nameAr: 'أسماء الله', emoji: '✨')))),
+          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NamesOfAllahScreen()))),
     ];
 
     return Column(
@@ -244,6 +240,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildDailyVerse() {
+    final verse = DailyVerses.forDate(DateTime.now());
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -279,21 +276,21 @@ class HomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+            verse.arabic,
             style: AppTextStyles.arabicMedium(color: AppColors.white)
                 .copyWith(fontSize: 24),
             textDirection: TextDirection.rtl,
           ),
           const SizedBox(height: 8),
           Text(
-            '"En vérité, avec la difficulté vient la facilité."',
+            '« ${verse.translation} »',
             style: AppTextStyles.bodyMedium(
                 color: AppColors.white.withOpacity(0.85)),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4),
           Text(
-            '— Sourate Al-Inshirah (94:6)',
+            '— ${verse.reference}',
             style: AppTextStyles.caption(color: AppColors.goldLight),
           ),
         ],
@@ -350,66 +347,6 @@ class _FeatureTile extends StatelessWidget {
                 color: Colors.white,
               ),
               textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ComingSoonPage extends StatelessWidget {
-  final String title;
-  final String nameAr;
-  final String emoji;
-
-  const _ComingSoonPage({
-    required this.title,
-    required this.nameAr,
-    required this.emoji,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Scaffold(
-      backgroundColor: isDark ? AppColors.backgroundDark : const Color(0xFFFFFBF0),
-      appBar: AppBar(
-        backgroundColor: isDark ? AppColors.surfaceDark : const Color(0xFFFFFBF0),
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: isDark ? AppColors.white : AppColors.textPrimaryLight,
-              size: 20),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          title,
-          style: AppTextStyles.heading3(
-              color: isDark ? AppColors.white : AppColors.textPrimaryLight),
-        ),
-        centerTitle: true,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(emoji, style: const TextStyle(fontSize: 64)),
-            const SizedBox(height: 16),
-            Text(nameAr,
-                style: AppTextStyles.arabicLarge(color: AppColors.primary)),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
-              ),
-              child: Text(
-                'Bientôt disponible',
-                style: AppTextStyles.bodyMedium(color: AppColors.primary),
-              ),
             ),
           ],
         ),

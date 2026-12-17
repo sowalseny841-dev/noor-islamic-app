@@ -1,19 +1,599 @@
 {
+  "source": "« Allah a quatre-vingt-dix-neuf noms ; quiconque les dénombre entre au Paradis » (Al-Boukhârî 2736, Muslim 2677). L'énumération ci-dessous est celle rapportée par At-Tirmidhî (3507), dont l'authenticité de la liste est discutée par les savants.",
   "names": [
-    {"number": 1, "arabic": "الله", "transliteration": "Allah", "translation": "Le Nom Suprême", "meaning": "L'Être divin, Dieu"},
-    {"number": 2, "arabic": "الرَّحْمَن", "transliteration": "Ar-Rahman", "translation": "Le Tout Miséricordieux", "meaning": "Celui dont la miséricorde embrasse toute chose"},
-    {"number": 3, "arabic": "الرَّحِيم", "transliteration": "Ar-Rahim", "translation": "Le Très Miséricordieux", "meaning": "Celui dont la miséricorde spéciale est pour les croyants"},
-    {"number": 4, "arabic": "الْمَلِك", "transliteration": "Al-Malik", "translation": "Le Roi", "meaning": "Le Souverain absolu"},
-    {"number": 5, "arabic": "الْقُدُّوس", "transliteration": "Al-Quddus", "translation": "Le Très Saint", "meaning": "Le Pur, exempt de toute imperfection"},
-    {"number": 6, "arabic": "السَّلَام", "transliteration": "As-Salam", "translation": "La Paix", "meaning": "La Source de paix et de sécurité"},
-    {"number": 7, "arabic": "الْمُؤْمِن", "transliteration": "Al-Mu'min", "translation": "Le Gardien de la Foi", "meaning": "Celui qui accorde la sécurité"},
-    {"number": 8, "arabic": "الْمُهَيْمِن", "transliteration": "Al-Muhaimin", "translation": "Le Protecteur", "meaning": "Le Dominateur, le Gardien"},
-    {"number": 9, "arabic": "الْعَزِيز", "transliteration": "Al-Aziz", "translation": "Le Tout Puissant", "meaning": "L'Invincible, le Majestueux"},
-    {"number": 10, "arabic": "الْجَبَّار", "transliteration": "Al-Jabbar", "translation": "L'Irrésistible", "meaning": "Celui qui répare et redresse"},
-    {"number": 11, "arabic": "الْمُتَكَبِّر", "transliteration": "Al-Mutakabbir", "translation": "Le Suprêmement Grand", "meaning": "Celui qui possède toute la grandeur"},
-    {"number": 12, "arabic": "الْخَالِق", "transliteration": "Al-Khaliq", "translation": "Le Créateur", "meaning": "Celui qui crée de rien"},
-    {"number": 13, "arabic": "الْبَارِئ", "transliteration": "Al-Bari'", "translation": "L'Évoluteur", "meaning": "Celui qui donne à chaque créature sa forme propre"},
-    {"number": 14, "arabic": "الْمُصَوِّر", "transliteration": "Al-Musawwir", "translation": "Le Façonneur", "meaning": "Celui qui donne forme et apparence"},
-    {"number": 15, "arabic": "الْغَفَّار", "transliteration": "Al-Ghaffar", "translation": "Le Grand Pardonneur", "meaning": "Celui qui pardonne encore et encore"}
+    {
+      "number": 1,
+      "arabic": "الرَّحْمَٰنُ",
+      "transliteration": "Ar-Rahman",
+      "translation": "Le Tout Miséricordieux"
+    },
+    {
+      "number": 2,
+      "arabic": "الرَّحِيمُ",
+      "transliteration": "Ar-Rahim",
+      "translation": "Le Très Miséricordieux"
+    },
+    {
+      "number": 3,
+      "arabic": "الْمَلِكُ",
+      "transliteration": "Al-Malik",
+      "translation": "Le Souverain"
+    },
+    {
+      "number": 4,
+      "arabic": "الْقُدُّوسُ",
+      "transliteration": "Al-Quddus",
+      "translation": "Le Saint, exempt de tout défaut"
+    },
+    {
+      "number": 5,
+      "arabic": "السَّلَامُ",
+      "transliteration": "As-Salam",
+      "translation": "La Paix, Celui qui préserve"
+    },
+    {
+      "number": 6,
+      "arabic": "الْمُؤْمِنُ",
+      "transliteration": "Al-Mu'min",
+      "translation": "Celui qui accorde la sécurité"
+    },
+    {
+      "number": 7,
+      "arabic": "الْمُهَيْمِنُ",
+      "transliteration": "Al-Muhaymin",
+      "translation": "Celui qui veille sur tout"
+    },
+    {
+      "number": 8,
+      "arabic": "الْعَزِيزُ",
+      "transliteration": "Al-'Aziz",
+      "translation": "Le Tout-Puissant, l'Invincible"
+    },
+    {
+      "number": 9,
+      "arabic": "الْجَبَّارُ",
+      "transliteration": "Al-Jabbar",
+      "translation": "Le Contraignant, Celui qui répare"
+    },
+    {
+      "number": 10,
+      "arabic": "الْمُتَكَبِّرُ",
+      "transliteration": "Al-Mutakabbir",
+      "translation": "Le Suprême en grandeur"
+    },
+    {
+      "number": 11,
+      "arabic": "الْخَالِقُ",
+      "transliteration": "Al-Khaliq",
+      "translation": "Le Créateur"
+    },
+    {
+      "number": 12,
+      "arabic": "الْبَارِئُ",
+      "transliteration": "Al-Bari'",
+      "translation": "Celui qui donne l'existence"
+    },
+    {
+      "number": 13,
+      "arabic": "الْمُصَوِّرُ",
+      "transliteration": "Al-Musawwir",
+      "translation": "Celui qui donne forme"
+    },
+    {
+      "number": 14,
+      "arabic": "الْغَفَّارُ",
+      "transliteration": "Al-Ghaffar",
+      "translation": "Celui qui pardonne sans cesse"
+    },
+    {
+      "number": 15,
+      "arabic": "الْقَهَّارُ",
+      "transliteration": "Al-Qahhar",
+      "translation": "Le Dominateur suprême"
+    },
+    {
+      "number": 16,
+      "arabic": "الْوَهَّابُ",
+      "transliteration": "Al-Wahhab",
+      "translation": "Le Donateur généreux"
+    },
+    {
+      "number": 17,
+      "arabic": "الرَّزَّاقُ",
+      "transliteration": "Ar-Razzaq",
+      "translation": "Le Pourvoyeur"
+    },
+    {
+      "number": 18,
+      "arabic": "الْفَتَّاحُ",
+      "transliteration": "Al-Fattah",
+      "translation": "Celui qui ouvre, le Juge"
+    },
+    {
+      "number": 19,
+      "arabic": "الْعَلِيمُ",
+      "transliteration": "Al-'Alim",
+      "translation": "L'Omniscient"
+    },
+    {
+      "number": 20,
+      "arabic": "الْقَابِضُ",
+      "transliteration": "Al-Qabid",
+      "translation": "Celui qui restreint"
+    },
+    {
+      "number": 21,
+      "arabic": "الْبَاسِطُ",
+      "transliteration": "Al-Basit",
+      "translation": "Celui qui étend ses dons"
+    },
+    {
+      "number": 22,
+      "arabic": "الْخَافِضُ",
+      "transliteration": "Al-Khafid",
+      "translation": "Celui qui abaisse"
+    },
+    {
+      "number": 23,
+      "arabic": "الرَّافِعُ",
+      "transliteration": "Ar-Rafi'",
+      "translation": "Celui qui élève"
+    },
+    {
+      "number": 24,
+      "arabic": "الْمُعِزُّ",
+      "transliteration": "Al-Mu'izz",
+      "translation": "Celui qui donne la gloire"
+    },
+    {
+      "number": 25,
+      "arabic": "الْمُذِلُّ",
+      "transliteration": "Al-Mudhill",
+      "translation": "Celui qui humilie"
+    },
+    {
+      "number": 26,
+      "arabic": "السَّمِيعُ",
+      "transliteration": "As-Sami'",
+      "translation": "Celui qui entend tout"
+    },
+    {
+      "number": 27,
+      "arabic": "الْبَصِيرُ",
+      "transliteration": "Al-Basir",
+      "translation": "Celui qui voit tout"
+    },
+    {
+      "number": 28,
+      "arabic": "الْحَكَمُ",
+      "transliteration": "Al-Hakam",
+      "translation": "Le Juge"
+    },
+    {
+      "number": 29,
+      "arabic": "الْعَدْلُ",
+      "transliteration": "Al-'Adl",
+      "translation": "Le Juste"
+    },
+    {
+      "number": 30,
+      "arabic": "اللَّطِيفُ",
+      "transliteration": "Al-Latif",
+      "translation": "Le Subtil, le Bienveillant"
+    },
+    {
+      "number": 31,
+      "arabic": "الْخَبِيرُ",
+      "transliteration": "Al-Khabir",
+      "translation": "Le Parfaitement Informé"
+    },
+    {
+      "number": 32,
+      "arabic": "الْحَلِيمُ",
+      "transliteration": "Al-Halim",
+      "translation": "Le Longanime"
+    },
+    {
+      "number": 33,
+      "arabic": "الْعَظِيمُ",
+      "transliteration": "Al-'Azim",
+      "translation": "L'Immense"
+    },
+    {
+      "number": 34,
+      "arabic": "الْغَفُورُ",
+      "transliteration": "Al-Ghafur",
+      "translation": "Le Pardonneur"
+    },
+    {
+      "number": 35,
+      "arabic": "الشَّكُورُ",
+      "transliteration": "Ash-Shakur",
+      "translation": "Le Reconnaissant"
+    },
+    {
+      "number": 36,
+      "arabic": "الْعَلِيُّ",
+      "transliteration": "Al-'Aliyy",
+      "translation": "Le Très Haut"
+    },
+    {
+      "number": 37,
+      "arabic": "الْكَبِيرُ",
+      "transliteration": "Al-Kabir",
+      "translation": "Le Très Grand"
+    },
+    {
+      "number": 38,
+      "arabic": "الْحَفِيظُ",
+      "transliteration": "Al-Hafiz",
+      "translation": "Le Gardien"
+    },
+    {
+      "number": 39,
+      "arabic": "الْمُقِيتُ",
+      "transliteration": "Al-Muqit",
+      "translation": "Le Nourricier"
+    },
+    {
+      "number": 40,
+      "arabic": "الْحَسِيبُ",
+      "transliteration": "Al-Hasib",
+      "translation": "Celui qui suffit, qui tient compte"
+    },
+    {
+      "number": 41,
+      "arabic": "الْجَلِيلُ",
+      "transliteration": "Al-Jalil",
+      "translation": "Le Majestueux"
+    },
+    {
+      "number": 42,
+      "arabic": "الْكَرِيمُ",
+      "transliteration": "Al-Karim",
+      "translation": "Le Généreux"
+    },
+    {
+      "number": 43,
+      "arabic": "الرَّقِيبُ",
+      "transliteration": "Ar-Raqib",
+      "translation": "L'Observateur vigilant"
+    },
+    {
+      "number": 44,
+      "arabic": "الْمُجِيبُ",
+      "transliteration": "Al-Mujib",
+      "translation": "Celui qui exauce"
+    },
+    {
+      "number": 45,
+      "arabic": "الْوَاسِعُ",
+      "transliteration": "Al-Wasi'",
+      "translation": "Le Vaste, dont les dons sont immenses"
+    },
+    {
+      "number": 46,
+      "arabic": "الْحَكِيمُ",
+      "transliteration": "Al-Hakim",
+      "translation": "Le Sage"
+    },
+    {
+      "number": 47,
+      "arabic": "الْوَدُودُ",
+      "transliteration": "Al-Wadud",
+      "translation": "Le Bien-Aimant"
+    },
+    {
+      "number": 48,
+      "arabic": "الْمَجِيدُ",
+      "transliteration": "Al-Majid",
+      "translation": "Le Glorieux"
+    },
+    {
+      "number": 49,
+      "arabic": "الْبَاعِثُ",
+      "transliteration": "Al-Ba'ith",
+      "translation": "Celui qui ressuscite"
+    },
+    {
+      "number": 50,
+      "arabic": "الشَّهِيدُ",
+      "transliteration": "Ash-Shahid",
+      "translation": "Le Témoin"
+    },
+    {
+      "number": 51,
+      "arabic": "الْحَقُّ",
+      "transliteration": "Al-Haqq",
+      "translation": "La Vérité"
+    },
+    {
+      "number": 52,
+      "arabic": "الْوَكِيلُ",
+      "transliteration": "Al-Wakil",
+      "translation": "Le Garant, à qui l'on s'en remet"
+    },
+    {
+      "number": 53,
+      "arabic": "الْقَوِيُّ",
+      "transliteration": "Al-Qawiyy",
+      "translation": "Le Fort"
+    },
+    {
+      "number": 54,
+      "arabic": "الْمَتِينُ",
+      "transliteration": "Al-Matin",
+      "translation": "L'Inébranlable"
+    },
+    {
+      "number": 55,
+      "arabic": "الْوَلِيُّ",
+      "transliteration": "Al-Waliyy",
+      "translation": "Le Protecteur, l'Allié"
+    },
+    {
+      "number": 56,
+      "arabic": "الْحَمِيدُ",
+      "transliteration": "Al-Hamid",
+      "translation": "Le Digne de louange"
+    },
+    {
+      "number": 57,
+      "arabic": "الْمُحْصِي",
+      "transliteration": "Al-Muhsi",
+      "translation": "Celui qui dénombre tout"
+    },
+    {
+      "number": 58,
+      "arabic": "الْمُبْدِئُ",
+      "transliteration": "Al-Mubdi'",
+      "translation": "Celui qui commence la création"
+    },
+    {
+      "number": 59,
+      "arabic": "الْمُعِيدُ",
+      "transliteration": "Al-Mu'id",
+      "translation": "Celui qui la recommence"
+    },
+    {
+      "number": 60,
+      "arabic": "الْمُحْيِي",
+      "transliteration": "Al-Muhyi",
+      "translation": "Celui qui donne la vie"
+    },
+    {
+      "number": 61,
+      "arabic": "الْمُمِيتُ",
+      "transliteration": "Al-Mumit",
+      "translation": "Celui qui donne la mort"
+    },
+    {
+      "number": 62,
+      "arabic": "الْحَيُّ",
+      "transliteration": "Al-Hayy",
+      "translation": "Le Vivant"
+    },
+    {
+      "number": 63,
+      "arabic": "الْقَيُّومُ",
+      "transliteration": "Al-Qayyum",
+      "translation": "Celui qui subsiste par Lui-même"
+    },
+    {
+      "number": 64,
+      "arabic": "الْوَاجِدُ",
+      "transliteration": "Al-Wajid",
+      "translation": "Celui à qui rien ne manque"
+    },
+    {
+      "number": 65,
+      "arabic": "الْمَاجِدُ",
+      "transliteration": "Al-Majid",
+      "translation": "L'Illustre"
+    },
+    {
+      "number": 66,
+      "arabic": "الْوَاحِدُ",
+      "transliteration": "Al-Wahid",
+      "translation": "L'Unique"
+    },
+    {
+      "number": 67,
+      "arabic": "الْأَحَدُ",
+      "transliteration": "Al-Ahad",
+      "translation": "L'Un"
+    },
+    {
+      "number": 68,
+      "arabic": "الصَّمَدُ",
+      "transliteration": "As-Samad",
+      "translation": "Le Seul imploré, l'Absolu"
+    },
+    {
+      "number": 69,
+      "arabic": "الْقَادِرُ",
+      "transliteration": "Al-Qadir",
+      "translation": "Le Capable"
+    },
+    {
+      "number": 70,
+      "arabic": "الْمُقْتَدِرُ",
+      "transliteration": "Al-Muqtadir",
+      "translation": "Le Tout-Capable"
+    },
+    {
+      "number": 71,
+      "arabic": "الْمُقَدِّمُ",
+      "transliteration": "Al-Muqaddim",
+      "translation": "Celui qui fait avancer"
+    },
+    {
+      "number": 72,
+      "arabic": "الْمُؤَخِّرُ",
+      "transliteration": "Al-Mu'akhkhir",
+      "translation": "Celui qui fait reculer"
+    },
+    {
+      "number": 73,
+      "arabic": "الْأَوَّلُ",
+      "transliteration": "Al-Awwal",
+      "translation": "Le Premier, sans commencement"
+    },
+    {
+      "number": 74,
+      "arabic": "الْآخِرُ",
+      "transliteration": "Al-Akhir",
+      "translation": "Le Dernier, sans fin"
+    },
+    {
+      "number": 75,
+      "arabic": "الظَّاهِرُ",
+      "transliteration": "Az-Zahir",
+      "translation": "L'Apparent, au-dessus de tout"
+    },
+    {
+      "number": 76,
+      "arabic": "الْبَاطِنُ",
+      "transliteration": "Al-Batin",
+      "translation": "Le Caché, le plus proche"
+    },
+    {
+      "number": 77,
+      "arabic": "الْوَالِي",
+      "transliteration": "Al-Wali",
+      "translation": "Le Maître qui gouverne"
+    },
+    {
+      "number": 78,
+      "arabic": "الْمُتَعَالِي",
+      "transliteration": "Al-Muta'ali",
+      "translation": "Le Sublime"
+    },
+    {
+      "number": 79,
+      "arabic": "الْبَرُّ",
+      "transliteration": "Al-Barr",
+      "translation": "Le Bienfaisant"
+    },
+    {
+      "number": 80,
+      "arabic": "التَّوَّابُ",
+      "transliteration": "At-Tawwab",
+      "translation": "Celui qui accueille le repentir"
+    },
+    {
+      "number": 81,
+      "arabic": "الْمُنْتَقِمُ",
+      "transliteration": "Al-Muntaqim",
+      "translation": "Celui qui châtie les injustes"
+    },
+    {
+      "number": 82,
+      "arabic": "الْعَفُوُّ",
+      "transliteration": "Al-'Afuww",
+      "translation": "Celui qui efface les fautes"
+    },
+    {
+      "number": 83,
+      "arabic": "الرَّءُوفُ",
+      "transliteration": "Ar-Ra'uf",
+      "translation": "Le Très Doux"
+    },
+    {
+      "number": 84,
+      "arabic": "مَالِكُ الْمُلْكِ",
+      "transliteration": "Malik al-Mulk",
+      "translation": "Le Possesseur de la royauté"
+    },
+    {
+      "number": 85,
+      "arabic": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
+      "transliteration": "Dhul-Jalali wal-Ikram",
+      "translation": "Le Détenteur de la majesté et de la générosité"
+    },
+    {
+      "number": 86,
+      "arabic": "الْمُقْسِطُ",
+      "transliteration": "Al-Muqsit",
+      "translation": "L'Équitable"
+    },
+    {
+      "number": 87,
+      "arabic": "الْجَامِعُ",
+      "transliteration": "Al-Jami'",
+      "translation": "Celui qui rassemble"
+    },
+    {
+      "number": 88,
+      "arabic": "الْغَنِيُّ",
+      "transliteration": "Al-Ghaniyy",
+      "translation": "Celui qui se suffit à Lui-même"
+    },
+    {
+      "number": 89,
+      "arabic": "الْمُغْنِي",
+      "transliteration": "Al-Mughni",
+      "translation": "Celui qui enrichit"
+    },
+    {
+      "number": 90,
+      "arabic": "الْمَانِعُ",
+      "transliteration": "Al-Mani'",
+      "translation": "Celui qui retient"
+    },
+    {
+      "number": 91,
+      "arabic": "الضَّارُّ",
+      "transliteration": "Ad-Darr",
+      "translation": "Celui qui éprouve"
+    },
+    {
+      "number": 92,
+      "arabic": "النَّافِعُ",
+      "transliteration": "An-Nafi'",
+      "translation": "Celui qui accorde le bien"
+    },
+    {
+      "number": 93,
+      "arabic": "النُّورُ",
+      "transliteration": "An-Nur",
+      "translation": "La Lumière"
+    },
+    {
+      "number": 94,
+      "arabic": "الْهَادِي",
+      "transliteration": "Al-Hadi",
+      "translation": "Le Guide"
+    },
+    {
+      "number": 95,
+      "arabic": "الْبَدِيعُ",
+      "transliteration": "Al-Badi'",
+      "translation": "Le Créateur sans modèle"
+    },
+    {
+      "number": 96,
+      "arabic": "الْبَاقِي",
+      "transliteration": "Al-Baqi",
+      "translation": "Celui qui demeure"
+    },
+    {
+      "number": 97,
+      "arabic": "الْوَارِثُ",
+      "transliteration": "Al-Warith",
+      "translation": "L'Héritier de toute chose"
+    },
+    {
+      "number": 98,
+      "arabic": "الرَّشِيدُ",
+      "transliteration": "Ar-Rashid",
+      "translation": "Celui qui guide avec droiture"
+    },
+    {
+      "number": 99,
+      "arabic": "الصَّبُورُ",
+      "transliteration": "As-Sabur",
+      "translation": "Le Patient"
+    }
   ]
 }

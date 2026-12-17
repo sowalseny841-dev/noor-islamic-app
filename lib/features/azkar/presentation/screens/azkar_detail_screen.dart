@@ -7,26 +7,55 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared/models/azkar_model.dart';
 import '../controllers/azkar_controller.dart';
 
-class AzkarDetailScreen extends StatelessWidget {
+class AzkarDetailScreen extends StatefulWidget {
   final String categoryId;
 
   const AzkarDetailScreen({super.key, required this.categoryId});
 
   @override
-  Widget build(BuildContext context) {
-    final controller = Get.find<AzkarController>();
-    final cat = controller.getCategoryById(categoryId);
+  State<AzkarDetailScreen> createState() => _AzkarDetailScreenState();
+}
 
+class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
+  final AzkarController controller = Get.find<AzkarController>();
+  final PageController _pageController = PageController();
+  Worker? _indexWorker;
+
+  String get categoryId => widget.categoryId;
+
+  @override
+  void initState() {
+    super.initState();
+    controller.selectCategory(categoryId);
+    // Quand un zikr est terminé, le contrôleur avance : on suit à l'écran.
+    _indexWorker = ever<int>(controller.currentIndex, (i) {
+      if (_pageController.hasClients && _pageController.page?.round() != i) {
+        _pageController.animateToPage(i,
+            duration: const Duration(milliseconds: 350), curve: Curves.easeOut);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _indexWorker?.dispose();
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       body: Column(
         children: [
-          _buildHeader(controller, cat),
+          Obx(() => _buildHeader(controller, controller.getCategoryById(categoryId))),
           Expanded(
             child: Obx(() {
               if (controller.currentAzkar.isEmpty) {
                 return const Center(child: Text('Aucun zikr dans cette catégorie'));
               }
               return PageView.builder(
+                controller: _pageController,
                 itemCount: controller.currentAzkar.length,
                 onPageChanged: (i) => controller.currentIndex.value = i,
                 itemBuilder: (ctx, i) {
@@ -34,7 +63,7 @@ class AzkarDetailScreen extends StatelessWidget {
                     item: controller.currentAzkar[i],
                     currentPage: i + 1,
                     totalPages: controller.currentAzkar.length,
-                    onTap: () => controller.incrementCurrentZikr(),
+                    onTap: () => controller.incrementZikr(i),
                   );
                 },
               );

@@ -8,6 +8,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/hijri_utils.dart';
 import '../../../../core/utils/prayer_time_utils.dart';
 import '../../../../shared/services/location_service.dart';
+import '../../../../shared/services/notification_service.dart';
 import '../../../../shared/services/storage_service.dart';
 import '../../../prayer/presentation/controllers/prayer_controller.dart';
 
@@ -100,6 +101,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: () => _applyPrayerChange(() => _storage
                 .setNotificationsEnabled(!_storage.notificationsEnabled)),
           ),
+          if (_storage.notificationsEnabled)
+            FutureBuilder<bool>(
+              future: Get.find<NotificationService>().hasPreciseAlarms(),
+              builder: (ctx, snap) {
+                if (snap.data != false) return const SizedBox.shrink();
+                return _SettingsTile(
+                  icon: Icons.alarm_off_rounded,
+                  title: 'Autoriser les alarmes exactes',
+                  subtitle:
+                      'Sinon, Android peut retarder l\'adhan de plusieurs minutes',
+                  onTap: () async {
+                    await Get.find<NotificationService>().requestPreciseAlarms();
+                    await _prayer.recompute();
+                    if (mounted) setState(() {});
+                  },
+                );
+              },
+            ),
           _SettingsTile(
             icon: Icons.schedule_rounded,
             title: 'Format 24 heures',

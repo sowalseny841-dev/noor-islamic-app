@@ -31,34 +31,21 @@
     <true/>
 
     <!-- Permissions avec justifications détaillées -->
-    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>Noor utilise votre localisation pour calculer avec précision les horaires de prière (Fajr, Dhuhr, Asr, Maghrib, Isha) selon votre position géographique et envoyer des rappels Azan.</string>
 
     <key>NSLocationWhenInUseUsageDescription</key>
-    <string>Noor utilise votre localisation pour calculer les horaires de prière précis selon votre ville.</string>
+    <string>Noor utilise votre position pour calculer les horaires de prière et la direction de la Qibla. Elle reste sur votre appareil.</string>
 
-    <key>NSLocationAlwaysUsageDescription</key>
-    <string>Noor utilise votre localisation en arrière-plan pour vous envoyer des rappels de prière à l'heure exacte.</string>
 
     <key>NSMotionUsageDescription</key>
     <string>Noor utilise les capteurs de mouvement pour afficher la direction de la Qibla (La Mecque) via la boussole.</string>
 
-    <key>NSMicrophoneUsageDescription</key>
-    <string>Noor peut utiliser le microphone pour enregistrer vos récitations du Coran à partager avec la communauté.</string>
 
-    <key>NSPhotoLibraryUsageDescription</key>
-    <string>Noor accède à vos photos pour vous permettre de partager des images dans la communauté Ummah.</string>
 
-    <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>Noor peut sauvegarder des fonds d'écran islamiques dans votre galerie.</string>
 
     <!-- Background Modes -->
     <key>UIBackgroundModes</key>
     <array>
         <string>audio</string>
-        <string>fetch</string>
-        <string>remote-notification</string>
-        <string>background-processing</string>
     </array>
 
     <!-- Orientation uniquement portrait -->
@@ -105,7 +92,5 @@
         <string>en</string>
         <string>ar</string>
     </array>
-    <key>CFBundleDevelopmentRegion</key>
-    <string>fr</string>
 </dict>
 </plist>

@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.0] - 2026-12-17
+
+### Supprimé
+- Fil communautaire « Ummah » (contenu fictif) et entrée « Mon profil »
+- Tuiles « Bientôt disponible » (Mosquée, Galerie, Dua)
+- 20 dépendances inutilisées ; permissions Android et iOS non utilisées
+
+### Corrigé
+- Horaires de prière affichés en UTC au lieu de l'heure locale
+- Méthode « France/UOIF » (12°/12°) ; horaires recalculés au changement de jour
+- L'écran de sourate affichait toujours Al-Fatiha ; basmala dupliquée et
+  affichée sur At-Tawbah ; signets confondus entre sourates
+- Liste des sourates qui ne se rafraîchissait pas après chargement
+- Qibla : points cardinaux faux, absence de boussole non gérée
+- Calendrier qui plantait (formats de date fr non initialisés)
+- Azkar : la page ne suivait pas l'avancement automatique
+- Tasbih : un tap perdu à chaque fin de tour
+- Sources de hadiths erronées, dhikr sans source (Basmala « 21 fois »)
+
+### Ajouté
+- 13 méthodes de calcul, Asr hanafite, ajustements, hautes latitudes, format 24 h
+- Adhans programmés sur 7 jours en alarme exacte
+- Récitation audio du Coran (7 récitateurs), juz, reprise de lecture
+- 78 azkar sourcés, 99 noms d'Allah, verset du jour
+- Décalage hégirien ±2 jours ; commémorations discutées masquables
+- Localisation par GPS ou par saisie de ville
+- Tests unitaires et CI bloquante (analyse + tests sous plusieurs fuseaux)
+
 ## [2.0.0] - 2026-07-24
 
 ### Fixed

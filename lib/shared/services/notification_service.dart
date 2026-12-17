@@ -39,6 +39,30 @@ class NotificationService extends GetxService {
     return this;
   }
 
+  /// Vrai si les alarmes exactes sont autorisées (refusées par défaut sur
+  /// Android 14+ : sans elles, l'adhan peut arriver avec du retard).
+  Future<bool> hasPreciseAlarms() async {
+    try {
+      final allowed = await AwesomeNotifications().checkPermissionList(
+        channelKey: prayerChannelKey,
+        permissions: const [NotificationPermission.PreciseAlarms],
+      );
+      return allowed.contains(NotificationPermission.PreciseAlarms);
+    } catch (_) {
+      return true;
+    }
+  }
+
+  /// Ouvre l'écran système permettant d'autoriser les alarmes exactes.
+  Future<void> requestPreciseAlarms() async {
+    try {
+      await AwesomeNotifications().requestPermissionToSendNotifications(
+        channelKey: prayerChannelKey,
+        permissions: const [NotificationPermission.PreciseAlarms],
+      );
+    } catch (_) {}
+  }
+
   Future<void> schedulePrayerNotification({
     required int id,
     required String prayerName,

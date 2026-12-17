@@ -63,7 +63,8 @@ class _QiblaScreenState extends State<QiblaScreen> {
                     Column(
                       children: [
                         Text('Qibla',
-                            style: AppTextStyles.heading3(color: AppColors.white)),
+                            style:
+                                AppTextStyles.heading3(color: AppColors.white)),
                         Text('القبلة',
                             style: AppTextStyles.arabicSmall(
                                 color: AppColors.goldLight)),
@@ -77,7 +78,8 @@ class _QiblaScreenState extends State<QiblaScreen> {
               if (_defaultLocation)
                 _InfoBanner(
                   icon: Icons.location_off_outlined,
-                  text: 'Position non définie : direction calculée depuis $_city. '
+                  text:
+                      'Position non définie : direction calculée depuis $_city. '
                       'Définissez votre position dans les Réglages.',
                 ),
               const Spacer(),
@@ -91,7 +93,8 @@ class _QiblaScreenState extends State<QiblaScreen> {
                     return _NoSensor(qiblaAngle: _qiblaAngle);
                   }
                   if (heading == null) {
-                    return const CircularProgressIndicator(color: AppColors.gold);
+                    return const CircularProgressIndicator(
+                        color: AppColors.gold);
                   }
                   final delta = _delta(heading);
                   final aligned = delta.abs() <= _tolerance;
@@ -188,7 +191,8 @@ class _NoSensor extends StatelessWidget {
       padding: const EdgeInsets.all(32),
       child: Column(
         children: [
-          const Icon(Icons.explore_off_outlined, color: AppColors.gold, size: 56),
+          const Icon(Icons.explore_off_outlined,
+              color: AppColors.gold, size: 56),
           const SizedBox(height: 16),
           Text('Boussole indisponible sur cet appareil',
               textAlign: TextAlign.center,
@@ -282,7 +286,9 @@ class _CompassPainter extends CustomPainter {
       textPainter.text = TextSpan(
         text: dirs[i],
         style: TextStyle(
-          color: i == 0 ? const Color(0xFFE57373) : Colors.white.withValues(alpha: 0.7),
+          color: i == 0
+              ? const Color(0xFFE57373)
+              : Colors.white.withValues(alpha: 0.7),
           fontSize: 14,
           fontWeight: FontWeight.bold,
         ),

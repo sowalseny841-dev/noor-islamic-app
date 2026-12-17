@@ -81,26 +81,29 @@ class PrayerTimeUtils {
   static const List<CalculationMethodOption> methods = [
     CalculationMethodOption('MuslimWorldLeague', 'Ligue islamique mondiale',
         'Fajr 18° · Isha 17° — Afrique, Europe, Extrême-Orient'),
-    CalculationMethodOption('UOIF', 'UOIF / Musulmans de France',
-        'Fajr 12° · Isha 12° — France'),
+    CalculationMethodOption(
+        'UOIF', 'UOIF / Musulmans de France', 'Fajr 12° · Isha 12° — France'),
     CalculationMethodOption('Egyptian', 'Autorité égyptienne',
         'Fajr 19.5° · Isha 17.5° — Afrique, Levant'),
     CalculationMethodOption('Morocco', 'Ministère marocain des Habous',
         'Fajr 19° · Isha 17° — Maroc'),
     CalculationMethodOption('UmmAlQura', 'Umm al-Qura (La Mecque)',
         'Fajr 18.5° · Isha 90 min après Maghrib — Arabie saoudite'),
-    CalculationMethodOption('Dubai', 'Dubaï', 'Fajr 18.2° · Isha 18.2° — Émirats'),
-    CalculationMethodOption('Qatar', 'Qatar', 'Fajr 18° · Isha 90 min après Maghrib'),
+    CalculationMethodOption(
+        'Dubai', 'Dubaï', 'Fajr 18.2° · Isha 18.2° — Émirats'),
+    CalculationMethodOption(
+        'Qatar', 'Qatar', 'Fajr 18° · Isha 90 min après Maghrib'),
     CalculationMethodOption('Kuwait', 'Koweït', 'Fajr 18° · Isha 17.5°'),
-    CalculationMethodOption('Turkiye', 'Diyanet (Turquie)', 'Fajr 18° · Isha 17°'),
+    CalculationMethodOption(
+        'Turkiye', 'Diyanet (Turquie)', 'Fajr 18° · Isha 17°'),
     CalculationMethodOption('Karachi', 'Université de Karachi',
         'Fajr 18° · Isha 18° — Pakistan, Inde, Bangladesh'),
-    CalculationMethodOption('NorthAmerica', 'ISNA (Amérique du Nord)',
-        'Fajr 15° · Isha 15°'),
+    CalculationMethodOption(
+        'NorthAmerica', 'ISNA (Amérique du Nord)', 'Fajr 15° · Isha 15°'),
     CalculationMethodOption('MoonsightingCommittee', 'Moonsighting Committee',
         'Fajr 18° · Isha 18° avec corrections saisonnières'),
-    CalculationMethodOption('Singapore', 'Singapour / Malaisie / Indonésie',
-        'Fajr 20° · Isha 18°'),
+    CalculationMethodOption(
+        'Singapore', 'Singapour / Malaisie / Indonésie', 'Fajr 20° · Isha 18°'),
   ];
 
   static CalculationMethodOption methodById(String id) =>
@@ -218,8 +221,7 @@ class PrayerTimeUtils {
       final t = today.timeOf(p);
       if (t.isAfter(now)) return UpcomingPrayer(p, t);
     }
-    return UpcomingPrayer(
-        DailyPrayer.fajr, tomorrow.timeOf(DailyPrayer.fajr));
+    return UpcomingPrayer(DailyPrayer.fajr, tomorrow.timeOf(DailyPrayer.fajr));
   }
 
   static String formatCountdown(Duration diff) {

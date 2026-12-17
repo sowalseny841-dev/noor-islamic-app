@@ -12,7 +12,8 @@ class QuranSurahScreen extends StatefulWidget {
   /// Verset vers lequel défiler à l'ouverture (signet, juz, reprise).
   final int initialAyah;
 
-  const QuranSurahScreen({super.key, required this.surah, this.initialAyah = 1});
+  const QuranSurahScreen(
+      {super.key, required this.surah, this.initialAyah = 1});
 
   @override
   State<QuranSurahScreen> createState() => _QuranSurahScreenState();
@@ -49,7 +50,8 @@ class _QuranSurahScreenState extends State<QuranSurahScreen> {
     // marque-page plus précis déjà posé dans cette même sourate.
     final ayahs = controller.currentAyahs;
     final last = controller.lastRead.value;
-    if (ayahs.isNotEmpty && (last == null || !last.startsWith('$_surahNumber:'))) {
+    if (ayahs.isNotEmpty &&
+        (last == null || !last.startsWith('$_surahNumber:'))) {
       final start = widget.initialAyah.clamp(1, ayahs.length);
       await controller.markLastRead(ayahs[start - 1]);
     }
@@ -85,7 +87,8 @@ class _QuranSurahScreenState extends State<QuranSurahScreen> {
         ),
         title: Column(
           children: [
-            Text(widget.surah['name'], style: AppTextStyles.heading3(color: fg)),
+            Text(widget.surah['name'],
+                style: AppTextStyles.heading3(color: fg)),
             Text(
               '${widget.surah['type']} · ${widget.surah['verses']} versets',
               style: AppTextStyles.bodySmall(),
@@ -134,7 +137,8 @@ class _QuranSurahScreenState extends State<QuranSurahScreen> {
           ),
         );
       }),
-      bottomNavigationBar: _AudioBar(controller: controller, surah: _surahNumber),
+      bottomNavigationBar:
+          _AudioBar(controller: controller, surah: _surahNumber),
     );
   }
 
@@ -304,7 +308,8 @@ class _AyahTile extends StatelessWidget {
                       fromAyah: ayah.numberInSurah),
                 ),
                 IconButton(
-                  tooltip: bookmarked ? 'Retirer le signet' : 'Ajouter un signet',
+                  tooltip:
+                      bookmarked ? 'Retirer le signet' : 'Ajouter un signet',
                   icon: Icon(
                       bookmarked
                           ? Icons.bookmark_rounded
@@ -324,7 +329,8 @@ class _AyahTile extends StatelessWidget {
                   },
                   itemBuilder: (_) => const [
                     PopupMenuItem(
-                        value: 'last', child: Text('Marquer comme dernière lecture')),
+                        value: 'last',
+                        child: Text('Marquer comme dernière lecture')),
                     PopupMenuItem(value: 'share', child: Text('Partager')),
                   ],
                 ),

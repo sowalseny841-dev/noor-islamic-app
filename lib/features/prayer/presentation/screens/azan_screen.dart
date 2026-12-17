@@ -69,8 +69,8 @@ class AzanScreen extends StatelessWidget {
                 children: [
                   // Top controls
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -181,15 +181,16 @@ class AzanScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: ['Ven', 'Sam', 'Dim', 'Lun', 'Mar', 'Mer', 'Jeu']
-                          .asMap()
-                          .entries
-                          .map((e) => _DayChip(
-                                day: e.value,
-                                isActive: e.key == 0,
-                                isToday: e.key == 2,
-                              ))
-                          .toList(),
+                      children:
+                          ['Ven', 'Sam', 'Dim', 'Lun', 'Mar', 'Mer', 'Jeu']
+                              .asMap()
+                              .entries
+                              .map((e) => _DayChip(
+                                    day: e.value,
+                                    isActive: e.key == 0,
+                                    isToday: e.key == 2,
+                                  ))
+                              .toList(),
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -221,7 +222,8 @@ class AzanScreen extends StatelessWidget {
                         Expanded(
                           child: OutlinedButton.icon(
                             onPressed: () => Get.to(() => const QuranScreen()),
-                            icon: const Text('📖', style: TextStyle(fontSize: 16)),
+                            icon: const Text('📖',
+                                style: TextStyle(fontSize: 16)),
                             label: Text('Coran',
                                 style: AppTextStyles.bodySmall(
                                     color: AppColors.white)),
@@ -237,7 +239,8 @@ class AzanScreen extends StatelessWidget {
                         Expanded(
                           child: OutlinedButton.icon(
                             onPressed: () {},
-                            icon: const Text('🧭', style: TextStyle(fontSize: 16)),
+                            icon: const Text('🧭',
+                                style: TextStyle(fontSize: 16)),
                             label: Text('Qibla',
                                 style: AppTextStyles.bodySmall(
                                     color: AppColors.white)),
@@ -303,7 +306,8 @@ class _DayChip extends StatelessWidget {
                 ? const Icon(Icons.check, color: Colors.white, size: 16)
                 : (isToday
                     ? const Icon(Icons.remove, color: Colors.white, size: 16)
-                    : const Icon(Icons.remove, color: Colors.transparent, size: 16)),
+                    : const Icon(Icons.remove,
+                        color: Colors.transparent, size: 16)),
           ),
         ),
       ],

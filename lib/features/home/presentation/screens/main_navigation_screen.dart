@@ -176,7 +176,8 @@ class _NavItemCenter extends StatelessWidget {
             height: 52,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: isActive ? AppColors.goldGradient : AppColors.primaryGradient,
+              gradient:
+                  isActive ? AppColors.goldGradient : AppColors.primaryGradient,
               boxShadow: [
                 BoxShadow(
                   color: (isActive ? AppColors.gold : AppColors.primary)

@@ -93,7 +93,8 @@ class _CalendarScreenState extends State<CalendarScreen>
       actions: [
         IconButton(
           icon: const Icon(Icons.swap_vert_rounded, color: Colors.white),
-          onPressed: () => setState(() => _showIslamicFirst = !_showIslamicFirst),
+          onPressed: () =>
+              setState(() => _showIslamicFirst = !_showIslamicFirst),
           tooltip: 'Inverser l\'affichage',
         ),
       ],
@@ -107,8 +108,8 @@ class _CalendarScreenState extends State<CalendarScreen>
     final firstDayOfMonth =
         DateTime(_selectedDate.year, _selectedDate.month, 1);
     final firstWeekday = firstDayOfMonth.weekday % 7;
-    final hijriMonth =
-        HijriDate.fromGregorian(DateTime(_selectedDate.year, _selectedDate.month));
+    final hijriMonth = HijriDate.fromGregorian(
+        DateTime(_selectedDate.year, _selectedDate.month));
 
     return Container(
       decoration: BoxDecoration(
@@ -126,16 +127,15 @@ class _CalendarScreenState extends State<CalendarScreen>
         children: [
           // Month header
           Padding(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 IconButton(
                   icon: const Icon(Icons.chevron_left_rounded),
                   onPressed: () => setState(() {
-                    _selectedDate = DateTime(
-                        _selectedDate.year, _selectedDate.month - 1);
+                    _selectedDate =
+                        DateTime(_selectedDate.year, _selectedDate.month - 1);
                   }),
                 ),
                 Column(
@@ -177,8 +177,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                       ),
                       child: Text(
                         'Islamique',
-                        style: AppTextStyles.caption(
-                            color: AppColors.primary),
+                        style: AppTextStyles.caption(color: AppColors.primary),
                       ),
                     ),
                   ],
@@ -208,8 +207,7 @@ class _CalendarScreenState extends State<CalendarScreen>
             child: GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 7,
                 childAspectRatio: 1,
               ),
@@ -217,8 +215,8 @@ class _CalendarScreenState extends State<CalendarScreen>
               itemBuilder: (_, i) {
                 if (i < firstWeekday) return const SizedBox.shrink();
                 final day = i - firstWeekday + 1;
-                final date = DateTime(
-                    _selectedDate.year, _selectedDate.month, day);
+                final date =
+                    DateTime(_selectedDate.year, _selectedDate.month, day);
                 final hijri = HijriDate.fromGregorian(date);
                 final isToday = date.day == now.day &&
                     date.month == now.month &&
@@ -253,9 +251,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                 : FontWeight.normal,
                             color: isSelected
                                 ? Colors.white
-                                : (isToday
-                                    ? AppColors.primary
-                                    : null),
+                                : (isToday ? AppColors.primary : null),
                           ),
                         ),
                         Text(
@@ -325,8 +321,8 @@ class _CalendarScreenState extends State<CalendarScreen>
 
   Widget _buildHolidaysTab(bool isDark) {
     final storage = Get.find<StorageService>();
-    final events = HijriUtils.upcomingEvents(
-        includeDebated: storage.showDebatedEvents);
+    final events =
+        HijriUtils.upcomingEvents(includeDebated: storage.showDebatedEvents);
     return ListView.builder(
       itemCount: events.length + 1,
       itemBuilder: (_, i) {
@@ -388,8 +384,7 @@ class _CalendarScreenState extends State<CalendarScreen>
 
   Widget _buildDateConverter(bool isDark) {
     final hijri = HijriDate.fromGregorian(_selectedDate);
-    final gregorianStr =
-        DateFormat('d MMMM yyyy', 'fr').format(_selectedDate);
+    final gregorianStr = DateFormat('d MMMM yyyy', 'fr').format(_selectedDate);
     final islamicStr =
         '${hijri.hDay} ${HijriUtils.getMonthNameAr(hijri.hMonth)} ${hijri.hYear}';
 

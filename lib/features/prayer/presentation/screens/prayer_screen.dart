@@ -44,7 +44,7 @@ class PrayerScreen extends StatelessWidget {
 
   Widget _buildHeader(PrayerController controller) {
     return SliverAppBar(
-      expandedHeight: 220,
+      expandedHeight: 240,
       pinned: true,
       automaticallyImplyLeading: false,
       flexibleSpace: FlexibleSpaceBar(
@@ -75,42 +75,30 @@ class PrayerScreen extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
                   child: Column(
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Obx(() => Row(
-                                children: [
-                                  const Icon(Icons.location_on_rounded,
-                                      color: AppColors.gold, size: 18),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    controller.cityName.value,
-                                    style: AppTextStyles.bodyMedium(
-                                        color: AppColors.white),
-                                  ),
-                                ],
-                              )),
-                          Row(
+                      Obx(() => Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              IconButton(
-                                icon: const Icon(Icons.share_outlined,
-                                    color: AppColors.white, size: 20),
-                                onPressed: () {},
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.settings_outlined,
-                                    color: AppColors.white, size: 20),
-                                onPressed: () {},
+                              const Icon(Icons.location_on_rounded,
+                                  color: AppColors.gold, size: 18),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  controller.cityName.value,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.bodyMedium(
+                                      color: AppColors.white),
+                                ),
                               ),
                             ],
-                          ),
-                        ],
-                      ),
+                          )),
                       const SizedBox(height: 8),
                       Obx(() {
                         final next = controller.nextPrayerName.value;
-                        final time = controller.currentTime.value;
+                        // Heure de la prochaine prière (et non l'heure actuelle).
+                        final time = controller.nextPrayerTime.value;
                         return Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
                               next.isEmpty ? 'Isha' : next,
@@ -169,7 +157,10 @@ class PrayerScreen extends StatelessWidget {
           (i) => _PrayerTile(
             prayer: controller.prayers[i],
             index: i,
-          ).animate(delay: (i * 80).ms).fadeIn(duration: 300.ms).slideX(begin: 0.1, end: 0),
+          )
+              .animate(delay: (i * 80).ms)
+              .fadeIn(duration: 300.ms)
+              .slideX(begin: 0.1, end: 0),
         ),
       );
     });
@@ -183,7 +174,8 @@ class PrayerScreen extends StatelessWidget {
       _QuickItem('Qibla', '🧭', () => Get.to(() => const QiblaScreen())),
       _QuickItem('Mosquée', '🕌', () {}),
       _QuickItem('Traqueur', '✅', () {}),
-      _QuickItem('Calendrier', '📅', () => Get.to(() => const CalendarScreen())),
+      _QuickItem(
+          'Calendrier', '📅', () => Get.to(() => const CalendarScreen())),
       _QuickItem('Dua', '🤲', () {}),
       _QuickItem('Galerie', '🖼️', () {}),
       _QuickItem('99 Noms', '✨', () {}),
@@ -223,8 +215,10 @@ class _PrayerTileState extends State<_PrayerTile> {
     final prayer = widget.prayer;
 
     return GestureDetector(
-      onTap: () => Get.to(() => AzanScreen(prayerName: prayer.name,
-          prayerTime: prayer.time, prayerColor: prayer.color)),
+      onTap: () => Get.to(() => AzanScreen(
+          prayerName: prayer.name,
+          prayerTime: prayer.time,
+          prayerColor: prayer.color)),
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -236,9 +230,8 @@ class _PrayerTileState extends State<_PrayerTile> {
           border: prayer.isActive
               ? Border.all(color: prayer.color.withOpacity(0.4), width: 1.5)
               : Border.all(
-                  color: isDark
-                      ? AppColors.dividerDark
-                      : AppColors.dividerLight,
+                  color:
+                      isDark ? AppColors.dividerDark : AppColors.dividerLight,
                   width: 1),
           boxShadow: prayer.isActive
               ? [
@@ -347,8 +340,7 @@ class _QuickItemTile extends StatelessWidget {
                   color: AppColors.primary.withOpacity(0.2), width: 1),
             ),
             child: Center(
-              child: Text(item.emoji,
-                  style: const TextStyle(fontSize: 26)),
+              child: Text(item.emoji, style: const TextStyle(fontSize: 26)),
             ),
           ),
           const SizedBox(height: 4),

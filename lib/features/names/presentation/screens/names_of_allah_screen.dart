@@ -11,7 +11,8 @@ class NameOfAllah {
   final String transliteration;
   final String translation;
 
-  const NameOfAllah(this.number, this.arabic, this.transliteration, this.translation);
+  const NameOfAllah(
+      this.number, this.arabic, this.transliteration, this.translation);
 }
 
 class NamesOfAllahScreen extends StatefulWidget {
@@ -76,7 +77,8 @@ class _NamesOfAllahScreenState extends State<NamesOfAllahScreen> {
         ),
       ),
       body: _names.isEmpty
-          ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+          ? const Center(
+              child: CircularProgressIndicator(color: AppColors.primary))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -101,15 +103,16 @@ class _NamesOfAllahScreenState extends State<NamesOfAllahScreen> {
                     ),
                     child: ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: AppColors.primary.withValues(alpha: 0.1),
+                        backgroundColor:
+                            AppColors.primary.withValues(alpha: 0.1),
                         child: Text('${n.number}',
                             style: AppTextStyles.bodySmall(
                                 color: AppColors.primary)),
                       ),
                       title: Text(n.transliteration,
                           style: AppTextStyles.bodyLarge()),
-                      subtitle: Text(n.translation,
-                          style: AppTextStyles.bodySmall()),
+                      subtitle:
+                          Text(n.translation, style: AppTextStyles.bodySmall()),
                       trailing: Text(n.arabic,
                           textDirection: TextDirection.rtl,
                           style: AppTextStyles.arabicMedium(

@@ -24,8 +24,7 @@ class AzkarController extends GetxController {
   Future<void> _loadAzkar() async {
     isLoading.value = true;
     try {
-      final String data =
-          await rootBundle.loadString('assets/json/azkar.json');
+      final String data = await rootBundle.loadString('assets/json/azkar.json');
       final json = jsonDecode(data);
 
       final progress = _storage.azkarProgress;

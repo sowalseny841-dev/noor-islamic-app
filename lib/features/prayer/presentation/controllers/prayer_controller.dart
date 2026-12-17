@@ -129,7 +129,16 @@ class PrayerController extends GetxController {
     );
   }
 
-  Future<void> _scheduleNotificationsIfEnabled() async {
+  /// Les reprogrammations sont mises en file : deux appels simultanés
+  /// (GPS + changement de réglage) ne doivent pas s'entrelacer.
+  Future<void> _scheduling = Future.value();
+
+  Future<void> _scheduleNotificationsIfEnabled() {
+    _scheduling = _scheduling.then((_) => _doSchedule());
+    return _scheduling;
+  }
+
+  Future<void> _doSchedule() async {
     try {
       await _notifications.cancelAllPrayerNotifications();
       if (!_storage.notificationsEnabled) return;

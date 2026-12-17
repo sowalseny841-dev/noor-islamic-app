@@ -4,8 +4,7 @@ import 'app_colors.dart';
 
 class AppTextStyles {
   // Arabic fonts
-  static TextStyle arabicLarge({Color? color, FontWeight? weight}) =>
-      TextStyle(
+  static TextStyle arabicLarge({Color? color, FontWeight? weight}) => TextStyle(
         fontFamily: 'ScheherazadeNew',
         fontSize: 28,
         fontWeight: weight ?? FontWeight.bold,

@@ -31,24 +31,22 @@ class AzkarListScreen extends StatelessWidget {
                 children: [
                   _buildFavoriteCard(controller, isDark),
                   const SizedBox(height: 20),
-                  Text('La liste de Azkars',
-                      style: AppTextStyles.heading3()),
+                  Text('La liste de Azkars', style: AppTextStyles.heading3()),
                   const SizedBox(height: 12),
-                  ...controller.categories
-                      .asMap()
-                      .entries
-                      .map((e) => _AzkarCategoryTile(
-                            category: e.value,
-                            index: e.key,
-                            onTap: () {
-                              controller.selectCategory(e.value.id);
-                              Get.to(() => AzkarDetailScreen(
-                                    categoryId: e.value.id,
-                                  ));
-                            },
-                          ).animate(delay: (e.key * 60).ms)
-                              .fadeIn(duration: 300.ms)
-                              .slideX(begin: 0.1, end: 0)),
+                  ...controller.categories.asMap().entries.map((e) =>
+                      _AzkarCategoryTile(
+                        category: e.value,
+                        index: e.key,
+                        onTap: () {
+                          controller.selectCategory(e.value.id);
+                          Get.to(() => AzkarDetailScreen(
+                                categoryId: e.value.id,
+                              ));
+                        },
+                      )
+                          .animate(delay: (e.key * 60).ms)
+                          .fadeIn(duration: 300.ms)
+                          .slideX(begin: 0.1, end: 0)),
                 ],
               );
             }),
@@ -140,7 +138,8 @@ class AzkarListScreen extends StatelessWidget {
                   const SizedBox(height: 10),
                   LinearPercentIndicator(
                     percent: morning.totalCount > 0
-                        ? (morning.readCount / morning.totalCount).clamp(0.0, 1.0)
+                        ? (morning.readCount / morning.totalCount)
+                            .clamp(0.0, 1.0)
                         : 0.0,
                     lineHeight: 6,
                     backgroundColor: AppColors.white.withOpacity(0.25),
@@ -204,8 +203,8 @@ class _AzkarCategoryTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Center(
-                child: Text(category.icon,
-                    style: const TextStyle(fontSize: 24)),
+                child:
+                    Text(category.icon, style: const TextStyle(fontSize: 24)),
               ),
             ),
             const SizedBox(width: 14),
@@ -213,8 +212,7 @@ class _AzkarCategoryTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(category.name,
-                      style: AppTextStyles.bodyLarge()),
+                  Text(category.name, style: AppTextStyles.bodyLarge()),
                   const SizedBox(height: 2),
                   Text(
                     "Lecture d'aujourd'hui ${category.readCount}/${category.totalCount}",

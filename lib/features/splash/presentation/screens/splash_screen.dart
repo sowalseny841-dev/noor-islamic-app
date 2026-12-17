@@ -69,13 +69,12 @@ class _SplashScreenState extends State<SplashScreen>
                         ),
                       ),
                     ),
-                  )
-                      .animate()
-                      .scale(duration: 600.ms, curve: Curves.elasticOut),
+                  ).animate().scale(duration: 600.ms, curve: Curves.elasticOut),
                   const SizedBox(height: 24),
                   Text(
                     'Noor',
-                    style: AppTextStyles.heading1(color: AppColors.white).copyWith(
+                    style:
+                        AppTextStyles.heading1(color: AppColors.white).copyWith(
                       fontSize: 40,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 4,
@@ -87,10 +86,9 @@ class _SplashScreenState extends State<SplashScreen>
                   const SizedBox(height: 8),
                   Text(
                     'نور',
-                    style: AppTextStyles.arabicLarge(color: AppColors.goldLight),
-                  )
-                      .animate(delay: 600.ms)
-                      .fadeIn(duration: 600.ms),
+                    style:
+                        AppTextStyles.arabicLarge(color: AppColors.goldLight),
+                  ).animate(delay: 600.ms).fadeIn(duration: 600.ms),
                   const SizedBox(height: 16),
                   Container(
                     height: 2,
@@ -103,10 +101,9 @@ class _SplashScreenState extends State<SplashScreen>
                   const SizedBox(height: 16),
                   Text(
                     'Votre compagnon islamique',
-                    style: AppTextStyles.bodyMedium(color: AppColors.white.withOpacity(0.8)),
-                  )
-                      .animate(delay: 1000.ms)
-                      .fadeIn(duration: 600.ms),
+                    style: AppTextStyles.bodyMedium(
+                        color: AppColors.white.withOpacity(0.8)),
+                  ).animate(delay: 1000.ms).fadeIn(duration: 600.ms),
                 ],
               ),
               const Spacer(flex: 2),
@@ -129,9 +126,7 @@ class _SplashScreenState extends State<SplashScreen>
                     style: AppTextStyles.arabicSmall(
                       color: AppColors.white.withOpacity(0.7),
                     ),
-                  )
-                      .animate(delay: 1400.ms)
-                      .fadeIn(duration: 600.ms),
+                  ).animate(delay: 1400.ms).fadeIn(duration: 600.ms),
                 ],
               ),
               const SizedBox(height: 40),

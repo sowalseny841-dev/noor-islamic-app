@@ -66,8 +66,8 @@ class QuranScreen extends StatelessWidget {
                             style: AppTextStyles.arabicLarge(
                                 color: AppColors.gold)),
                         Text('Le Saint Coran',
-                            style: AppTextStyles.heading2(
-                                color: AppColors.white)),
+                            style:
+                                AppTextStyles.heading2(color: AppColors.white)),
                         const SizedBox(height: 4),
                         Obx(() {
                           final key = controller.lastRead.value;
@@ -296,7 +296,8 @@ class _BookmarksTab extends StatelessWidget {
           final parsed = _parseKey(key);
           if (parsed == null) return const SizedBox.shrink();
           final name = loaded
-              ? (controller.surahInfo(parsed.$1)?['name'] ?? 'Sourate ${parsed.$1}')
+              ? (controller.surahInfo(parsed.$1)?['name'] ??
+                  'Sourate ${parsed.$1}')
               : 'Sourate ${parsed.$1}';
           return ListTile(
             leading:

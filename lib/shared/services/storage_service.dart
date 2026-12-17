@@ -17,7 +17,8 @@ class StorageService extends GetxService {
   Future<void> setOnboardingDone() =>
       _prefs.setBool(AppConstants.keyOnboardingDone, true);
 
-  String get themeMode => _prefs.getString(AppConstants.keyThemeMode) ?? 'system';
+  String get themeMode =>
+      _prefs.getString(AppConstants.keyThemeMode) ?? 'system';
   Future<void> setThemeMode(String mode) =>
       _prefs.setString(AppConstants.keyThemeMode, mode);
 
@@ -94,8 +95,7 @@ class StorageService extends GetxService {
   Future<void> setNotificationsEnabled(bool val) =>
       _prefs.setBool(AppConstants.keyNotificationsEnabled, val);
 
-  int get lastQuranPage =>
-      _prefs.getInt(AppConstants.keyLastQuranPage) ?? 1;
+  int get lastQuranPage => _prefs.getInt(AppConstants.keyLastQuranPage) ?? 1;
   Future<void> setLastQuranPage(int page) =>
       _prefs.setInt(AppConstants.keyLastQuranPage, page);
 
@@ -126,9 +126,8 @@ class StorageService extends GetxService {
       _prefs.setString('quran_last_read', key);
 
   Map<String, int> get azkarProgress {
-    final keys = _prefs.getKeys()
-        .where((k) => k.startsWith('azkar_progress_'))
-        .toList();
+    final keys =
+        _prefs.getKeys().where((k) => k.startsWith('azkar_progress_')).toList();
     final map = <String, int>{};
     for (final k in keys) {
       map[k.replaceFirst('azkar_progress_', '')] = _prefs.getInt(k) ?? 0;
@@ -153,9 +152,8 @@ class StorageService extends GetxService {
   }
 
   Future<void> resetDailyProgress() async {
-    final keys = _prefs.getKeys()
-        .where((k) => k.startsWith('azkar_progress_'))
-        .toList();
+    final keys =
+        _prefs.getKeys().where((k) => k.startsWith('azkar_progress_')).toList();
     for (final k in keys) {
       await _prefs.remove(k);
     }

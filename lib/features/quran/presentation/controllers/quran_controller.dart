@@ -114,8 +114,8 @@ class QuranController extends GetxController {
     lastRead.value = _storage.lastRead;
     selectedReciter.value = _storage.quranReciter;
     _subs.add(_player.playerStateStream.listen((state) {
-      isPlaying.value = state.playing &&
-          state.processingState != ProcessingState.completed;
+      isPlaying.value =
+          state.playing && state.processingState != ProcessingState.completed;
       if (state.processingState == ProcessingState.completed) {
         playingAyah.value = 0;
       }
@@ -137,9 +137,9 @@ class QuranController extends GetxController {
     super.onClose();
   }
 
-  Reciter get reciter => reciters.firstWhere(
-      (r) => r.edition == selectedReciter.value,
-      orElse: () => reciters.first);
+  Reciter get reciter =>
+      reciters.firstWhere((r) => r.edition == selectedReciter.value,
+          orElse: () => reciters.first);
 
   // ================= Sourates =================
 
@@ -199,7 +199,8 @@ class QuranController extends GetxController {
     ayahsError.value = '';
     currentAyahs.clear();
 
-    final cache = await _file('quran_v${_cacheVersion}_surah_$surahNumber.json');
+    final cache =
+        await _file('quran_v${_cacheVersion}_surah_$surahNumber.json');
     try {
       if (await cache.exists()) {
         currentAyahs.value = (jsonDecode(await cache.readAsString()) as List)
@@ -292,7 +293,8 @@ class QuranController extends GetxController {
       final ayahs = response.data['data']['ayahs'] as List;
       final source = ConcatenatingAudioSource(
         children: [
-          for (final a in ayahs) AudioSource.uri(Uri.parse(a['audio'] as String)),
+          for (final a in ayahs)
+            AudioSource.uri(Uri.parse(a['audio'] as String)),
         ],
       );
       await _player.setAudioSource(source, initialIndex: fromAyah - 1);

@@ -48,11 +48,13 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
     return Scaffold(
       body: Column(
         children: [
-          Obx(() => _buildHeader(controller, controller.getCategoryById(categoryId))),
+          Obx(() =>
+              _buildHeader(controller, controller.getCategoryById(categoryId))),
           Expanded(
             child: Obx(() {
               if (controller.currentAzkar.isEmpty) {
-                return const Center(child: Text('Aucun zikr dans cette catégorie'));
+                return const Center(
+                    child: Text('Aucun zikr dans cette catégorie'));
               }
               return PageView.builder(
                 controller: _pageController,
@@ -96,7 +98,8 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
                     child: Column(
                       children: [
                         Text(cat?.name ?? 'Azkar',
-                            style: AppTextStyles.heading3(color: AppColors.white)),
+                            style:
+                                AppTextStyles.heading3(color: AppColors.white)),
                         if (cat != null)
                           Text(
                             "Lecture d'aujourd'hui ${cat.readCount}/${cat.totalCount}",
@@ -229,8 +232,8 @@ class _AzkarCard extends StatelessWidget {
                         ),
                         child: Text(
                           item.source,
-                          style: AppTextStyles.caption(
-                              color: AppColors.primary),
+                          style:
+                              AppTextStyles.caption(color: AppColors.primary),
                         ),
                       ),
                     ],

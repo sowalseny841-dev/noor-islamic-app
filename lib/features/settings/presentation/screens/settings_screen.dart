@@ -63,7 +63,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _SettingsTile(
             icon: Icons.calculate_outlined,
             title: 'Méthode de calcul',
-            subtitle: PrayerTimeUtils.methodById(_storage.calculationMethod).label,
+            subtitle:
+                PrayerTimeUtils.methodById(_storage.calculationMethod).label,
             onTap: _showMethodPicker,
           ),
           _SettingsTile(
@@ -112,7 +113,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   subtitle:
                       'Sinon, Android peut retarder l\'adhan de plusieurs minutes',
                   onTap: () async {
-                    await Get.find<NotificationService>().requestPreciseAlarms();
+                    await Get.find<NotificationService>()
+                        .requestPreciseAlarms();
                     await _prayer.recompute();
                     if (mounted) setState(() {});
                   },
@@ -219,8 +221,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   // ---------- Sélecteurs ----------
 
-  Future<T?> _sheet<T>(String title, List<Widget> children,
-      {String? footer}) {
+  Future<T?> _sheet<T>(String title, List<Widget> children, {String? footer}) {
     return showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
@@ -228,8 +229,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) => SafeArea(
         child: ConstrainedBox(
-          constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(ctx).size.height * 0.8),
+          constraints:
+              BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.8),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -258,65 +259,81 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   void _showMethodPicker() {
     final current = PrayerTimeUtils.methodById(_storage.calculationMethod).id;
-    _sheet('Méthode de calcul', [
-      for (final m in PrayerTimeUtils.methods)
-        ListTile(
-          title: Text(m.label),
-          subtitle: Text(m.description, style: AppTextStyles.caption()),
-          trailing: _check(current == m.id),
-          onTap: () {
-            Navigator.pop(context);
-            _applyPrayerChange(() => _storage.setCalculationMethod(m.id));
-          },
-        ),
-    ], footer: 'Choisissez la méthode utilisée par les mosquées de votre région.');
+    _sheet(
+        'Méthode de calcul',
+        [
+          for (final m in PrayerTimeUtils.methods)
+            ListTile(
+              title: Text(m.label),
+              subtitle: Text(m.description, style: AppTextStyles.caption()),
+              trailing: _check(current == m.id),
+              onTap: () {
+                Navigator.pop(context);
+                _applyPrayerChange(() => _storage.setCalculationMethod(m.id));
+              },
+            ),
+        ],
+        footer:
+            'Choisissez la méthode utilisée par les mosquées de votre région.');
   }
 
   void _showMadhabPicker() {
-    _sheet('Calcul de Asr', [
-      for (final e in const {
-        'shafi': 'Majorité (chaféite, malikite, hanbalite)',
-        'hanafi': 'Hanafite',
-      }.entries)
-        ListTile(
-          title: Text(e.value),
-          trailing: _check(_storage.madhab == e.key),
-          onTap: () {
-            Navigator.pop(context);
-            _applyPrayerChange(() => _storage.setMadhab(e.key));
-          },
-        ),
-    ], footer: 'L\'avis hanafite place Asr plus tard (ombre égale à deux fois la hauteur de l\'objet).');
+    _sheet(
+        'Calcul de Asr',
+        [
+          for (final e in const {
+            'shafi': 'Majorité (chaféite, malikite, hanbalite)',
+            'hanafi': 'Hanafite',
+          }.entries)
+            ListTile(
+              title: Text(e.value),
+              trailing: _check(_storage.madhab == e.key),
+              onTap: () {
+                Navigator.pop(context);
+                _applyPrayerChange(() => _storage.setMadhab(e.key));
+              },
+            ),
+        ],
+        footer:
+            'L\'avis hanafite place Asr plus tard (ombre égale à deux fois la hauteur de l\'objet).');
   }
 
   void _showHighLatitudePicker() {
-    _sheet('Hautes latitudes', [
-      for (final rule in const ['middle', 'seventh', 'angle'])
-        ListTile(
-          title: Text(_highLatLabel(rule)),
-          trailing: _check(_storage.highLatitudeRule == rule),
-          onTap: () {
-            Navigator.pop(context);
-            _applyPrayerChange(() => _storage.setHighLatitudeRule(rule));
-          },
-        ),
-    ], footer: 'Utile au-delà d\'environ 48° de latitude (nord de la France, Belgique, Canada…), quand le crépuscule ne disparaît pas en été.');
+    _sheet(
+        'Hautes latitudes',
+        [
+          for (final rule in const ['middle', 'seventh', 'angle'])
+            ListTile(
+              title: Text(_highLatLabel(rule)),
+              trailing: _check(_storage.highLatitudeRule == rule),
+              onTap: () {
+                Navigator.pop(context);
+                _applyPrayerChange(() => _storage.setHighLatitudeRule(rule));
+              },
+            ),
+        ],
+        footer:
+            'Utile au-delà d\'environ 48° de latitude (nord de la France, Belgique, Canada…), quand le crépuscule ne disparaît pas en été.');
   }
 
   void _showHijriOffsetPicker() {
-    _sheet('Décalage hégirien', [
-      for (final o in const [-2, -1, 0, 1, 2])
-        ListTile(
-          title: Text(_offsetLabel(o)),
-          trailing: _check(_storage.hijriOffset == o),
-          onTap: () async {
-            Navigator.pop(context);
-            await _storage.setHijriOffset(o);
-            HijriDate.offset = o;
-            setState(() {});
-          },
-        ),
-    ], footer: 'Le début des mois dépend de l\'observation du croissant, qui diffère selon les pays. Ajustez pour suivre l\'annonce de votre pays.');
+    _sheet(
+        'Décalage hégirien',
+        [
+          for (final o in const [-2, -1, 0, 1, 2])
+            ListTile(
+              title: Text(_offsetLabel(o)),
+              trailing: _check(_storage.hijriOffset == o),
+              onTap: () async {
+                Navigator.pop(context);
+                await _storage.setHijriOffset(o);
+                HijriDate.offset = o;
+                setState(() {});
+              },
+            ),
+        ],
+        footer:
+            'Le début des mois dépend de l\'observation du croissant, qui diffère selon les pays. Ajustez pour suivre l\'annonce de votre pays.');
   }
 
   void _showAdjustments() {
@@ -342,7 +359,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         icon: const Icon(Icons.remove_circle_outline),
                         onPressed: () async {
                           await _storage.setPrayerAdjustment(
-                              p, (_storage.prayerAdjustment(p) - 1).clamp(-30, 30));
+                              p,
+                              (_storage.prayerAdjustment(p) - 1)
+                                  .clamp(-30, 30));
                           setSheet(() {});
                         },
                       ),
@@ -356,7 +375,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         icon: const Icon(Icons.add_circle_outline),
                         onPressed: () async {
                           await _storage.setPrayerAdjustment(
-                              p, (_storage.prayerAdjustment(p) + 1).clamp(-30, 30));
+                              p,
+                              (_storage.prayerAdjustment(p) + 1)
+                                  .clamp(-30, 30));
                           setSheet(() {});
                         },
                       ),
@@ -374,7 +395,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _showLocationPicker() {
     _sheet('Localisation', [
       ListTile(
-        leading: const Icon(Icons.my_location_rounded, color: AppColors.primary),
+        leading:
+            const Icon(Icons.my_location_rounded, color: AppColors.primary),
         title: const Text('Utiliser ma position GPS'),
         onTap: () async {
           Navigator.pop(context);
@@ -409,7 +431,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           controller: controller,
           autofocus: true,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(hintText: 'Ex. : Conakry, Lyon, Dakar'),
+          decoration:
+              const InputDecoration(hintText: 'Ex. : Conakry, Lyon, Dakar'),
           onSubmitted: (v) => Navigator.pop(ctx, v),
         ),
         actions: [
@@ -425,7 +448,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (city == null || city.trim().isEmpty) return;
     final result = await Get.find<LocationService>().searchCity(city);
     if (result == null) {
-      Get.snackbar('Ville introuvable', 'Vérifiez l\'orthographe ou votre connexion.');
+      Get.snackbar(
+          'Ville introuvable', 'Vérifiez l\'orthographe ou votre connexion.');
       return;
     }
     await _applyPrayerChange(() => _storage.saveLocation(

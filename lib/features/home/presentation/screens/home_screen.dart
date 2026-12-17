@@ -57,7 +57,11 @@ class HomeScreen extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [AppColors.primaryDark, AppColors.primary, AppColors.primaryLight],
+              colors: [
+                AppColors.primaryDark,
+                AppColors.primary,
+                AppColors.primaryLight
+              ],
             ),
           ),
           child: SafeArea(
@@ -69,24 +73,31 @@ class HomeScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'As-salamu Alaykum 🌙',
-                            style: AppTextStyles.heading3(
-                                color: AppColors.white),
-                          ),
-                          const SizedBox(height: 4),
-                          Obx(() => Text(
-                                prayer.usingDefaultLocation.value
-                                    ? '${prayer.cityName.value} (position par défaut)'
-                                    : prayer.cityName.value,
-                                style: AppTextStyles.bodySmall(
-                                    color: AppColors.white.withOpacity(0.8)),
-                              )),
-                        ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'As-salamu Alaykum 🌙',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.heading3(
+                                  color: AppColors.white),
+                            ),
+                            const SizedBox(height: 4),
+                            Obx(() => Text(
+                                  prayer.usingDefaultLocation.value
+                                      ? '${prayer.cityName.value} (position par défaut)'
+                                      : prayer.cityName.value,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.bodySmall(
+                                      color: AppColors.white.withOpacity(0.8)),
+                                )),
+                          ],
+                        ),
                       ),
+                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 6),
@@ -120,17 +131,22 @@ class HomeScreen extends StatelessWidget {
                           const Icon(Icons.access_time_rounded,
                               color: AppColors.gold, size: 20),
                           const SizedBox(width: 10),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Prochaine prière',
-                                  style: AppTextStyles.bodySmall(
-                                      color: AppColors.white.withOpacity(0.7))),
-                              Text(
-                                  '$next à ${prayer.nextPrayerTime.value} · dans $countdown',
-                                  style: AppTextStyles.bodyMedium(
-                                      color: AppColors.white)),
-                            ],
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Prochaine prière',
+                                    style: AppTextStyles.bodySmall(
+                                        color:
+                                            AppColors.white.withOpacity(0.7))),
+                                Text(
+                                    '$next à ${prayer.nextPrayerTime.value} · dans $countdown',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTextStyles.bodyMedium(
+                                        color: AppColors.white)),
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -183,7 +199,8 @@ class HomeScreen extends StatelessWidget {
                 Text(activeP.name,
                     style: AppTextStyles.heading2(color: AppColors.white)),
                 Text(activeP.nameAr,
-                    style: AppTextStyles.arabicSmall(color: AppColors.goldLight)),
+                    style:
+                        AppTextStyles.arabicSmall(color: AppColors.goldLight)),
               ],
             ),
             const Spacer(),
@@ -199,18 +216,48 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildFeatureGrid(BuildContext context) {
     final features = [
-      _Feature('Coran', 'القرآن', '📖', AppColors.primaryDark,
-          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const QuranScreen()))),
-      _Feature('Azkar', 'الأذكار', '🌿', const Color(0xFF2D6A4F),
-          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AzkarListScreen()))),
-      _Feature('Tasbih', 'التسبيح', '📿', const Color(0xFF1A472A),
-          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TasbihScreen()))),
-      _Feature('Qibla', 'القبلة', '🧭', const Color(0xFF386641),
-          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const QiblaScreen()))),
-      _Feature('Calendrier', 'التقويم', '📅', const Color(0xFF357A38),
-          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CalendarScreen()))),
-      _Feature('99 Noms', 'أسماء الله', '✨', const Color(0xFF1E5631),
-          () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NamesOfAllahScreen()))),
+      _Feature(
+          'Coran',
+          'القرآن',
+          '📖',
+          AppColors.primaryDark,
+          () => Navigator.push(
+              context, MaterialPageRoute(builder: (_) => const QuranScreen()))),
+      _Feature(
+          'Azkar',
+          'الأذكار',
+          '🌿',
+          const Color(0xFF2D6A4F),
+          () => Navigator.push(context,
+              MaterialPageRoute(builder: (_) => const AzkarListScreen()))),
+      _Feature(
+          'Tasbih',
+          'التسبيح',
+          '📿',
+          const Color(0xFF1A472A),
+          () => Navigator.push(context,
+              MaterialPageRoute(builder: (_) => const TasbihScreen()))),
+      _Feature(
+          'Qibla',
+          'القبلة',
+          '🧭',
+          const Color(0xFF386641),
+          () => Navigator.push(
+              context, MaterialPageRoute(builder: (_) => const QiblaScreen()))),
+      _Feature(
+          'Calendrier',
+          'التقويم',
+          '📅',
+          const Color(0xFF357A38),
+          () => Navigator.push(context,
+              MaterialPageRoute(builder: (_) => const CalendarScreen()))),
+      _Feature(
+          '99 Noms',
+          'أسماء الله',
+          '✨',
+          const Color(0xFF1E5631),
+          () => Navigator.push(context,
+              MaterialPageRoute(builder: (_) => const NamesOfAllahScreen()))),
     ];
 
     return Column(
@@ -268,8 +315,7 @@ class HomeScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Verset du jour',
-                  style: AppTextStyles.bodySmall(
-                      color: AppColors.goldLight)),
+                  style: AppTextStyles.bodySmall(color: AppColors.goldLight)),
               const Icon(Icons.bookmark_border_rounded,
                   color: AppColors.gold, size: 20),
             ],

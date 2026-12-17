@@ -6,8 +6,8 @@ class QuranText {
   /// Sourate 9 (At-Tawbah) : pas de basmala.
   static bool hasBasmalaHeader(int surah) => surah != 1 && surah != 9;
 
-  static final RegExp _marks = RegExp(
-      '[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]');
+  static final RegExp _marks =
+      RegExp('[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]');
 
   /// Supprime voyelles, signes de récitation et tatweel, et normalise l'alif
   /// wasla, pour comparer des mots quelle que soit l'orthographe.
@@ -32,9 +32,35 @@ class QuranText {
 
   /// Début de chaque juz (sourate, verset), découpage standard.
   static const List<(int, int)> juzStarts = [
-    (1, 1), (2, 142), (2, 253), (3, 93), (4, 24), (4, 148), (5, 82), (6, 111),
-    (7, 88), (8, 41), (9, 93), (11, 6), (12, 53), (15, 1), (17, 1), (18, 75),
-    (21, 1), (23, 1), (25, 21), (27, 56), (29, 46), (33, 31), (36, 28),
-    (39, 32), (41, 47), (46, 1), (51, 31), (58, 1), (67, 1), (78, 1),
+    (1, 1),
+    (2, 142),
+    (2, 253),
+    (3, 93),
+    (4, 24),
+    (4, 148),
+    (5, 82),
+    (6, 111),
+    (7, 88),
+    (8, 41),
+    (9, 93),
+    (11, 6),
+    (12, 53),
+    (15, 1),
+    (17, 1),
+    (18, 75),
+    (21, 1),
+    (23, 1),
+    (25, 21),
+    (27, 56),
+    (29, 46),
+    (33, 31),
+    (36, 28),
+    (39, 32),
+    (41, 47),
+    (46, 1),
+    (51, 31),
+    (58, 1),
+    (67, 1),
+    (78, 1),
   ];
 }

@@ -96,6 +96,5 @@ class TasbihController extends GetxController {
     reset();
   }
 
-  double get progress =>
-      targetCount > 0 ? count.value / targetCount : 0.0;
+  double get progress => targetCount > 0 ? count.value / targetCount : 0.0;
 }

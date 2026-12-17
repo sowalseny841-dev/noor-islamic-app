@@ -21,12 +21,6 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _SectionHeader(title: 'Compte'),
-          _SettingsTile(
-            icon: Icons.person_outline_rounded,
-            title: 'Mon Profil',
-            onTap: () {},
-          ),
           _SectionHeader(title: 'Prière'),
           _SettingsTile(
             icon: Icons.location_on_outlined,

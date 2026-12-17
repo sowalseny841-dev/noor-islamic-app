@@ -66,11 +66,6 @@
 - Fond dégradé vert
 - Angle en degrés visible
 
-### Screenshot 8 — Ummah Community
-**Titre : "Communauté Ummah mondiale"**
-- Feed avec photos de mosquées
-- Likes et utilisateurs visibles
-- Filtre par catégorie
 
 ---
 

@@ -43,14 +43,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       icon: '📿',
       gradientColors: [const Color(0xFF001A3A), const Color(0xFF003A7A)],
     ),
-    _OnboardingData(
-      title: 'Communauté Ummah',
-      titleAr: 'أمة واحدة',
-      description:
-          'Partagez des récitations, des moments spirituels et connectez-vous avec la communauté musulmane.',
-      icon: '🌙',
-      gradientColors: [const Color(0xFF1A0030), const Color(0xFF400070)],
-    ),
   ];
 
   void _nextPage() {

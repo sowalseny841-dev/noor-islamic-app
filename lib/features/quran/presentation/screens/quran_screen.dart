@@ -7,7 +7,9 @@ import '../controllers/quran_controller.dart';
 import 'quran_surah_screen.dart';
 
 class QuranScreen extends StatelessWidget {
-  const QuranScreen({super.key});
+  final bool showBackButton;
+
+  const QuranScreen({super.key, this.showBackButton = true});
 
   @override
   Widget build(BuildContext context) {
@@ -22,11 +24,14 @@ class QuranScreen extends StatelessWidget {
             SliverAppBar(
               expandedHeight: 160,
               pinned: true,
-              leading: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded,
-                    color: Colors.white, size: 20),
-                onPressed: () => Get.back(),
-              ),
+              automaticallyImplyLeading: false,
+              leading: showBackButton
+                  ? IconButton(
+                      icon: const Icon(Icons.arrow_back_ios_new_rounded,
+                          color: Colors.white, size: 20),
+                      onPressed: () => Get.back(),
+                    )
+                  : null,
               actions: [
                 IconButton(
                   icon: const Icon(Icons.headphones_outlined,

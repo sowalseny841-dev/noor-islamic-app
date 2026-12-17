@@ -53,11 +53,6 @@ Noor is the most comprehensive Islamic app for Muslim communities worldwide. Bui
 🧭 QIBLA COMPASS
 • Accurate compass pointing to Mecca (Al-Kaaba)
 
-🌐 UMMAH COMMUNITY
-• Share your Quran recitations
-• Post your Islamic life moments
-• Connect with Muslims worldwide
-
 ✨ 99 NAMES OF ALLAH
 • All Beautiful Names with detailed meanings
 • Arabic, phonetics, and explanation

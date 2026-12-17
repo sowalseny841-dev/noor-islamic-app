@@ -34,9 +34,6 @@ Convertisseur instantané Grégorien ↔ Hijri avec affichage des fêtes islamiq
 🧭 QIBLA
 Boussole précise indiquant la direction de La Mecque depuis votre position.
 
-🌐 COMMUNAUTÉ UMMAH
-Partagez vos récitations et moments de vie islamique avec la communauté mondiale.
-
 ✨ DESIGN PREMIUM
 Interface verte islamique avec accents dorés, polices arabes calligraphiques, animations fluides, et support du mode sombre.
 
@@ -89,7 +86,6 @@ Bienvenue dans Noor, votre compagnon islamique complet !
 • Tasbih électronique avec perles animées
 • Calendrier Hijri convertisseur
 • Boussole Qibla
-• Communauté Ummah
 • Mode sombre et clair
 
 JazakAllahu Khairan pour votre confiance 🌙

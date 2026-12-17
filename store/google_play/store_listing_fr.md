@@ -56,11 +56,6 @@ Noor est l'application islamique la plus complète pour les musulmans francophon
 • Boussole précise pointant vers La Mecque
 • Angle exact de la Qibla selon votre position
 
-🌐 COMMUNAUTÉ UMMAH
-• Partagez vos récitations du Coran
-• Publiez vos moments de vie islamique
-• Rejoignez des millions de musulmans francophones
-
 ✨ 99 NOMS D'ALLAH
 • Tous les beaux noms avec signification détaillée
 • Arabe, phonétique et explication en français

@@ -12,7 +12,6 @@ Une application mobile islamique premium développée avec **Flutter 3.24+**, **
 | 📿 **Tasbih** | Compteur électronique avec perles animées, vibration |
 | 📅 **Calendrier** | Convertisseur grégorien ↔ hijri, fêtes islamiques |
 | 🧭 **Qibla** | Boussole pointant vers La Mecque |
-| 🌐 **Ummah** | Feed social communautaire |
 | ⚙️ **Paramètres** | Thème, langue, méthode de calcul, notifications |
 
 ## Structure du Projet
@@ -33,7 +32,6 @@ lib/
 │   ├── quran/             # QuranScreen + QuranSurahScreen + Controller
 │   ├── tasbih/            # TasbihScreen + Controller
 │   ├── calendar/          # CalendarScreen (Hijri + Gregorian)
-│   ├── ummah/             # UmmahScreen (social feed)
 │   └── settings/          # SettingsScreen + QiblaScreen
 └── shared/
     ├── models/            # PrayerModel, AzkarModel

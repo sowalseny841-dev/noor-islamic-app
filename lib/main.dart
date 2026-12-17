@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'core/utils/hijri_utils.dart';
 import 'shared/services/storage_service.dart';
 import 'shared/services/location_service.dart';
 import 'shared/services/notification_service.dart';
+import 'features/prayer/presentation/controllers/prayer_controller.dart';
 import 'app.dart';
 
 void main() async {
@@ -19,6 +22,10 @@ void main() async {
     statusBarIconBrightness: Brightness.light,
   ));
 
+  // Données de format de date (sinon DateFormat(..., 'fr') lève une exception).
+  await initializeDateFormatting('fr');
+  await initializeDateFormatting('ar');
+
   // Initialize services
   await Get.putAsync(() => StorageService().init());
   try {
@@ -31,6 +38,11 @@ void main() async {
   } catch (_) {
     Get.put(NotificationService());
   }
+
+  final storage = Get.find<StorageService>();
+  HijriDate.offset = storage.hijriOffset;
+  await storage.resetAzkarIfNewDay();
+  Get.put(PrayerController(), permanent: true);
 
   runApp(const NoorApp());
 }

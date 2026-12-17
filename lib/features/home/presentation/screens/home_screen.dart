@@ -17,7 +17,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final prayer = Get.put(PrayerController());
+    final prayer = Get.find<PrayerController>();
     final storage = Get.find<StorageService>();
 
     return Scaffold(
@@ -70,14 +70,16 @@ class HomeScreen extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Obx(() => Text(
-                                'As-salamu Alaykum 🌙',
-                                style: AppTextStyles.heading3(
-                                    color: AppColors.white),
-                              )),
+                          Text(
+                            'As-salamu Alaykum 🌙',
+                            style: AppTextStyles.heading3(
+                                color: AppColors.white),
+                          ),
                           const SizedBox(height: 4),
                           Obx(() => Text(
-                                storage.cityName,
+                                prayer.usingDefaultLocation.value
+                                    ? '${prayer.cityName.value} (position par défaut)'
+                                    : prayer.cityName.value,
                                 style: AppTextStyles.bodySmall(
                                     color: AppColors.white.withOpacity(0.8)),
                               )),
@@ -122,7 +124,8 @@ class HomeScreen extends StatelessWidget {
                               Text('Prochaine prière',
                                   style: AppTextStyles.bodySmall(
                                       color: AppColors.white.withOpacity(0.7))),
-                              Text('$next dans $countdown',
+                              Text(
+                                  '$next à ${prayer.nextPrayerTime.value} · dans $countdown',
                                   style: AppTextStyles.bodyMedium(
                                       color: AppColors.white)),
                             ],

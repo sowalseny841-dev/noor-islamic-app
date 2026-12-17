@@ -1,9 +1,11 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:get/get.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/utils/prayer_time_utils.dart';
 import '../../../../shared/services/storage_service.dart';
 
 class QiblaScreen extends StatefulWidget {
@@ -14,31 +16,34 @@ class QiblaScreen extends StatefulWidget {
 }
 
 class _QiblaScreenState extends State<QiblaScreen> {
-  double _qiblaAngle = 0;
+  late final double _qiblaAngle;
+  late final bool _defaultLocation;
+  late final String _city;
+  bool _wasAligned = false;
+
+  /// Tolérance (en degrés) pour considérer le téléphone aligné sur la Qibla.
+  static const double _tolerance = 5;
 
   @override
   void initState() {
     super.initState();
-    _calculateQiblaAngle();
+    final storage = Get.find<StorageService>();
+    _qiblaAngle =
+        PrayerTimeUtils.qiblaDirection(storage.latitude, storage.longitude);
+    _defaultLocation = !storage.hasSavedLocation;
+    _city = storage.cityName;
   }
 
-  void _calculateQiblaAngle() {
-    final storage = Get.find<StorageService>();
-    const kaabaLat = 21.4225 * math.pi / 180;
-    const kaabaLng = 39.8262 * math.pi / 180;
-    final userLat = storage.latitude * math.pi / 180;
-    final userLng = storage.longitude * math.pi / 180;
-
-    final dLng = kaabaLng - userLng;
-    final y = math.sin(dLng) * math.cos(kaabaLat);
-    final x = math.cos(userLat) * math.sin(kaabaLat) -
-        math.sin(userLat) * math.cos(kaabaLat) * math.cos(dLng);
-    final bearing = math.atan2(y, x) * 180 / math.pi;
-    setState(() => _qiblaAngle = (bearing + 360) % 360);
+  /// Écart signé entre le cap du téléphone et la Qibla, dans [-180, 180].
+  double _delta(double heading) {
+    var d = (_qiblaAngle - heading) % 360;
+    if (d > 180) d -= 360;
+    return d;
   }
 
   @override
   Widget build(BuildContext context) {
+    final white70 = AppColors.white.withValues(alpha: 0.8);
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
@@ -69,65 +74,68 @@ class _QiblaScreenState extends State<QiblaScreen> {
                   ],
                 ),
               ),
+              if (_defaultLocation)
+                _InfoBanner(
+                  icon: Icons.location_off_outlined,
+                  text: 'Position non définie : direction calculée depuis $_city. '
+                      'Définissez votre position dans les Réglages.',
+                ),
               const Spacer(),
-              // Compass
               StreamBuilder<CompassEvent>(
                 stream: FlutterCompass.events,
                 builder: (ctx, snap) {
-                  double compassAngle = 0;
-                  if (snap.hasData && snap.data?.heading != null) {
-                    compassAngle = snap.data!.heading!;
+                  final heading = snap.data?.heading;
+                  if (FlutterCompass.events == null ||
+                      (snap.connectionState == ConnectionState.active &&
+                          heading == null)) {
+                    return _NoSensor(qiblaAngle: _qiblaAngle);
                   }
-                  final qiblaRotation =
-                      (_qiblaAngle - compassAngle) * math.pi / 180;
+                  if (heading == null) {
+                    return const CircularProgressIndicator(color: AppColors.gold);
+                  }
+                  final delta = _delta(heading);
+                  final aligned = delta.abs() <= _tolerance;
+                  if (aligned && !_wasAligned) HapticFeedback.mediumImpact();
+                  _wasAligned = aligned;
 
                   return Column(
                     children: [
+                      // Repère fixe : l'axe du téléphone.
+                      Icon(Icons.arrow_drop_down_rounded,
+                          size: 40,
+                          color: aligned ? AppColors.gold : AppColors.white),
                       Transform.rotate(
-                        angle: qiblaRotation,
-                        child: _CompassWidget(),
+                        // Le cadran tourne pour que « N » pointe vers le nord réel.
+                        angle: -heading * math.pi / 180,
+                        child: _CompassWidget(qiblaAngle: _qiblaAngle),
                       ),
                       const SizedBox(height: 24),
                       Text(
-                        '${_qiblaAngle.toStringAsFixed(1)}°',
-                        style: AppTextStyles.heading2(color: AppColors.white),
+                        aligned
+                            ? 'Vous êtes face à la Qibla'
+                            : delta > 0
+                                ? 'Tournez à droite de ${delta.abs().round()}°'
+                                : 'Tournez à gauche de ${delta.abs().round()}°',
+                        style: AppTextStyles.heading3(
+                            color: aligned ? AppColors.gold : AppColors.white),
                       ),
+                      const SizedBox(height: 4),
                       Text(
-                        'Direction de la Qibla',
-                        style: AppTextStyles.bodyMedium(
-                            color: AppColors.white.withOpacity(0.8)),
+                        'Qibla : ${_qiblaAngle.toStringAsFixed(1)}° depuis le nord',
+                        style: AppTextStyles.bodyMedium(color: white70),
                       ),
                     ],
                   );
                 },
               ),
               const Spacer(),
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(16),
-                    border:
-                        Border.all(color: AppColors.gold.withOpacity(0.3)),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.info_outline_rounded,
-                          color: AppColors.gold, size: 20),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          'Éloignez-vous des objets métalliques pour une lecture précise.',
-                          style: AppTextStyles.bodySmall(
-                              color: AppColors.white.withOpacity(0.8)),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              const _InfoBanner(
+                icon: Icons.info_outline_rounded,
+                text: 'Tenez le téléphone à plat, loin des objets métalliques. '
+                    'Si la boussole semble fausse, calibrez-la en dessinant un '
+                    '« 8 » dans l\'air avec le téléphone.',
               ),
+              const SizedBox(height: 16),
             ],
           ),
         ),
@@ -136,40 +144,89 @@ class _QiblaScreenState extends State<QiblaScreen> {
   }
 }
 
-class _CompassWidget extends StatelessWidget {
+class _InfoBanner extends StatelessWidget {
+  final IconData icon;
+  final String text;
+
+  const _InfoBanner({required this.icon, required this.text});
+
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 260,
-      height: 260,
-      child: CustomPaint(
-        painter: _CompassPainter(),
-        child: Center(
-          child: Container(
-            width: 60,
-            height: 60,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: AppColors.goldGradient,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.gold.withOpacity(0.4),
-                  blurRadius: 16,
-                  spreadRadius: 4,
-                ),
-              ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.gold.withValues(alpha: 0.3)),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: AppColors.gold, size: 20),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(text,
+                  style: AppTextStyles.bodySmall(
+                      color: AppColors.white.withValues(alpha: 0.85))),
             ),
-            child: const Center(
-              child: Text('🕋', style: TextStyle(fontSize: 28)),
-            ),
-          ),
+          ],
         ),
       ),
     );
   }
 }
 
+class _NoSensor extends StatelessWidget {
+  final double qiblaAngle;
+
+  const _NoSensor({required this.qiblaAngle});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        children: [
+          const Icon(Icons.explore_off_outlined, color: AppColors.gold, size: 56),
+          const SizedBox(height: 16),
+          Text('Boussole indisponible sur cet appareil',
+              textAlign: TextAlign.center,
+              style: AppTextStyles.heading3(color: AppColors.white)),
+          const SizedBox(height: 8),
+          Text(
+            'La Qibla se trouve à ${qiblaAngle.toStringAsFixed(1)}° depuis le nord '
+            '(dans le sens des aiguilles d\'une montre).',
+            textAlign: TextAlign.center,
+            style: AppTextStyles.bodyMedium(
+                color: AppColors.white.withValues(alpha: 0.85)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CompassWidget extends StatelessWidget {
+  final double qiblaAngle;
+
+  const _CompassWidget({required this.qiblaAngle});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 270,
+      height: 270,
+      child: CustomPaint(painter: _CompassPainter(qiblaAngle: qiblaAngle)),
+    );
+  }
+}
+
 class _CompassPainter extends CustomPainter {
+  final double qiblaAngle;
+
+  _CompassPainter({required this.qiblaAngle});
+
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
@@ -201,9 +258,9 @@ class _CompassPainter extends CustomPainter {
       );
     }
 
-    // North arrow
+    // Flèche du nord
     final arrowPaint = Paint()
-      ..color = AppColors.gold
+      ..color = const Color(0xFFE57373)
       ..style = PaintingStyle.fill;
     final path = Path();
     path.moveTo(center.dx, center.dy - radius + 30);
@@ -225,7 +282,7 @@ class _CompassPainter extends CustomPainter {
       textPainter.text = TextSpan(
         text: dirs[i],
         style: TextStyle(
-          color: i == 0 ? AppColors.gold : Colors.white.withOpacity(0.7),
+          color: i == 0 ? const Color(0xFFE57373) : Colors.white.withValues(alpha: 0.7),
           fontSize: 14,
           fontWeight: FontWeight.bold,
         ),
@@ -233,8 +290,28 @@ class _CompassPainter extends CustomPainter {
       textPainter.layout();
       textPainter.paint(canvas, pos);
     }
+
+    // Aiguille de la Qibla (angle mesuré depuis le nord, sens horaire).
+    final q = qiblaAngle * math.pi / 180 - math.pi / 2;
+    final needle = Paint()
+      ..color = AppColors.gold
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round;
+    final tip = Offset(center.dx + (radius - 48) * math.cos(q),
+        center.dy + (radius - 48) * math.sin(q));
+    canvas.drawLine(center, tip, needle);
+    canvas.drawCircle(center, 6, Paint()..color = AppColors.gold);
+    final kaaba = TextPainter(
+      text: const TextSpan(text: '🕋', style: TextStyle(fontSize: 26)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    kaaba.paint(
+        canvas,
+        Offset(center.dx + (radius - 30) * math.cos(q) - kaaba.width / 2,
+            center.dy + (radius - 30) * math.sin(q) - kaaba.height / 2));
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _CompassPainter oldDelegate) =>
+      oldDelegate.qiblaAngle != qiblaAngle;
 }

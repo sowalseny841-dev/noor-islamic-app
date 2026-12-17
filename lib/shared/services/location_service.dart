@@ -47,6 +47,22 @@ class LocationService extends GetxService {
     }
   }
 
+  /// Recherche une ville saisie manuellement (quand le GPS est indisponible).
+  Future<Map<String, dynamic>?> searchCity(String query) async {
+    try {
+      final results = await locationFromAddress(query);
+      if (results.isEmpty) return null;
+      final r = results.first;
+      return {
+        'latitude': r.latitude,
+        'longitude': r.longitude,
+        'city': query.trim(),
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<bool> hasPermission() async {
     final permission = await Geolocator.checkPermission();
     return permission == LocationPermission.always ||

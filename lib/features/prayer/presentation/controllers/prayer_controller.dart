@@ -1,7 +1,5 @@
 import 'dart:async';
-import 'package:adhan_dart/adhan_dart.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import '../../../../core/utils/prayer_time_utils.dart';
 import '../../../../shared/models/prayer_model.dart';
 import '../../../../shared/services/location_service.dart';
@@ -9,6 +7,10 @@ import '../../../../shared/services/notification_service.dart';
 import '../../../../shared/services/storage_service.dart';
 
 class PrayerController extends GetxController {
+  /// Nombre de jours pour lesquels les adhans sont programmés à l'avance,
+  /// pour que les notifications continuent même si l'app n'est pas ouverte.
+  static const int notificationDays = 7;
+
   final StorageService _storage = Get.find<StorageService>();
   final LocationService _location = Get.find<LocationService>();
   final NotificationService _notifications = Get.find<NotificationService>();
@@ -16,19 +18,29 @@ class PrayerController extends GetxController {
   final RxList<PrayerModel> prayers = <PrayerModel>[].obs;
   final RxString currentPrayerName = ''.obs;
   final RxString nextPrayerName = ''.obs;
+  final RxString nextPrayerTime = ''.obs;
   final RxString nextPrayerCountdown = ''.obs;
   final RxString cityName = ''.obs;
   final RxBool isLoading = true.obs;
   final RxString currentTime = ''.obs;
 
-  PrayerTimes? _prayerTimes;
+  /// Vrai si la position GPS n'a jamais pu être obtenue (horaires par défaut).
+  final RxBool usingDefaultLocation = false.obs;
+
+  PrayerDay? _today;
+  PrayerDay? _tomorrow;
   Timer? _timer;
+
+  PrayerDay? get today => _today;
 
   @override
   void onInit() {
     super.onInit();
     cityName.value = _storage.cityName;
-    _loadPrayerTimes();
+    usingDefaultLocation.value = !_storage.hasSavedLocation;
+    // Affichage immédiat avec la dernière position connue, puis mise à jour GPS.
+    _computeTimes();
+    _refreshFromGps();
     _startTimer();
   }
 
@@ -39,17 +51,25 @@ class PrayerController extends GetxController {
   }
 
   void _startTimer() {
-    _timer = Timer.periodic(const Duration(seconds: 30), (_) {
-      _updateCurrentPrayer();
-      currentTime.value = DateFormat('hh:mm a').format(DateTime.now());
-    });
-    currentTime.value = DateFormat('hh:mm a').format(DateTime.now());
+    _tick();
+    _timer = Timer.periodic(const Duration(seconds: 20), (_) => _tick());
   }
 
-  Future<void> _loadPrayerTimes() async {
-    isLoading.value = true;
+  void _tick() {
+    final now = DateTime.now();
+    currentTime.value = _format(now);
+    // Changement de jour : on recalcule les horaires (et on prolonge les adhans).
+    if (_today != null && !_isSameDay(_today!.date, now)) {
+      _computeTimes();
+      _scheduleNotificationsIfEnabled();
+      return;
+    }
+    _updateCurrentPrayer();
+  }
+
+  Future<void> _refreshFromGps() async {
+    isLoading.value = prayers.isEmpty;
     try {
-      // Try to get current location
       final loc = await _location.getCurrentLocation();
       if (loc != null) {
         await _storage.saveLocation(
@@ -58,94 +78,104 @@ class PrayerController extends GetxController {
           city: loc['city'],
         );
         cityName.value = loc['city'];
+        usingDefaultLocation.value = false;
       }
-
-      _prayerTimes = PrayerTimeUtils.getPrayerTimes(
-        latitude: _storage.latitude,
-        longitude: _storage.longitude,
-        method: _storage.calculationMethod,
-      );
-
-      _updatePrayerList();
-      _updateCurrentPrayer();
-      if (_storage.notificationsEnabled) {
-        await _scheduleNotifications();
-      }
-    } catch (e) {
-      _loadDefaultPrayerTimes();
-    } finally {
-      isLoading.value = false;
+    } catch (_) {
+      // On garde la dernière position connue.
     }
+    _computeTimes();
+    isLoading.value = false;
+    await _scheduleNotificationsIfEnabled();
   }
 
-  void _loadDefaultPrayerTimes() {
-    _prayerTimes = PrayerTimeUtils.getPrayerTimes(
+  void _computeTimes() {
+    final now = DateTime.now();
+    final settings = _storage.prayerSettings;
+    _today = PrayerTimeUtils.computeDay(
       latitude: _storage.latitude,
       longitude: _storage.longitude,
+      date: now,
+      settings: settings,
     );
-    _updatePrayerList();
+    _tomorrow = PrayerTimeUtils.computeDay(
+      latitude: _storage.latitude,
+      longitude: _storage.longitude,
+      date: now.add(const Duration(days: 1)),
+      settings: settings,
+    );
     _updateCurrentPrayer();
   }
 
-  void _updatePrayerList() {
-    if (_prayerTimes == null) return;
-    final pt = _prayerTimes!;
-    final current = PrayerTimeUtils.prayerToString(
-        PrayerTimeUtils.getCurrentPrayer(pt));
+  void _updateCurrentPrayer() {
+    if (_today == null || _tomorrow == null) return;
+    final now = DateTime.now();
+    final current = PrayerTimeUtils.currentPrayer(_today!, now);
+    final next = PrayerTimeUtils.nextPrayer(_today!, _tomorrow!, now);
+
+    currentPrayerName.value = current?.nameFr ?? '';
+    nextPrayerName.value = next.prayer.nameFr;
+    nextPrayerTime.value = _format(next.time);
+    nextPrayerCountdown.value =
+        PrayerTimeUtils.formatCountdown(next.time.difference(now));
 
     prayers.value = PrayerModel.fromPrayerTimes(
-      fajr: PrayerTimeUtils.formatTime(pt.fajr),
-      sunrise: PrayerTimeUtils.formatTime(pt.sunrise),
-      dhuhr: PrayerTimeUtils.formatTime(pt.dhuhr),
-      asr: PrayerTimeUtils.formatTime(pt.asr),
-      maghrib: PrayerTimeUtils.formatTime(pt.maghrib),
-      isha: PrayerTimeUtils.formatTime(pt.isha),
-      activePrayer: current,
+      fajr: _format(_today!.timeOf(DailyPrayer.fajr)),
+      sunrise: _format(_today!.timeOf(DailyPrayer.sunrise)),
+      dhuhr: _format(_today!.timeOf(DailyPrayer.dhuhr)),
+      asr: _format(_today!.timeOf(DailyPrayer.asr)),
+      maghrib: _format(_today!.timeOf(DailyPrayer.maghrib)),
+      isha: _format(_today!.timeOf(DailyPrayer.isha)),
+      activePrayer: current?.nameFr ?? '',
     );
   }
 
-  void _updateCurrentPrayer() {
-    if (_prayerTimes == null) return;
-    final current = PrayerTimeUtils.getCurrentPrayer(_prayerTimes!);
-    final next = _prayerTimes!.nextPrayer(date: DateTime.now());
-    currentPrayerName.value = PrayerTimeUtils.prayerToString(current);
-    nextPrayerName.value = PrayerTimeUtils.prayerToString(next);
-    nextPrayerCountdown.value =
-        PrayerTimeUtils.getNextPrayerCountdown(_prayerTimes!);
-    _updatePrayerList();
-  }
+  Future<void> _scheduleNotificationsIfEnabled() async {
+    try {
+      await _notifications.cancelAllPrayerNotifications();
+      if (!_storage.notificationsEnabled) return;
 
-  Future<void> _scheduleNotifications() async {
-    if (_prayerTimes == null) return;
-    await _notifications.cancelAllPrayerNotifications();
-    final pt = _prayerTimes!;
-    final prayersList = [
-      {'name': 'Fajr', 'time': pt.fajr},
-      {'name': 'Dhuhr', 'time': pt.dhuhr},
-      {'name': 'Asr', 'time': pt.asr},
-      {'name': 'Maghrib', 'time': pt.maghrib},
-      {'name': 'Isha', 'time': pt.isha},
-    ];
-
-    for (int i = 0; i < prayersList.length; i++) {
-      final p = prayersList[i];
-      final time = p['time'] as DateTime?;
-      if (time != null && time.isAfter(DateTime.now())) {
-        await _notifications.schedulePrayerNotification(
-          id: i + 100,
-          prayerName: p['name'] as String,
-          prayerTime: PrayerTimeUtils.formatTime(time),
-          scheduledTime: time,
+      final now = DateTime.now();
+      final settings = _storage.prayerSettings;
+      for (int d = 0; d < notificationDays; d++) {
+        final day = PrayerTimeUtils.computeDay(
+          latitude: _storage.latitude,
+          longitude: _storage.longitude,
+          date: now.add(Duration(days: d)),
+          settings: settings,
         );
+        for (final p in DailyPrayer.values.where((p) => p.isObligatory)) {
+          final time = day.timeOf(p);
+          if (!time.isAfter(now)) continue;
+          await _notifications.schedulePrayerNotification(
+            // Identifiant stable : 1000 + jour * 10 + prière.
+            id: 1000 + d * 10 + p.index,
+            prayerName: p.nameFr,
+            prayerTime: _format(time),
+            scheduledTime: time,
+          );
+        }
       }
+    } catch (_) {
+      // Les notifications ne doivent jamais empêcher l'affichage des horaires.
     }
   }
 
-  Future<void> refreshLocation() async {
-    await _loadPrayerTimes();
+  /// À appeler après un changement de réglage (méthode, madhab, ajustements…).
+  Future<void> recompute() async {
+    cityName.value = _storage.cityName;
+    usingDefaultLocation.value = !_storage.hasSavedLocation;
+    _computeTimes();
+    await _scheduleNotificationsIfEnabled();
   }
 
-  String get fajrTime => _prayerTimes != null
-      ? PrayerTimeUtils.formatTime(_prayerTimes!.fajr)
-      : '--:--';
+  Future<void> refreshLocation() => _refreshFromGps();
+
+  String _format(DateTime t) =>
+      PrayerTimeUtils.formatTime(t, use24h: _storage.use24hFormat);
+
+  static bool _isSameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  String get fajrTime =>
+      _today != null ? _format(_today!.timeOf(DailyPrayer.fajr)) : '--:--';
 }

@@ -1,5 +1,4 @@
 import 'package:awesome_notifications/awesome_notifications.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/theme/app_colors.dart';
 
@@ -51,12 +50,19 @@ class NotificationService extends GetxService {
         id: id,
         channelKey: prayerChannelKey,
         title: '🕌 $prayerName',
-        body: "Il est l'heure de la prière $prayerName ($prayerTime)",
+        body: "C'est l'heure de la prière de $prayerName ($prayerTime)",
+        category: NotificationCategory.Reminder,
         notificationLayout: NotificationLayout.Default,
         color: AppColors.primary,
         wakeUpScreen: true,
       ),
-      schedule: NotificationCalendar.fromDate(date: scheduledTime),
+      // preciseAlarm + allowWhileIdle : sinon Android peut retarder
+      // la notification de plusieurs minutes en mode économie d'énergie.
+      schedule: NotificationCalendar.fromDate(
+        date: scheduledTime,
+        preciseAlarm: true,
+        allowWhileIdle: true,
+      ),
     );
   }
 
@@ -85,7 +91,7 @@ class NotificationService extends GetxService {
   }
 
   Future<void> cancelAllPrayerNotifications() async {
-    await AwesomeNotifications().cancelNotificationsByChannelKey(prayerChannelKey);
+    await AwesomeNotifications().cancelSchedulesByChannelKey(prayerChannelKey);
   }
 
   Future<void> cancelAll() async {

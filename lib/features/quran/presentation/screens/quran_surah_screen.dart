@@ -1,57 +1,76 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../domain/quran_text.dart';
 import '../controllers/quran_controller.dart';
 
-class QuranSurahScreen extends StatelessWidget {
+class QuranSurahScreen extends StatefulWidget {
   final Map<String, dynamic> surah;
 
-  const QuranSurahScreen({super.key, required this.surah});
+  /// Verset vers lequel défiler à l'ouverture (signet, juz, reprise).
+  final int initialAyah;
 
-  // Sample ayahs for Al-Fatihah (surah 1)
-  static const List<Map<String, String>> _fatihahAyahs = [
-    {
-      'number': '1',
-      'arabic': 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-      'translation': 'Au nom d\'Allah, le Tout Miséricordieux, le Très Miséricordieux',
-    },
-    {
-      'number': '2',
-      'arabic': 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
-      'translation': 'Louange à Allah, Seigneur de l\'univers',
-    },
-    {
-      'number': '3',
-      'arabic': 'الرَّحْمَٰنِ الرَّحِيمِ',
-      'translation': 'Le Tout Miséricordieux, le Très Miséricordieux',
-    },
-    {
-      'number': '4',
-      'arabic': 'مَالِكِ يَوْمِ الدِّينِ',
-      'translation': 'Maître du Jour de la rétribution.',
-    },
-    {
-      'number': '5',
-      'arabic': 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
-      'translation': 'C\'est Toi [Seul] que nous adorons, et c\'est Toi [Seul] dont nous implorons le secours.',
-    },
-    {
-      'number': '6',
-      'arabic': 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
-      'translation': 'Guide-nous dans le droit chemin',
-    },
-    {
-      'number': '7',
-      'arabic': 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
-      'translation': 'le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.',
-    },
-  ];
+  const QuranSurahScreen({super.key, required this.surah, this.initialAyah = 1});
+
+  @override
+  State<QuranSurahScreen> createState() => _QuranSurahScreenState();
+}
+
+class _QuranSurahScreenState extends State<QuranSurahScreen> {
+  final QuranController controller = Get.find<QuranController>();
+  final Map<int, GlobalKey> _ayahKeys = {};
+  Worker? _playingWorker;
+
+  int get _surahNumber => widget.surah['number'] as int;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+    // Suit le verset récité à l'écran.
+    _playingWorker = ever<int>(controller.playingAyah, (ayah) {
+      if (ayah > 0 && controller.playingSurah.value == _surahNumber) {
+        _scrollTo(ayah);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _playingWorker?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    await controller.fetchSurahAyahs(_surahNumber);
+    // Reprise de lecture : on retient la sourate ouverte, sans écraser un
+    // marque-page plus précis déjà posé dans cette même sourate.
+    final ayahs = controller.currentAyahs;
+    final last = controller.lastRead.value;
+    if (ayahs.isNotEmpty && (last == null || !last.startsWith('$_surahNumber:'))) {
+      final start = widget.initialAyah.clamp(1, ayahs.length);
+      await controller.markLastRead(ayahs[start - 1]);
+    }
+    if (widget.initialAyah > 1) {
+      WidgetsBinding.instance
+          .addPostFrameCallback((_) => _scrollTo(widget.initialAyah));
+    }
+  }
+
+  void _scrollTo(int ayah) {
+    final ctx = _ayahKeys[ayah]?.currentContext;
+    if (ctx != null) {
+      Scrollable.ensureVisible(ctx,
+          duration: const Duration(milliseconds: 400), alignment: 0.1);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<QuranController>();
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final fg = isDark ? AppColors.white : AppColors.textPrimaryLight;
 
     return Scaffold(
       backgroundColor:
@@ -61,255 +80,395 @@ class QuranSurahScreen extends StatelessWidget {
             isDark ? AppColors.surfaceDark : const Color(0xFFFFFBF0),
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: isDark ? AppColors.white : AppColors.textPrimaryLight,
-              size: 20),
+          icon: Icon(Icons.arrow_back_ios_new_rounded, color: fg, size: 20),
           onPressed: () => Get.back(),
         ),
         title: Column(
           children: [
-            Text(surah['name'],
-                style: AppTextStyles.heading3(
-                    color: isDark
-                        ? AppColors.white
-                        : AppColors.textPrimaryLight)),
-            Text('Juz ${surah['juz']}, Page1',
-                style: AppTextStyles.bodySmall()),
+            Text(widget.surah['name'], style: AppTextStyles.heading3(color: fg)),
+            Text(
+              '${widget.surah['type']} · ${widget.surah['verses']} versets',
+              style: AppTextStyles.bodySmall(),
+            ),
           ],
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Icon(Icons.bookmark_border_rounded,
-                color: isDark ? AppColors.white : AppColors.textPrimaryLight),
-            onPressed: () => controller.toggleBookmark(1),
-          ),
-          Obx(() => IconButton(
-                icon: Icon(Icons.headset_rounded,
-                    color: controller.isPlaying.value
-                        ? AppColors.primary
-                        : (isDark
-                            ? AppColors.white
-                            : AppColors.textPrimaryLight)),
-                onPressed: controller.togglePlayPause,
-              )),
-          IconButton(
-            icon: Icon(Icons.more_horiz_rounded,
-                color: isDark ? AppColors.white : AppColors.textPrimaryLight),
-            onPressed: () {},
+            icon: Icon(Icons.text_fields_rounded, color: fg),
+            tooltip: 'Affichage',
+            onPressed: () => _showDisplayOptions(context),
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.all(20),
-              children: [
-                // Surah header
-                Center(
-                  child: Column(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 40, vertical: 10),
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                              color: AppColors.gold.withOpacity(0.5), width: 2),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          'سُورَةُ ${surah['nameAr']}',
-                          style: AppTextStyles.arabicLarge(
-                              color: isDark
-                                  ? AppColors.gold
-                                  : AppColors.primaryDark),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-                          style: AppTextStyles.arabicMedium(
-                              color: isDark
-                                  ? AppColors.textPrimaryDark
-                                  : AppColors.textPrimaryLight)),
-                    ],
-                  ),
+      body: Obx(() {
+        if (controller.isLoadingAyahs.value) {
+          return const Center(
+              child: CircularProgressIndicator(color: AppColors.primary));
+        }
+        if (controller.ayahsError.value.isNotEmpty ||
+            controller.loadedSurahNumber.value != _surahNumber) {
+          return _ErrorView(
+            message: controller.ayahsError.value.isNotEmpty
+                ? controller.ayahsError.value
+                : 'Chargement impossible.',
+            onRetry: _load,
+          );
+        }
+        final ayahs = controller.currentAyahs;
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              _SurahHeader(surah: widget.surah, isDark: isDark),
+              const SizedBox(height: 24),
+              for (final ayah in ayahs)
+                _AyahTile(
+                  key: _ayahKeys.putIfAbsent(
+                      ayah.numberInSurah, () => GlobalKey()),
+                  ayah: ayah,
+                  isDark: isDark,
+                  controller: controller,
                 ),
-                const SizedBox(height: 24),
-                // Ayahs
-                ..._fatihahAyahs.map((ayah) => _AyahTile(
-                      ayah: ayah,
-                      isDark: isDark,
-                      controller: controller,
-                    )),
-              ],
-            ),
+            ],
           ),
-          // Audio controls
-          _buildAudioControls(context, controller, isDark),
-        ],
-      ),
+        );
+      }),
+      bottomNavigationBar: _AudioBar(controller: controller, surah: _surahNumber),
     );
   }
 
-  Widget _buildAudioControls(
-      BuildContext context, QuranController controller, bool isDark) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.surfaceDark : AppColors.white,
-        boxShadow: [
-          BoxShadow(
-              color: Colors.black.withOpacity(0.06),
-              blurRadius: 10,
-              offset: const Offset(0, -2))
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            Text(
-              '1.0x',
-              style: AppTextStyles.bodyMedium(color: AppColors.primary)
-                  .copyWith(fontWeight: FontWeight.w600),
-            ),
-            IconButton(
-              icon: const Icon(Icons.replay_10_rounded),
-              onPressed: () {},
-              color: isDark ? AppColors.white : AppColors.textPrimaryLight,
-            ),
-            GestureDetector(
-              onTap: controller.togglePlayPause,
-              child: Container(
-                width: 54,
-                height: 54,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: AppColors.primaryGradient,
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primary.withOpacity(0.3),
-                      blurRadius: 12,
-                      spreadRadius: 2,
+  void _showDisplayOptions(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Obx(() => Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('Affichage', style: AppTextStyles.heading3()),
+                  const SizedBox(height: 12),
+                  SwitchListTile(
+                    title: const Text('Traduction française (Hamidullah)'),
+                    value: controller.showTranslation.value,
+                    activeColor: AppColors.primary,
+                    onChanged: (_) => controller.toggleTranslation(),
+                  ),
+                  ListTile(
+                    title: const Text('Taille du texte arabe'),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                            icon: const Icon(Icons.remove_circle_outline),
+                            onPressed: controller.decreaseFontSize),
+                        Text('${controller.fontSize.value.toInt()}'),
+                        IconButton(
+                            icon: const Icon(Icons.add_circle_outline),
+                            onPressed: controller.increaseFontSize),
+                      ],
                     ),
-                  ],
-                ),
-                child: Obx(() => Icon(
-                      controller.isPlaying.value
-                          ? Icons.pause_rounded
-                          : Icons.play_arrow_rounded,
-                      color: Colors.white,
-                      size: 30,
-                    )),
-              ),
-            ),
-            IconButton(
-              icon: const Icon(Icons.forward_10_rounded),
-              onPressed: () {},
-              color: isDark ? AppColors.white : AppColors.textPrimaryLight,
-            ),
-            IconButton(
-              icon: const Icon(Icons.repeat_rounded),
-              onPressed: () {},
-              color: isDark ? AppColors.white : AppColors.textSecondaryLight,
-            ),
-          ],
+                  ),
+                  const Divider(),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text('Récitateur', style: AppTextStyles.bodyLarge()),
+                  ),
+                  for (final r in QuranController.reciters)
+                    RadioListTile<String>(
+                      dense: true,
+                      title: Text(r.name),
+                      value: r.edition,
+                      groupValue: controller.selectedReciter.value,
+                      activeColor: AppColors.primary,
+                      onChanged: (v) => controller.selectReciter(v!),
+                    ),
+                ],
+              )),
         ),
       ),
     );
   }
 }
 
-class _AyahTile extends StatelessWidget {
-  final Map<String, String> ayah;
+class _SurahHeader extends StatelessWidget {
+  final Map<String, dynamic> surah;
   final bool isDark;
-  final QuranController controller;
 
-  const _AyahTile(
-      {required this.ayah, required this.isDark, required this.controller});
+  const _SurahHeader({required this.surah, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 20),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark
-            ? AppColors.cardDark
-            : const Color(0xFFFFFDF5),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-            color: AppColors.gold.withOpacity(0.15), width: 1),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Ayah number badge
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.gold, width: 1.5),
-                ),
-                child: Center(
-                  child: Text(
-                    ayah['number']!,
-                    style: AppTextStyles.bodySmall(color: AppColors.gold)
-                        .copyWith(fontWeight: FontWeight.bold),
+    final number = surah['number'] as int;
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
+          decoration: BoxDecoration(
+            border: Border.all(
+                color: AppColors.gold.withValues(alpha: 0.5), width: 2),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            'سُورَةُ ${surah['nameAr'].toString().replaceFirst('سُورَةُ ', '')}',
+            style: AppTextStyles.arabicLarge(
+                color: isDark ? AppColors.gold : AppColors.primaryDark),
+            textDirection: TextDirection.rtl,
+          ),
+        ),
+        // Pas de basmala en tête d'At-Tawbah ; pour Al-Fatiha elle est le verset 1.
+        if (QuranText.hasBasmalaHeader(number)) ...[
+          const SizedBox(height: 12),
+          Text(
+            QuranText.basmala,
+            style: AppTextStyles.arabicMedium(
+                color: isDark
+                    ? AppColors.textPrimaryDark
+                    : AppColors.textPrimaryLight),
+            textDirection: TextDirection.rtl,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _AyahTile extends StatelessWidget {
+  final Ayah ayah;
+  final bool isDark;
+  final QuranController controller;
+
+  const _AyahTile({
+    super.key,
+    required this.ayah,
+    required this.isDark,
+    required this.controller,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      final isRecited = controller.playingSurah.value == ayah.surah &&
+          controller.playingAyah.value == ayah.numberInSurah;
+      final bookmarked = controller.bookmarks.contains(ayah.key);
+      final isLastRead = controller.lastRead.value == ayah.key;
+
+      return Container(
+        margin: const EdgeInsets.only(bottom: 20),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: isRecited
+              ? AppColors.primary.withValues(alpha: 0.08)
+              : (isDark ? AppColors.cardDark : const Color(0xFFFFFDF5)),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+              color: isRecited
+                  ? AppColors.primary
+                  : AppColors.gold.withValues(alpha: 0.15),
+              width: isRecited ? 1.5 : 1),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.gold, width: 1.5),
                   ),
+                  child: Center(
+                    child: Text(
+                      '${ayah.numberInSurah}',
+                      style: AppTextStyles.bodySmall(color: AppColors.gold)
+                          .copyWith(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                if (isLastRead) ...[
+                  const SizedBox(width: 8),
+                  Text('Dernière lecture',
+                      style: AppTextStyles.caption(color: AppColors.primary)),
+                ],
+                const Spacer(),
+                IconButton(
+                  tooltip: 'Écouter à partir de ce verset',
+                  icon: const Icon(Icons.play_circle_outline_rounded,
+                      color: AppColors.primary),
+                  onPressed: () => controller.playSurah(ayah.surah,
+                      fromAyah: ayah.numberInSurah),
+                ),
+                IconButton(
+                  tooltip: bookmarked ? 'Retirer le signet' : 'Ajouter un signet',
+                  icon: Icon(
+                      bookmarked
+                          ? Icons.bookmark_rounded
+                          : Icons.bookmark_border_rounded,
+                      color: AppColors.primary),
+                  onPressed: () => controller.toggleBookmark(ayah),
+                ),
+                PopupMenuButton<String>(
+                  icon: const Icon(Icons.more_vert_rounded,
+                      color: AppColors.textSecondaryLight),
+                  onSelected: (v) {
+                    if (v == 'last') controller.markLastRead(ayah);
+                    if (v == 'share') {
+                      Share.share('${ayah.arabic}\n\n${ayah.translation}\n'
+                          '— Coran ${ayah.surah}:${ayah.numberInSurah}');
+                    }
+                  },
+                  itemBuilder: (_) => const [
+                    PopupMenuItem(
+                        value: 'last', child: Text('Marquer comme dernière lecture')),
+                    PopupMenuItem(value: 'share', child: Text('Partager')),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              ayah.arabic,
+              style: AppTextStyles.quranVerse(
+                      color: isDark
+                          ? AppColors.textPrimaryDark
+                          : AppColors.textPrimaryLight)
+                  .copyWith(fontSize: controller.fontSize.value, height: 2),
+              textAlign: TextAlign.right,
+              textDirection: TextDirection.rtl,
+            ),
+            if (controller.showTranslation.value) ...[
+              const SizedBox(height: 12),
+              Text(
+                ayah.translation,
+                style: AppTextStyles.bodyMedium(
+                  color: isDark
+                      ? AppColors.textSecondaryDark
+                      : AppColors.textSecondaryLight,
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
+    });
+  }
+}
+
+class _AudioBar extends StatelessWidget {
+  final QuranController controller;
+  final int surah;
+
+  const _AudioBar({required this.controller, required this.surah});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final fg = isDark ? AppColors.white : AppColors.textPrimaryLight;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.surfaceDark : AppColors.white,
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withValues(alpha: 0.06),
+              blurRadius: 10,
+              offset: const Offset(0, -2))
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Obx(() {
+          final active = controller.playingSurah.value == surah;
+          return Row(
+            children: [
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(controller.reciter.name,
+                        style: AppTextStyles.bodySmall(),
+                        overflow: TextOverflow.ellipsis),
+                    Text(
+                      active && controller.playingAyah.value > 0
+                          ? 'Verset ${controller.playingAyah.value}'
+                          : 'Récitation',
+                      style: AppTextStyles.caption(color: AppColors.primary),
+                    ),
+                  ],
                 ),
               ),
               IconButton(
-                icon: const Icon(Icons.play_circle_outline_rounded,
-                    color: AppColors.primary),
-                onPressed: controller.togglePlayPause,
-                iconSize: 22,
+                icon: Icon(Icons.skip_previous_rounded, color: fg),
+                onPressed: active ? controller.previousAyah : null,
+              ),
+              GestureDetector(
+                onTap: () => controller.togglePlayPause(surah),
+                child: Container(
+                  width: 50,
+                  height: 50,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: AppColors.primaryGradient,
+                  ),
+                  child: controller.isAudioLoading.value
+                      ? const Padding(
+                          padding: EdgeInsets.all(14),
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: Colors.white),
+                        )
+                      : Icon(
+                          active && controller.isPlaying.value
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
+                          color: Colors.white,
+                          size: 28,
+                        ),
+                ),
+              ),
+              IconButton(
+                icon: Icon(Icons.skip_next_rounded, color: fg),
+                onPressed: active ? controller.nextAyah : null,
+              ),
+              IconButton(
+                icon: Icon(Icons.stop_rounded, color: fg),
+                onPressed: active ? controller.stopAudio : null,
               ),
             ],
-          ),
-          const SizedBox(height: 8),
-          // Arabic
-          Text(
-            ayah['arabic']!,
-            style: controller.showTranslation.value
-                ? AppTextStyles.quranVerse(
-                    color: isDark
-                        ? AppColors.textPrimaryDark
-                        : AppColors.textPrimaryLight)
-                : AppTextStyles.quranVerse(
-                    color: isDark
-                        ? AppColors.textPrimaryDark
-                        : AppColors.textPrimaryLight),
-            textAlign: TextAlign.right,
-            textDirection: TextDirection.rtl,
-          ),
-          // Translation
-          Obx(() {
-            if (!controller.showTranslation.value) {
-              return const SizedBox.shrink();
-            }
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 12),
-                Text(
-                  ayah['translation']!,
-                  style: AppTextStyles.bodyMedium(
-                    color: isDark
-                        ? AppColors.textSecondaryDark
-                        : AppColors.textSecondaryLight,
-                  ),
-                ),
-              ],
-            );
-          }),
-        ],
+          );
+        }),
+      ),
+    );
+  }
+}
+
+class _ErrorView extends StatelessWidget {
+  final String message;
+  final VoidCallback onRetry;
+
+  const _ErrorView({required this.message, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.wifi_off_rounded,
+                size: 48, color: AppColors.textSecondaryLight),
+            const SizedBox(height: 12),
+            Text(message, textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            ElevatedButton(onPressed: onRetry, child: const Text('Réessayer')),
+          ],
+        ),
       ),
     );
   }

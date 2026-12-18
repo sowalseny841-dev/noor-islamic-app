@@ -30,6 +30,23 @@ class AppLang {
     return supported.contains(c) ? c! : 'fr';
   }
 
+  static final _listeners = <void Function()>{};
+
+  /// Prévient [listener] à chaque changement de langue (textes calculés à
+  /// l'avance : compte à rebours, notifications, traduction du Coran…).
+  static void addListener(void Function() listener) => _listeners.add(listener);
+
+  static void removeListener(void Function() listener) =>
+      _listeners.remove(listener);
+
+  /// Applique la langue [code] ('fr', 'en' ou 'ar') à toute l'application.
+  static Future<void> apply(String code) async {
+    await Get.updateLocale(localeFor(code));
+    for (final l in List.of(_listeners)) {
+      l();
+    }
+  }
+
   static bool get isArabic => code == 'ar';
   static bool get isEnglish => code == 'en';
 

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/i18n/app_lang.dart';
-import '../../../quran/presentation/controllers/quran_controller.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/constants/app_constants.dart';
@@ -494,12 +493,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           onTap: () async {
             Navigator.pop(context);
             await _storage.setLanguage(code);
-            await Get.updateLocale(AppLang.localeFor(AppLang.resolve(code)));
-            // Textes des notifications et traduction du Coran dans la nouvelle langue.
-            await _prayer.recompute();
-            if (Get.isRegistered<QuranController>()) {
-              Get.find<QuranController>().onLanguageChanged();
-            }
+            // Rafraîchit aussi notifications, compte à rebours et Coran.
+            await AppLang.apply(AppLang.resolve(code));
             if (mounted) setState(() {});
           },
         ),
@@ -544,8 +539,9 @@ class _SectionHeader extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
         child: Text(
           title.toUpperCase(),
-          style: AppTextStyles.caption(color: AppColors.primary)
-              .copyWith(letterSpacing: 1.2, fontWeight: FontWeight.w600),
+          style: AppTextStyles.caption(color: AppColors.primary).copyWith(
+              letterSpacing: AppLang.isArabic ? 0 : 1.2,
+              fontWeight: FontWeight.w600),
         ),
       );
 }

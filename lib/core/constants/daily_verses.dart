@@ -8,6 +8,24 @@ class DailyVerse {
 
   const DailyVerse(this.arabic, this.translation, this.reference,
       [this.translationEn = '']);
+
+  static const _surahAr = {
+    "Al-'Ankabut": 'العنكبوت',
+    'Al-Baqara': 'البقرة',
+    'Al-Hadid': 'الحديد',
+    "Ar-Ra'd": 'الرعد',
+    'Ash-Sharh': 'الشرح',
+    'At-Talaq': 'الطلاق',
+    'Az-Zumar': 'الزمر',
+    'Ta-Ha': 'طه',
+  };
+
+  /// Référence en arabe, p. ex. « البقرة: 152 » pour « Al-Baqara (2:152) ».
+  String get referenceAr {
+    final m = RegExp(r'^(.+) \((\d+):([\d-]+)\)$').firstMatch(reference);
+    final name = m == null ? null : _surahAr[m.group(1)];
+    return name == null ? reference : '$name: ${m!.group(3)}';
+  }
 }
 
 class DailyVerses {

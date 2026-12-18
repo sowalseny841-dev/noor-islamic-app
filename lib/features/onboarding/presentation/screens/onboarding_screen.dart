@@ -368,7 +368,7 @@ class _LanguageMenu extends StatelessWidget {
       tooltip: 'Langue'.tr,
       onSelected: (code) async {
         await Get.find<StorageService>().setLanguage(code);
-        await Get.updateLocale(AppLang.localeFor(code));
+        await AppLang.apply(code);
         onChanged();
       },
       itemBuilder: (_) => [

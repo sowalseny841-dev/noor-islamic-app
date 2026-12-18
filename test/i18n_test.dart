@@ -136,6 +136,8 @@ void main() {
 
     test('versets du jour', () {
       for (final v in DailyVerses.all) {
+        expect(v.referenceAr, isNot(matches(RegExp('[A-Za-z]'))),
+            reason: v.reference);
         expect(v.translationEn.trim(), isNotEmpty, reason: v.reference);
       }
     });

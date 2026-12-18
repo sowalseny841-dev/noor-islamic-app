@@ -325,7 +325,7 @@ class AppTranslations extends Translations {
     'Aligner les horaires sur votre mosquée': 'مطابقة المواقيت مع مسجدك',
     'Angle du crépuscule': 'زاوية الشفق',
     'Annuler': 'إلغاء',
-    'Apparence': 'المظهر',
+    'Apparence': 'التخصيص',
     'As-salamu Alaykum 🌙': 'السلام عليكم 🌙',
     'Aucun': 'بدون',
     'Aucun signet': 'لا توجد علامات',
@@ -347,7 +347,7 @@ class AppTranslations extends Translations {
         'تبقى هذه المتابعة على هاتفك فقط.',
     'Chargement impossible.': 'تعذّر التحميل.',
     'Choisir un Tasbih': 'اختر ذكرًا',
-    'Choisir un thème': 'اختر المظهر',
+    'Choisir un thème': 'اختر السمة',
     'Choisissez la méthode utilisée par les mosquées de votre région.':
         'اختر الطريقة التي تعتمدها مساجد منطقتك.',
     'Clair': 'فاتح',
@@ -461,7 +461,7 @@ class AppTranslations extends Translations {
     'Tasbih': 'التسبيح',
     'Tenez le téléphone à plat, loin des objets métalliques. Si la boussole semble fausse, calibrez-la en dessinant un « 8 » dans l\'air avec le téléphone.':
         'أمسك الهاتف بشكل أفقي بعيدًا عن الأجسام المعدنية. إن بدت البوصلة غير دقيقة فعايرها برسم الرقم «8» في الهواء بالهاتف.',
-    'Thème': 'المظهر',
+    'Thème': 'السمة',
     'Touchez l\'icône signet à côté d\'un verset':
         'المس أيقونة العلامة بجانب أي آية',
     'Touchez un rond pour corriger un oubli.':

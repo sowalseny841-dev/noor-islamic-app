@@ -349,7 +349,7 @@ class HomeScreen extends StatelessWidget {
           ],
           const SizedBox(height: 4),
           Text(
-            '— ${verse.reference}',
+            '— ${AppLang.isArabic ? verse.referenceAr : verse.reference}',
             style: AppTextStyles.caption(color: AppColors.goldLight),
           ),
         ],

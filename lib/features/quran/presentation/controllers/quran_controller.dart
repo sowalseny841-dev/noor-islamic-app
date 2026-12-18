@@ -147,10 +147,12 @@ class QuranController extends GetxController {
       }
     }));
     _loadSurahs();
+    AppLang.addListener(onLanguageChanged);
   }
 
   @override
   void onClose() {
+    AppLang.removeListener(onLanguageChanged);
     for (final s in _subs) {
       s.cancel();
     }

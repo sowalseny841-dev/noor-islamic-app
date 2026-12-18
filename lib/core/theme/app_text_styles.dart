@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../i18n/app_lang.dart';
 import 'app_colors.dart';
 
 /// Poppins n'a pas de glyphes arabes : l'interface en arabe se replie sur
-/// Noto Naskh Arabic, embarquée dans l'application.
+/// Noto Naskh Arabic, embarquée dans l'application. L'espacement des lettres
+/// casserait la liaison de l'écriture arabe : il est annulé en arabe.
 extension ArabicFallback on TextStyle {
-  TextStyle get withArabicFallback =>
-      copyWith(fontFamilyFallback: AppTextStyles.arabicFallback);
+  TextStyle get withArabicFallback => copyWith(
+        fontFamilyFallback: AppTextStyles.arabicFallback,
+        letterSpacing: AppLang.isArabic ? 0 : null,
+      );
 }
 
 class AppTextStyles {

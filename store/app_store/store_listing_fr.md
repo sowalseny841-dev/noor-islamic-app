@@ -12,38 +12,47 @@ Prière, Coran & Azkar
 
 ## Description (max 4000 caractères)
 ```
-🌙 Noor (نور) — Votre compagnon islamique complet
+Noor (نور) est votre compagnon islamique au quotidien : horaires de prière fiables, Coran récité, azkar sourcés, tasbih et Qibla.
 
-Noor réunit toutes les fonctionnalités essentielles de votre pratique islamique quotidienne dans une interface moderne et élégante.
-
-🕌 HORAIRES DE PRIÈRE & AZAN
-Recevez les horaires de prière précis selon votre position GPS avec des rappels Azan personnalisables et un magnifique écran plein Azan illustré de mosquées.
+🕌 HORAIRES DE PRIÈRE
+• Calcul des 5 prières selon votre position GPS ou la ville de votre choix
+• 13 méthodes de calcul : Ligue islamique mondiale, UOIF, Maroc, Égypte, Umm al-Qura, Diyanet, ISNA…
+• Calcul de Asr selon la majorité ou l'avis hanafite
+• Ajustements à la minute pour suivre votre mosquée, règle des hautes latitudes
+• Notifications d'adhan programmées pour les 7 prochains jours
+• Compte à rebours jusqu'à la prochaine prière
 
 📖 SAINT CORAN
-Lisez le Coran complet en arabe avec la traduction française, écoutez les récitations des meilleurs récitateurs (Mishary Alafasy, Al-Sudais...) et sauvegardez vos favoris.
+• Les 114 sourates en écriture uthmanie, avec la traduction française de Muhammad Hamidullah
+• Récitation audio verset par verset : Alafasy, Abdul Basit, Al-Husary, Al-Minshawi, Al-Muaiqly, Al-Shatri, Al-Shuraim
+• Navigation par sourate ou par juz, signets, reprise de la dernière lecture
+• Sourates déjà ouvertes disponibles hors connexion
 
-🌿 AZKAR QUOTIDIENS
-Suivez vos azkar du matin, du soir, de réveil, avant le sommeil et après la prière avec suivi de progression quotidien et sources hadith authentiques.
+🌿 AZKAR
+• 78 invocations : réveil, matin, soir, sommeil, après la prière, istiftah, rukû', sujûd, tashahhud
+• Texte arabe, phonétique, traduction et référence précise (Al-Boukhârî, Muslim…)
+• Compteur de répétitions et progression du jour
 
-📿 TASBIH ÉLECTRONIQUE
-Compteur de Tasbih avec perles animées, retour haptique et liste de 12 Tasbih prédéfinis avec arabe, traduction et phonétique.
+📿 TASBIH
+• Compteur avec vibration, tours et total cumulé
+• 12 dhikr avec leurs mérites et références
 
-📅 CALENDRIER ISLAMIQUE
-Convertisseur instantané Grégorien ↔ Hijri avec affichage des fêtes islamiques (Ramadan, Aïd, Mawlid...).
+✨ 99 NOMS D'ALLAH
+• Arabe, phonétique et traduction, avec recherche
 
 🧭 QIBLA
-Boussole précise indiquant la direction de La Mecque depuis votre position.
+• Boussole orientée vers le nord réel, aiguille de la Qibla et indication « tournez à gauche/droite »
+• Fonctionne sans connexion
 
-🌐 COMMUNAUTÉ UMMAH
-Partagez vos récitations et moments de vie islamique avec la communauté mondiale.
+📅 CALENDRIER HÉGIRIEN
+• Convertisseur grégorien ↔ hégirien, avec décalage réglable de ±2 jours selon votre pays
+• Prochaines dates : Ramadan, Aïd al-Fitr, Arafat, Aïd al-Adha, Achoura…
 
-✨ DESIGN PREMIUM
-Interface verte islamique avec accents dorés, polices arabes calligraphiques, animations fluides, et support du mode sombre.
+✨ ET AUSSI
+• Mode clair et sombre
+• Aucune publicité, aucun compte requis
 
-🔒 CONFIDENTIALITÉ
-Aucune donnée personnelle vendue. Fonctionne hors ligne. Conforme RGPD.
-
-بارك الله فيكم
+بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
 ```
 
 ## Mots-clés (max 100 caractères, séparés par virgules)
@@ -89,7 +98,6 @@ Bienvenue dans Noor, votre compagnon islamique complet !
 • Tasbih électronique avec perles animées
 • Calendrier Hijri convertisseur
 • Boussole Qibla
-• Communauté Ummah
 • Mode sombre et clair
 
 JazakAllahu Khairan pour votre confiance 🌙

@@ -1,5 +1,4 @@
 import 'package:awesome_notifications/awesome_notifications.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/theme/app_colors.dart';
 
@@ -40,6 +39,30 @@ class NotificationService extends GetxService {
     return this;
   }
 
+  /// Vrai si les alarmes exactes sont autorisées (refusées par défaut sur
+  /// Android 14+ : sans elles, l'adhan peut arriver avec du retard).
+  Future<bool> hasPreciseAlarms() async {
+    try {
+      final allowed = await AwesomeNotifications().checkPermissionList(
+        channelKey: prayerChannelKey,
+        permissions: const [NotificationPermission.PreciseAlarms],
+      );
+      return allowed.contains(NotificationPermission.PreciseAlarms);
+    } catch (_) {
+      return true;
+    }
+  }
+
+  /// Ouvre l'écran système permettant d'autoriser les alarmes exactes.
+  Future<void> requestPreciseAlarms() async {
+    try {
+      await AwesomeNotifications().requestPermissionToSendNotifications(
+        channelKey: prayerChannelKey,
+        permissions: const [NotificationPermission.PreciseAlarms],
+      );
+    } catch (_) {}
+  }
+
   Future<void> schedulePrayerNotification({
     required int id,
     required String prayerName,
@@ -51,12 +74,19 @@ class NotificationService extends GetxService {
         id: id,
         channelKey: prayerChannelKey,
         title: '🕌 $prayerName',
-        body: "Il est l'heure de la prière $prayerName ($prayerTime)",
+        body: "C'est l'heure de la prière de $prayerName ($prayerTime)",
+        category: NotificationCategory.Reminder,
         notificationLayout: NotificationLayout.Default,
         color: AppColors.primary,
         wakeUpScreen: true,
       ),
-      schedule: NotificationCalendar.fromDate(date: scheduledTime),
+      // preciseAlarm + allowWhileIdle : sinon Android peut retarder
+      // la notification de plusieurs minutes en mode économie d'énergie.
+      schedule: NotificationCalendar.fromDate(
+        date: scheduledTime,
+        preciseAlarm: true,
+        allowWhileIdle: true,
+      ),
     );
   }
 
@@ -85,7 +115,7 @@ class NotificationService extends GetxService {
   }
 
   Future<void> cancelAllPrayerNotifications() async {
-    await AwesomeNotifications().cancelNotificationsByChannelKey(prayerChannelKey);
+    await AwesomeNotifications().cancelSchedulesByChannelKey(prayerChannelKey);
   }
 
   Future<void> cancelAll() async {

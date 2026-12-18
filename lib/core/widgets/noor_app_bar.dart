@@ -25,8 +25,9 @@ class NoorAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor:
-          transparent ? Colors.transparent : (backgroundColor ?? AppColors.primary),
+      backgroundColor: transparent
+          ? Colors.transparent
+          : (backgroundColor ?? AppColors.primary),
       elevation: transparent ? 0 : 0,
       leading: showBackButton
           ? IconButton(

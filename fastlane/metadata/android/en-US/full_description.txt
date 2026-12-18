@@ -1,43 +1,41 @@
-Noor (نور) is your complete Islamic companion, designed to support your daily Islamic practice.
+Noor (نور) is your daily Islamic companion: reliable prayer times, recited Quran, sourced azkar, tasbih and Qibla. The app interface is in French.
 
 🕌 PRAYER TIMES
-• Accurate calculation of 5 daily prayers based on your GPS location
-• Customizable Adhan notifications for each prayer
-• Supports all calculation methods (ISNA, Muslim World League, Egyptian, etc.)
+• The 5 daily prayers from your GPS location or a city of your choice
+• 13 calculation methods: Muslim World League, UOIF, Morocco, Egypt, Umm al-Qura, Diyanet, ISNA…
+• Asr according to the majority or the Hanafi opinion
+• Per-minute adjustments to match your mosque, high-latitude rule
+• Adhan notifications scheduled for the next 7 days
 • Countdown to the next prayer
 
 📖 HOLY QURAN
-• Complete Quran reading with tajweed
-• Audio recitation by renowned reciters
-• English translation
-• Bookmarks and reading tracker
+• All 114 surahs in Uthmani script, with Muhammad Hamidullah's French translation
+• Verse-by-verse audio recitation: Alafasy, Abdul Basit, Al-Husary, Al-Minshawi, Al-Muaiqly, Al-Shatri, Al-Shuraim
+• Browse by surah or juz, bookmarks, resume last reading
+• Surahs you have opened stay available offline
 
-📿 AZKAR & DUA
-• Morning and evening Azkar
-• Post-prayer supplications
-• Automatic counter
-• Complete Dua collection
+🌿 AZKAR
+• 78 supplications: waking up, morning, evening, sleep, after prayer, opening, ruku', sujud, tashahhud
+• Arabic text, transliteration, translation and precise reference (Al-Bukhari, Muslim…)
+• Repetition counter and daily progress
 
-🧮 DIGITAL TASBIH
-• Tasbih counter with vibration feedback
-• Auto-save your progress
-• Customizable dhikr
+📿 TASBIH
+• Counter with vibration, rounds and running total
+• 12 dhikr with their merits and references
 
-🧭 QIBLA DIRECTION
-• Real-time Qibla direction
-• Precise compass with calibration
+✨ 99 NAMES OF ALLAH
+• Arabic, transliteration and translation, with search
+
+🧭 QIBLA
+• Compass aligned to true north, Qibla needle and "turn left/right" guidance
 • Works offline
 
-📅 ISLAMIC CALENDAR
-• Hijri/Gregorian date converter
-• Important Islamic holidays
-• Interactive monthly calendar
+📅 HIJRI CALENDAR
+• Gregorian ↔ Hijri converter with a ±2-day adjustment for your country
+• Upcoming dates: Ramadan, Eid al-Fitr, Arafah, Eid al-Adha, Ashura…
 
-✨ FEATURES
-• Elegant Arabic and English interface
-• Dark and light mode
-• Works offline
-• Lightweight and fast
-• No ads
+✨ ALSO
+• Light and dark mode
+• No ads, no account required
 
 بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم

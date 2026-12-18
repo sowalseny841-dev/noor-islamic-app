@@ -4,7 +4,12 @@ import 'package:get/get.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/hijri_utils.dart';
+import '../../../../core/utils/prayer_time_utils.dart';
 import '../../../quran/presentation/screens/quran_screen.dart';
+import '../../../settings/presentation/screens/qibla_screen.dart';
+import '../../../tracker/presentation/controllers/prayer_tracker_controller.dart';
+import '../controllers/prayer_controller.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 class AzanScreen extends StatelessWidget {
   final String prayerName;
@@ -21,6 +26,16 @@ class AzanScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final daily =
+        DailyPrayer.values.firstWhereOrNull((p) => p.nameFr == prayerName);
+    final tracked = daily != null && daily.isObligatory;
+    final tracker = Get.put(PrayerTrackerController(), permanent: true);
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final time = daily == null
+        ? null
+        : Get.find<PrayerController>().today?.timeOf(daily);
+    final upcoming = time != null && time.isAfter(now);
 
     return Scaffold(
       body: Container(
@@ -69,8 +84,8 @@ class AzanScreen extends StatelessWidget {
                 children: [
                   // Top controls
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -85,20 +100,6 @@ class AzanScreen extends StatelessWidget {
                                 color: Colors.white, size: 20),
                           ),
                           onPressed: () => Get.back(),
-                        ),
-                        Row(
-                          children: [
-                            IconButton(
-                              icon: Icon(Icons.volume_up_outlined,
-                                  color: Colors.white.withOpacity(0.8)),
-                              onPressed: () {},
-                            ),
-                            IconButton(
-                              icon: Icon(Icons.tune_rounded,
-                                  color: Colors.white.withOpacity(0.8)),
-                              onPressed: () {},
-                            ),
-                          ],
                         ),
                       ],
                     ),
@@ -176,42 +177,68 @@ class AzanScreen extends StatelessWidget {
                     ),
                   ).animate(delay: 400.ms).fadeIn(duration: 500.ms),
                   const SizedBox(height: 24),
-                  // Day selectors
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: ['Ven', 'Sam', 'Dim', 'Lun', 'Mar', 'Mer', 'Jeu']
-                          .asMap()
-                          .entries
-                          .map((e) => _DayChip(
-                                day: e.value,
-                                isActive: e.key == 0,
-                                isToday: e.key == 2,
-                              ))
-                          .toList(),
+                  // Suivi de cette prière sur les 7 derniers jours (réel).
+                  if (tracked)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Obx(() {
+                        tracker.revision.value;
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            for (var i = 6; i >= 0; i--)
+                              Builder(builder: (_) {
+                                final day = DateTime(
+                                    today.year, today.month, today.day - i);
+                                final isToday = i == 0;
+                                return GestureDetector(
+                                  onTap: isToday && upcoming
+                                      ? null
+                                      : () => tracker.toggle(day, daily),
+                                  child: _DayChip(
+                                    day: DateFormat.E('fr')
+                                        .format(day)
+                                        .replaceAll('.', ''),
+                                    isActive: tracker.isPrayed(day, daily),
+                                    isToday: isToday,
+                                  ),
+                                );
+                              }),
+                          ],
+                        );
+                      }),
                     ),
-                  ),
                   const SizedBox(height: 20),
-                  // Save button
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          foregroundColor: AppColors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16)),
-                        ),
-                        child: Text('Appuyez pour Enregistrer',
-                            style: AppTextStyles.button()),
+                  // Marquer la prière d'aujourd'hui comme accomplie.
+                  if (tracked)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: Obx(() {
+                          final done = tracker.isPrayed(today, daily);
+                          return ElevatedButton(
+                            onPressed: upcoming && !done
+                                ? null
+                                : () => tracker.toggle(today, daily),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primary,
+                              foregroundColor: AppColors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16)),
+                            ),
+                            child: Text(
+                                done
+                                    ? 'Prière accomplie ✓'
+                                    : upcoming
+                                        ? "Pas encore l'heure"
+                                        : 'Marquer comme accomplie',
+                                style: AppTextStyles.button()),
+                          );
+                        }),
                       ),
                     ),
-                  ),
                   const SizedBox(height: 16),
                   // Quick links
                   Padding(
@@ -221,7 +248,8 @@ class AzanScreen extends StatelessWidget {
                         Expanded(
                           child: OutlinedButton.icon(
                             onPressed: () => Get.to(() => const QuranScreen()),
-                            icon: const Text('📖', style: TextStyle(fontSize: 16)),
+                            icon: const Text('📖',
+                                style: TextStyle(fontSize: 16)),
                             label: Text('Coran',
                                 style: AppTextStyles.bodySmall(
                                     color: AppColors.white)),
@@ -236,8 +264,9 @@ class AzanScreen extends StatelessWidget {
                         const SizedBox(width: 12),
                         Expanded(
                           child: OutlinedButton.icon(
-                            onPressed: () {},
-                            icon: const Text('🧭', style: TextStyle(fontSize: 16)),
+                            onPressed: () => Get.to(() => const QiblaScreen()),
+                            icon: const Text('🧭',
+                                style: TextStyle(fontSize: 16)),
                             label: Text('Qibla',
                                 style: AppTextStyles.bodySmall(
                                     color: AppColors.white)),
@@ -303,7 +332,8 @@ class _DayChip extends StatelessWidget {
                 ? const Icon(Icons.check, color: Colors.white, size: 16)
                 : (isToday
                     ? const Icon(Icons.remove, color: Colors.white, size: 16)
-                    : const Icon(Icons.remove, color: Colors.transparent, size: 16)),
+                    : const Icon(Icons.remove,
+                        color: Colors.transparent, size: 16)),
           ),
         ),
       ],

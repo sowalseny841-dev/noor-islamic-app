@@ -12,73 +12,47 @@ Prières, Coran, Azkar, Tasbih & Calendrier Islamique — نور
 
 ## Description complète (max 4000 caractères)
 ```
-🌙 Noor (نور) — Votre compagnon islamique complet
+Noor (نور) est votre compagnon islamique au quotidien : horaires de prière fiables, Coran récité, azkar sourcés, tasbih et Qibla.
 
-Noor est l'application islamique la plus complète pour les musulmans francophones. Conçue avec amour pour la communauté musulmane, elle réunit toutes les fonctionnalités essentielles de votre pratique quotidienne.
-
-📿 HORAIRES DE PRIÈRE & AZAN
-• Horaires précis basés sur votre GPS (méthode Muslim World League, UOIF, Égyptienne...)
-• Rappels Azan personnalisables avec sons authentiques
-• Écran plein Azan avec magnifiques images de mosquées
+🕌 HORAIRES DE PRIÈRE
+• Calcul des 5 prières selon votre position GPS ou la ville de votre choix
+• 13 méthodes de calcul : Ligue islamique mondiale, UOIF, Maroc, Égypte, Umm al-Qura, Diyanet, ISNA…
+• Calcul de Asr selon la majorité ou l'avis hanafite
+• Ajustements à la minute pour suivre votre mosquée, règle des hautes latitudes
+• Notifications d'adhan programmées pour les 7 prochains jours
 • Compte à rebours jusqu'à la prochaine prière
-• Support de plus de 200 méthodes de calcul mondiales
 
 📖 SAINT CORAN
-• Coran complet en arabe avec harakat (voyelles)
-• Traduction française précise verset par verset
-• Récitations audio de récitateurs célèbres (Mishary Alafasy, Al-Sudais, Maher Al Muaiqly...)
-• Téléchargement hors ligne des sourates
-• Marque-pages et dernière page lue sauvegardée
-• Navigation par sourate, juz ou page
+• Les 114 sourates en écriture uthmanie, avec la traduction française de Muhammad Hamidullah
+• Récitation audio verset par verset : Alafasy, Abdul Basit, Al-Husary, Al-Minshawi, Al-Muaiqly, Al-Shatri, Al-Shuraim
+• Navigation par sourate ou par juz, signets, reprise de la dernière lecture
+• Sourates déjà ouvertes disponibles hors connexion
 
-🌿 AZKAR (INVOCATIONS)
-• Azkar du réveil, du matin, du soir
-• Azkar avant et après le sommeil
-• Azkar après la prière, pendant le Ruku et le Sujood
-• Dua après le Tashahud et après le Takbeer
-• Suivi quotidien de votre progression (ex: 15/16 lus)
-• Source hadith pour chaque zikr (Al-Bukhari, Muslim...)
+🌿 AZKAR
+• 78 invocations : réveil, matin, soir, sommeil, après la prière, istiftah, rukû', sujûd, tashahhud
+• Texte arabe, phonétique, traduction et référence précise (Al-Boukhârî, Muslim…)
+• Compteur de répétitions et progression du jour
 
-📿 TASBIH ÉLECTRONIQUE
-• Compteur avec perles animées en 3D
-• Liste de 12 Tasbih prédéfinis avec arabe, traduction et phonétique
-• Retour haptique (vibration) à chaque clic
-• Compteur de tours automatique
-• Réinitialisation facile
-
-📅 CALENDRIER ISLAMIQUE
-• Convertisseur bidirectionnel Grégorien ↔ Hijri
-• Affichage simultané des deux calendriers
-• Fêtes islamiques : Ramadan, Aïd al-Fitr, Aïd al-Adha, Mawlid...
-• Horaires de prière du jour sélectionné
-
-🧭 QIBLA
-• Boussole précise pointant vers La Mecque
-• Angle exact de la Qibla selon votre position
-
-🌐 COMMUNAUTÉ UMMAH
-• Partagez vos récitations du Coran
-• Publiez vos moments de vie islamique
-• Rejoignez des millions de musulmans francophones
+📿 TASBIH
+• Compteur avec vibration, tours et total cumulé
+• 12 dhikr avec leurs mérites et références
 
 ✨ 99 NOMS D'ALLAH
-• Tous les beaux noms avec signification détaillée
-• Arabe, phonétique et explication en français
+• Arabe, phonétique et traduction, avec recherche
 
-🎨 DESIGN PREMIUM
-• Interface moderne avec thème vert islamique
-• Mode sombre et clair adaptatif
-• Polices arabes calligraphiques (Amiri, Scheherazade New)
-• Animations fluides et micro-interactions soignées
-• Silhouettes de mosquées illustrées
+🧭 QIBLA
+• Boussole orientée vers le nord réel, aiguille de la Qibla et indication « tournez à gauche/droite »
+• Fonctionne sans connexion
 
-⚙️ TECHNIQUE
-• Mode hors ligne complet
-• Rapide et léger
-• Respect total de votre vie privée (aucune donnée vendue)
-• Mises à jour régulières
+📅 CALENDRIER HÉGIRIEN
+• Convertisseur grégorien ↔ hégirien, avec décalage réglable de ±2 jours selon votre pays
+• Prochaines dates : Ramadan, Aïd al-Fitr, Arafat, Aïd al-Adha, Achoura…
 
-بارك الله فيكم — Qu'Allah vous bénisse
+✨ ET AUSSI
+• Mode clair et sombre
+• Aucune publicité, aucun compte requis
+
+بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
 ```
 
 ## Mots-clés (Play Store ASO)

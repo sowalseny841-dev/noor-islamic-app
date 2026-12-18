@@ -30,7 +30,9 @@ class TasbihScreen extends StatelessWidget {
                 Text(
                   'Tasbih',
                   style: AppTextStyles.heading3(
-                      color: isDark ? AppColors.white : AppColors.textPrimaryLight),
+                      color: isDark
+                          ? AppColors.white
+                          : AppColors.textPrimaryLight),
                 ),
                 Text(
                   '${controller.selectedIndex.value + 1}/${controller.tasbihList.length}',
@@ -50,11 +52,6 @@ class TasbihScreen extends StatelessWidget {
                 color: isDark ? AppColors.white : AppColors.textPrimaryLight),
             onPressed: () => _showTasbihList(context, controller),
           ),
-          IconButton(
-            icon: Icon(Icons.more_horiz_rounded,
-                color: isDark ? AppColors.white : AppColors.textPrimaryLight),
-            onPressed: () {},
-          ),
         ],
       ),
       body: Obx(() {
@@ -72,9 +69,7 @@ class TasbihScreen extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: isDark
-                      ? AppColors.cardDark
-                      : const Color(0xFFFFF9F0),
+                  color: isDark ? AppColors.cardDark : const Color(0xFFFFF9F0),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                       color: AppColors.gold.withOpacity(0.3), width: 1.5),
@@ -112,16 +107,17 @@ class TasbihScreen extends StatelessWidget {
             Obx(() => Text(
                   '${controller.count.value}',
                   style: AppTextStyles.counter(
-                    color: isDark ? AppColors.white : AppColors.textPrimaryLight,
+                    color:
+                        isDark ? AppColors.white : AppColors.textPrimaryLight,
                   ),
                 )).animate().scale(duration: 100.ms),
             Text(
               '/ ${controller.targetCount}',
-              style: AppTextStyles.bodyLarge(
-                  color: AppColors.textSecondaryLight),
+              style:
+                  AppTextStyles.bodyLarge(color: AppColors.textSecondaryLight),
             ),
             Obx(() => Text(
-                  'Tours: ${controller.rounds.value}',
+                  'Tour ${controller.rounds.value} · Total : ${controller.total.value}',
                   style: AppTextStyles.bodyMedium(),
                 )),
             const Spacer(),
@@ -137,10 +133,8 @@ class TasbihScreen extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _IconAction(
-                    icon: Icons.palette_outlined,
-                    onTap: () {},
-                  ),
+                  // Équilibre visuel avec le bouton « modifier » à droite.
+                  const SizedBox(width: 48),
                   // Main tap button
                   GestureDetector(
                     onTap: controller.increment,
@@ -220,8 +214,7 @@ class TasbihScreen extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-              child: Text('Choisir un Tasbih',
-                  style: AppTextStyles.heading3()),
+              child: Text('Choisir un Tasbih', style: AppTextStyles.heading3()),
             ),
             Expanded(
               child: Obx(() => ListView.builder(
@@ -240,7 +233,7 @@ class TasbihScreen extends StatelessWidget {
                           child: Center(
                             child: Text('${t.targetCount}',
                                 style: AppTextStyles.bodySmall(
-                                    color: AppColors.primary)
+                                        color: AppColors.primary)
                                     .copyWith(fontWeight: FontWeight.bold)),
                           ),
                         ),
@@ -249,11 +242,10 @@ class TasbihScreen extends StatelessWidget {
                             textDirection: TextDirection.rtl),
                         subtitle: Text(t.translation,
                             style: AppTextStyles.bodySmall()),
-                        trailing:
-                            controller.selectedIndex.value == i
-                                ? const Icon(Icons.check_circle_rounded,
-                                    color: AppColors.primary)
-                                : null,
+                        trailing: controller.selectedIndex.value == i
+                            ? const Icon(Icons.check_circle_rounded,
+                                color: AppColors.primary)
+                            : null,
                         onTap: () {
                           controller.selectTasbih(i);
                           Get.back();
@@ -314,7 +306,9 @@ class _TasbihBeads extends StatelessWidget {
                         ),
                   boxShadow: [
                     BoxShadow(
-                      color: (isActive ? AppColors.primary : const Color(0xFF4DAF7C))
+                      color: (isActive
+                              ? AppColors.primary
+                              : const Color(0xFF4DAF7C))
                           .withOpacity(0.4),
                       blurRadius: isActive ? 8 : 4,
                       spreadRadius: isActive ? 2 : 0,
@@ -340,8 +334,8 @@ class _BeadStringPainter extends CustomPainter {
 
     final path = Path();
     path.moveTo(20, size.height * 0.5);
-    path.quadraticBezierTo(
-        size.width * 0.5, size.height * 0.2, size.width - 20, size.height * 0.5);
+    path.quadraticBezierTo(size.width * 0.5, size.height * 0.2, size.width - 20,
+        size.height * 0.5);
     canvas.drawPath(path, paint);
   }
 

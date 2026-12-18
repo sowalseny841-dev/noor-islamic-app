@@ -12,6 +12,11 @@ import '../../../quran/presentation/screens/quran_screen.dart';
 import '../../../tasbih/presentation/screens/tasbih_screen.dart';
 import '../../../calendar/presentation/screens/calendar_screen.dart';
 import '../../../settings/presentation/screens/qibla_screen.dart';
+import '../../../names/presentation/screens/names_of_allah_screen.dart';
+import '../../../tracker/presentation/controllers/prayer_tracker_controller.dart';
+import '../../../tracker/presentation/screens/prayer_tracker_screen.dart';
+import '../../../../core/utils/prayer_time_utils.dart';
+import '../../../../shared/services/storage_service.dart';
 
 class PrayerScreen extends StatelessWidget {
   const PrayerScreen({super.key});
@@ -44,7 +49,7 @@ class PrayerScreen extends StatelessWidget {
 
   Widget _buildHeader(PrayerController controller) {
     return SliverAppBar(
-      expandedHeight: 220,
+      expandedHeight: 240,
       pinned: true,
       automaticallyImplyLeading: false,
       flexibleSpace: FlexibleSpaceBar(
@@ -75,42 +80,30 @@ class PrayerScreen extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
                   child: Column(
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Obx(() => Row(
-                                children: [
-                                  const Icon(Icons.location_on_rounded,
-                                      color: AppColors.gold, size: 18),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    controller.cityName.value,
-                                    style: AppTextStyles.bodyMedium(
-                                        color: AppColors.white),
-                                  ),
-                                ],
-                              )),
-                          Row(
+                      Obx(() => Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              IconButton(
-                                icon: const Icon(Icons.share_outlined,
-                                    color: AppColors.white, size: 20),
-                                onPressed: () {},
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.settings_outlined,
-                                    color: AppColors.white, size: 20),
-                                onPressed: () {},
+                              const Icon(Icons.location_on_rounded,
+                                  color: AppColors.gold, size: 18),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  controller.cityName.value,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.bodyMedium(
+                                      color: AppColors.white),
+                                ),
                               ),
                             ],
-                          ),
-                        ],
-                      ),
+                          )),
                       const SizedBox(height: 8),
                       Obx(() {
                         final next = controller.nextPrayerName.value;
-                        final time = controller.currentTime.value;
+                        // Heure de la prochaine prière (et non l'heure actuelle).
+                        final time = controller.nextPrayerTime.value;
                         return Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
                               next.isEmpty ? 'Isha' : next,
@@ -169,7 +162,10 @@ class PrayerScreen extends StatelessWidget {
           (i) => _PrayerTile(
             prayer: controller.prayers[i],
             index: i,
-          ).animate(delay: (i * 80).ms).fadeIn(duration: 300.ms).slideX(begin: 0.1, end: 0),
+          )
+              .animate(delay: (i * 80).ms)
+              .fadeIn(duration: 300.ms)
+              .slideX(begin: 0.1, end: 0),
         ),
       );
     });
@@ -181,22 +177,21 @@ class PrayerScreen extends StatelessWidget {
       _QuickItem('Azkar', '🌿', () => Get.to(() => const AzkarListScreen())),
       _QuickItem('Tasbih', '📿', () => Get.to(() => const TasbihScreen())),
       _QuickItem('Qibla', '🧭', () => Get.to(() => const QiblaScreen())),
-      _QuickItem('Mosquée', '🕌', () {}),
-      _QuickItem('Traqueur', '✅', () {}),
-      _QuickItem('Calendrier', '📅', () => Get.to(() => const CalendarScreen())),
-      _QuickItem('Dua', '🤲', () {}),
-      _QuickItem('Galerie', '🖼️', () {}),
-      _QuickItem('99 Noms', '✨', () {}),
+      _QuickItem('Suivi', '✅', () => Get.to(() => const PrayerTrackerScreen())),
+      _QuickItem(
+          'Calendrier', '📅', () => Get.to(() => const CalendarScreen())),
+      _QuickItem(
+          '99 Noms', '✨', () => Get.to(() => const NamesOfAllahScreen())),
     ];
 
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 5,
+        crossAxisCount: 4,
         mainAxisSpacing: 12,
         crossAxisSpacing: 8,
-        childAspectRatio: 0.85,
+        childAspectRatio: 1.0,
       ),
       itemCount: items.length,
       itemBuilder: (_, i) => _QuickItemTile(item: items[i]),
@@ -215,16 +210,27 @@ class _PrayerTile extends StatefulWidget {
 }
 
 class _PrayerTileState extends State<_PrayerTile> {
-  bool _notifEnabled = true;
-
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final prayer = widget.prayer;
+    final daily =
+        DailyPrayer.values.firstWhereOrNull((p) => p.nameFr == prayer.name);
+    final obligatory = daily?.isObligatory ?? false;
+    final notifEnabled = Get.find<StorageService>().notificationsEnabled;
+    final tracker = Get.put(PrayerTrackerController(), permanent: true);
+    final time = daily == null
+        ? null
+        : Get.find<PrayerController>().today?.timeOf(daily);
+    final upcoming = time != null && time.isAfter(DateTime.now());
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
 
     return GestureDetector(
-      onTap: () => Get.to(() => AzanScreen(prayerName: prayer.name,
-          prayerTime: prayer.time, prayerColor: prayer.color)),
+      onTap: () => Get.to(() => AzanScreen(
+          prayerName: prayer.name,
+          prayerTime: prayer.time,
+          prayerColor: prayer.color)),
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -236,9 +242,8 @@ class _PrayerTileState extends State<_PrayerTile> {
           border: prayer.isActive
               ? Border.all(color: prayer.color.withOpacity(0.4), width: 1.5)
               : Border.all(
-                  color: isDark
-                      ? AppColors.dividerDark
-                      : AppColors.dividerLight,
+                  color:
+                      isDark ? AppColors.dividerDark : AppColors.dividerLight,
                   width: 1),
           boxShadow: prayer.isActive
               ? [
@@ -293,23 +298,36 @@ class _PrayerTileState extends State<_PrayerTile> {
             ),
             Row(
               children: [
-                if (_notifEnabled)
-                  Icon(Icons.notifications_active_rounded,
-                      color: prayer.color, size: 18)
-                else
-                  Icon(Icons.notifications_off_outlined,
-                      color: AppColors.textSecondaryLight, size: 18),
+                // Le lever du soleil n'est pas une prière : ni adhan ni suivi.
+                if (obligatory)
+                  Icon(
+                      notifEnabled
+                          ? Icons.notifications_active_rounded
+                          : Icons.notifications_off_outlined,
+                      color: notifEnabled
+                          ? prayer.color
+                          : AppColors.textSecondaryLight,
+                      size: 18),
                 const SizedBox(width: 12),
                 Text(prayer.time,
                     style: AppTextStyles.heading3(color: prayer.color)),
                 const SizedBox(width: 8),
-                Checkbox(
-                  value: prayer.isActive,
-                  onChanged: (_) {},
-                  activeColor: prayer.color,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4)),
-                ),
+                if (obligatory)
+                  Obx(() {
+                    final done = tracker.isPrayed(today, daily!);
+                    return Checkbox(
+                      value: done,
+                      // Cocher « prière accomplie » ; impossible avant l'heure.
+                      onChanged: upcoming && !done
+                          ? null
+                          : (_) => tracker.toggle(today, daily),
+                      activeColor: prayer.color,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(4)),
+                    );
+                  })
+                else
+                  const SizedBox(width: 48),
               ],
             ),
           ],
@@ -347,8 +365,7 @@ class _QuickItemTile extends StatelessWidget {
                   color: AppColors.primary.withOpacity(0.2), width: 1),
             ),
             child: Center(
-              child: Text(item.emoji,
-                  style: const TextStyle(fontSize: 26)),
+              child: Text(item.emoji, style: const TextStyle(fontSize: 26)),
             ),
           ),
           const SizedBox(height: 4),

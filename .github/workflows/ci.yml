@@ -31,10 +31,18 @@ jobs:
         run: dart format --output=none --set-exit-if-changed . || true
 
       - name: Analyze code
-        run: flutter analyze --no-fatal-infos || true
+        run: flutter analyze --no-fatal-infos
 
       - name: Run tests
-        run: flutter test --coverage || echo "No tests yet — skipping"
+        run: flutter test --coverage
+
+      # Les horaires de prière doivent être en heure locale : on rejoue les
+      # tests sous des fuseaux différents de UTC pour détecter toute régression.
+      - name: Run tests (Europe/Paris)
+        run: TZ=Europe/Paris flutter test
+
+      - name: Run tests (Asia/Karachi)
+        run: TZ=Asia/Karachi flutter test
 
   build-check:
     name: 🏗️ Build Check (Android)

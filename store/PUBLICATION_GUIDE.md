@@ -120,7 +120,6 @@ Version 1.0.0 — Lancement officiel de Noor 🌙
 • Tasbih électronique
 • Calendrier Hijri
 • Boussole Qibla
-• Communauté Ummah
 ```
 4. **"Examiner la version"** → **"Commencer le déploiement en production"**
 

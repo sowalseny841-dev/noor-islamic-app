@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
@@ -6,6 +5,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/hijri_utils.dart';
+import '../../../../shared/services/storage_service.dart';
 import '../../../prayer/presentation/controllers/prayer_controller.dart';
 
 class CalendarScreen extends StatefulWidget {
@@ -21,71 +21,10 @@ class _CalendarScreenState extends State<CalendarScreen>
   DateTime _selectedDate = DateTime.now();
   bool _showIslamicFirst = true;
 
-  // --- AlAdhan API pour les fêtes islamiques ---
-  final _dio = Dio(BaseOptions(
-    baseUrl: 'https://api.aladhan.com/v1',
-    connectTimeout: const Duration(seconds: 10),
-    receiveTimeout: const Duration(seconds: 20),
-  ));
-
-  List<Map<String, String>> _holidays = [];
-  bool _loadingHolidays = false;
-
-  // 8 événements islamiques fixes (jour hijri, mois hijri, emoji, nom arabe, nom français)
-  static const List<Map<String, dynamic>> _islamicEvents = [
-    {'hDay': 1,  'hMonth': 1,  'emoji': '🌙', 'nameAr': 'رأس السنة الهجرية', 'nameFr': 'Nouvel An Islamique'},
-    {'hDay': 10, 'hMonth': 1,  'emoji': '🕌', 'nameAr': 'يوم عاشوراء',       'nameFr': 'Jour d\'Achoura'},
-    {'hDay': 12, 'hMonth': 3,  'emoji': '💚', 'nameAr': 'المولد النبوي',      'nameFr': 'Mawlid An-Nabawi'},
-    {'hDay': 27, 'hMonth': 7,  'emoji': '✨', 'nameAr': 'ليلة الإسراء',       'nameFr': 'Nuit du Mi\'raj'},
-    {'hDay': 15, 'hMonth': 8,  'emoji': '🌟', 'nameAr': 'ليلة البراءة',       'nameFr': 'Nuit du Mi\'Raj (Laylat al-Baraat)'},
-    {'hDay': 1,  'hMonth': 10, 'emoji': '🎉', 'nameAr': 'عيد الفطر',          'nameFr': 'Aïd al-Fitr'},
-    {'hDay': 9,  'hMonth': 12, 'emoji': '🤲', 'nameAr': 'يوم عرفة',           'nameFr': 'Jour d\'Arafah'},
-    {'hDay': 10, 'hMonth': 12, 'emoji': '🐑', 'nameAr': 'عيد الأضحى',         'nameFr': 'Aïd al-Adha'},
-  ];
-
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
-    _fetchHolidays();
-  }
-
-  Future<void> _fetchHolidays() async {
-    setState(() => _loadingHolidays = true);
-    final hijriYear = HijriDate.now().hYear;
-    final results = <Map<String, String>>[];
-
-    for (final event in _islamicEvents) {
-      try {
-        final resp = await _dio.get(
-          '/hToG/${event['hDay']}-${event['hMonth']}-$hijriYear',
-        );
-        if (resp.statusCode == 200 && resp.data['code'] == 200) {
-          final greg = resp.data['data']['gregorian'];
-          final day   = greg['day']   as String;
-          final month = greg['month']['en'] as String;
-          final year  = greg['year']  as String;
-          results.add({
-            'emoji':  event['emoji']  as String,
-            'nameAr': event['nameAr'] as String,
-            'nameFr': event['nameFr'] as String,
-            'hijri':  '${event['hDay']} ${HijriUtils.getMonthNameAr(event['hMonth'] as int)} $hijriYear',
-            'gregorian': '$day $month $year',
-          });
-        }
-      } catch (_) {
-        // fallback : sans date grégorienne
-        results.add({
-          'emoji':  event['emoji']  as String,
-          'nameAr': event['nameAr'] as String,
-          'nameFr': event['nameFr'] as String,
-          'hijri':  '${event['hDay']} ${HijriUtils.getMonthNameAr(event['hMonth'] as int)} $hijriYear',
-          'gregorian': '',
-        });
-      }
-    }
-
-    if (mounted) setState(() { _holidays = results; _loadingHolidays = false; });
   }
 
   @override
@@ -154,7 +93,8 @@ class _CalendarScreenState extends State<CalendarScreen>
       actions: [
         IconButton(
           icon: const Icon(Icons.swap_vert_rounded, color: Colors.white),
-          onPressed: () => setState(() => _showIslamicFirst = !_showIslamicFirst),
+          onPressed: () =>
+              setState(() => _showIslamicFirst = !_showIslamicFirst),
           tooltip: 'Inverser l\'affichage',
         ),
       ],
@@ -168,8 +108,18 @@ class _CalendarScreenState extends State<CalendarScreen>
     final firstDayOfMonth =
         DateTime(_selectedDate.year, _selectedDate.month, 1);
     final firstWeekday = firstDayOfMonth.weekday % 7;
-    final hijriMonth =
-        HijriDate.fromGregorian(DateTime(_selectedDate.year, _selectedDate.month));
+    final hijriMonth = HijriDate.fromGregorian(
+        DateTime(_selectedDate.year, _selectedDate.month));
+    // Un mois grégorien chevauche presque toujours deux mois hégiriens.
+    final hijriEnd = HijriDate.fromGregorian(
+        DateTime(_selectedDate.year, _selectedDate.month, daysInMonth));
+    final hijriLabel = hijriMonth.hMonth == hijriEnd.hMonth
+        ? '${HijriUtils.getMonthNameAr(hijriMonth.hMonth)} ${hijriMonth.hYear}'
+        : hijriMonth.hYear == hijriEnd.hYear
+            ? '${HijriUtils.getMonthNameAr(hijriMonth.hMonth)} – '
+                '${HijriUtils.getMonthNameAr(hijriEnd.hMonth)} ${hijriEnd.hYear}'
+            : '${HijriUtils.getMonthNameAr(hijriMonth.hMonth)} ${hijriMonth.hYear} – '
+                '${HijriUtils.getMonthNameAr(hijriEnd.hMonth)} ${hijriEnd.hYear}';
 
     return Container(
       decoration: BoxDecoration(
@@ -187,16 +137,15 @@ class _CalendarScreenState extends State<CalendarScreen>
         children: [
           // Month header
           Padding(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 IconButton(
                   icon: const Icon(Icons.chevron_left_rounded),
                   onPressed: () => setState(() {
-                    _selectedDate = DateTime(
-                        _selectedDate.year, _selectedDate.month - 1);
+                    _selectedDate =
+                        DateTime(_selectedDate.year, _selectedDate.month - 1);
                   }),
                 ),
                 Column(
@@ -213,7 +162,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                       ],
                     ),
                     Text(
-                      '${HijriUtils.getMonthNameAr(hijriMonth.hMonth)} ${hijriMonth.hYear}',
+                      hijriLabel,
                       style: AppTextStyles.bodySmall(color: AppColors.primary),
                     ),
                   ],
@@ -238,8 +187,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                       ),
                       child: Text(
                         'Islamique',
-                        style: AppTextStyles.caption(
-                            color: AppColors.primary),
+                        style: AppTextStyles.caption(color: AppColors.primary),
                       ),
                     ),
                   ],
@@ -269,8 +217,7 @@ class _CalendarScreenState extends State<CalendarScreen>
             child: GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 7,
                 childAspectRatio: 1,
               ),
@@ -278,8 +225,8 @@ class _CalendarScreenState extends State<CalendarScreen>
               itemBuilder: (_, i) {
                 if (i < firstWeekday) return const SizedBox.shrink();
                 final day = i - firstWeekday + 1;
-                final date = DateTime(
-                    _selectedDate.year, _selectedDate.month, day);
+                final date =
+                    DateTime(_selectedDate.year, _selectedDate.month, day);
                 final hijri = HijriDate.fromGregorian(date);
                 final isToday = date.day == now.day &&
                     date.month == now.month &&
@@ -314,9 +261,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                 : FontWeight.normal,
                             color: isSelected
                                 ? Colors.white
-                                : (isToday
-                                    ? AppColors.primary
-                                    : null),
+                                : (isToday ? AppColors.primary : null),
                           ),
                         ),
                         Text(
@@ -385,36 +330,25 @@ class _CalendarScreenState extends State<CalendarScreen>
   }
 
   Widget _buildHolidaysTab(bool isDark) {
-    // Fallback sur données locales si l'API n'a pas encore répondu
-    if (_loadingHolidays) {
-      return const Center(child: CircularProgressIndicator(color: AppColors.primary));
-    }
-
-    if (_holidays.isEmpty) {
-      final hijri = HijriDate.now();
-      final local = HijriUtils.getIslamicHolidays(hijri.hYear);
-      return ListView.builder(
-        itemCount: local.length,
-        itemBuilder: (_, i) => ListTile(
-          leading: Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: AppColors.gold.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Center(child: Text('🌙', style: TextStyle(fontSize: 20))),
-          ),
-          title: Text(local[i]['name']!, style: AppTextStyles.bodyLarge()),
-          subtitle: Text(local[i]['date']!, style: AppTextStyles.bodySmall()),
-        ),
-      );
-    }
-
+    final storage = Get.find<StorageService>();
+    final events =
+        HijriUtils.upcomingEvents(includeDebated: storage.showDebatedEvents);
     return ListView.builder(
-      itemCount: _holidays.length,
+      itemCount: events.length + 1,
       itemBuilder: (_, i) {
-        final h = _holidays[i];
+        if (i == events.length) {
+          return Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(
+              'Dates estimées par le calcul. Le début des mois dépend de '
+              'l\'observation du croissant : suivez les annonces de votre pays. '
+              'Le décalage hégirien est réglable dans les Réglages.',
+              style: AppTextStyles.caption(),
+            ),
+          );
+        }
+        final e = events[i].event;
+        final greg = events[i].gregorian;
         return Container(
           margin: const EdgeInsets.symmetric(vertical: 4),
           decoration: BoxDecoration(
@@ -430,16 +364,25 @@ class _CalendarScreenState extends State<CalendarScreen>
                 color: AppColors.gold.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Center(child: Text(h['emoji']!, style: const TextStyle(fontSize: 22))),
+              child: Center(
+                  child: Text(e.emoji, style: const TextStyle(fontSize: 22))),
             ),
-            title: Text(h['nameFr']!, style: AppTextStyles.bodyLarge()),
+            title: Text(e.nameFr, style: AppTextStyles.bodyLarge()),
             subtitle: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(h['nameAr']!, style: AppTextStyles.arabicSmall(color: AppColors.primary), textDirection: TextDirection.rtl),
-                if (h['gregorian']!.isNotEmpty)
-                  Text(h['gregorian']!, style: AppTextStyles.caption()),
-                Text(h['hijri']!, style: AppTextStyles.caption(color: AppColors.textSecondaryLight)),
+                Text(e.nameAr,
+                    style: AppTextStyles.arabicSmall(color: AppColors.primary),
+                    textDirection: TextDirection.rtl),
+                Text(
+                  '${DateFormat('EEEE d MMMM yyyy', 'fr').format(greg)} · '
+                  '${e.hDay} ${HijriUtils.getMonthName(e.hMonth)}',
+                  style: AppTextStyles.caption(),
+                ),
+                const SizedBox(height: 2),
+                Text(e.description,
+                    style: AppTextStyles.caption(
+                        color: AppColors.textSecondaryLight)),
               ],
             ),
             isThreeLine: true,
@@ -451,10 +394,9 @@ class _CalendarScreenState extends State<CalendarScreen>
 
   Widget _buildDateConverter(bool isDark) {
     final hijri = HijriDate.fromGregorian(_selectedDate);
-    final gregorianStr =
-        DateFormat('MMMM dd, yyyy', 'fr').format(_selectedDate);
+    final gregorianStr = DateFormat('d MMMM yyyy', 'fr').format(_selectedDate);
     final islamicStr =
-        '${HijriUtils.getMonthNameAr(hijri.hMonth)} ${hijri.hDay}, ${hijri.hYear}';
+        '${hijri.hDay} ${HijriUtils.getMonthNameAr(hijri.hMonth)} ${hijri.hYear}';
 
     return Container(
       padding: const EdgeInsets.all(20),

@@ -16,7 +16,6 @@
 -keep class com.ryanheise.just_audio.** { *; }
 
 # Hive
--keep class com.hive.** { *; }
 
 # Google Play Core (pour les mises à jour in-app)
 -keep class com.google.android.play.core.** { *; }

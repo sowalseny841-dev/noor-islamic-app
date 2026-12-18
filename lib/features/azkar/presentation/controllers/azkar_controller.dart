@@ -24,8 +24,7 @@ class AzkarController extends GetxController {
   Future<void> _loadAzkar() async {
     isLoading.value = true;
     try {
-      final String data =
-          await rootBundle.loadString('assets/json/azkar.json');
+      final String data = await rootBundle.loadString('assets/json/azkar.json');
       final json = jsonDecode(data);
 
       final progress = _storage.azkarProgress;
@@ -53,7 +52,7 @@ class AzkarController extends GetxController {
           name: c['name'],
           nameAr: c['nameAr'],
           icon: c['icon'],
-          totalCount: c['totalCount'],
+          totalCount: catAzkar.length,
           readCount: readCount,
         );
       }).toList();
@@ -73,17 +72,21 @@ class AzkarController extends GetxController {
         _allAzkar.where((a) => a.categoryId == categoryId).toList();
   }
 
-  Future<void> incrementCurrentZikr() async {
-    if (currentAzkar.isEmpty) return;
-    final idx = currentIndex.value;
+  Future<void> incrementZikr(int idx) async {
+    if (idx < 0 || idx >= currentAzkar.length) return;
+    if (currentAzkar[idx].isCompleted) return;
+    HapticFeedback.lightImpact();
     final updated = currentAzkar[idx].increment();
     currentAzkar[idx] = updated;
+    final globalIdx = _allAzkar.indexWhere((a) => a.id == updated.id);
+    if (globalIdx != -1) _allAzkar[globalIdx] = updated;
 
     await _storage.setAzkarProgress('${updated.id}', updated.currentCount);
 
     if (updated.isCompleted && idx < currentAzkar.length - 1) {
+      HapticFeedback.mediumImpact();
       await Future.delayed(const Duration(milliseconds: 500));
-      currentIndex.value = idx + 1;
+      if (currentIndex.value == idx) currentIndex.value = idx + 1;
     }
     _updateCategoryProgress(updated.categoryId);
   }

@@ -1,12 +1,64 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import '../../../../shared/services/storage_service.dart';
+import '../../domain/quran_text.dart';
+
+/// Un récitateur et son identifiant d'édition audio sur AlQuran.cloud.
+class Reciter {
+  final String name;
+  final String edition;
+
+  const Reciter(this.name, this.edition);
+}
+
+/// Un verset affiché à l'écran.
+class Ayah {
+  final int surah;
+  final int numberInSurah;
+  final int globalNumber;
+  final int juz;
+  final String arabic;
+  final String translation;
+
+  const Ayah({
+    required this.surah,
+    required this.numberInSurah,
+    required this.globalNumber,
+    required this.juz,
+    required this.arabic,
+    required this.translation,
+  });
+
+  String get key => '$surah:$numberInSurah';
+
+  Map<String, dynamic> toJson() => {
+        'surah': surah,
+        'n': numberInSurah,
+        'g': globalNumber,
+        'juz': juz,
+        'ar': arabic,
+        'fr': translation,
+      };
+
+  factory Ayah.fromJson(Map<String, dynamic> j) => Ayah(
+        surah: j['surah'] as int,
+        numberInSurah: j['n'] as int,
+        globalNumber: j['g'] as int,
+        juz: j['juz'] as int,
+        arabic: j['ar'] as String,
+        translation: j['fr'] as String,
+      );
+}
 
 class QuranController extends GetxController {
+  /// Version du format de cache : à incrémenter si [Ayah.toJson] change.
+  static const int _cacheVersion = 2;
+
   final _dio = Dio(BaseOptions(
     baseUrl: 'https://api.alquran.cloud/v1',
     connectTimeout: const Duration(seconds: 10),
@@ -14,64 +66,117 @@ class QuranController extends GetxController {
   ));
 
   final StorageService _storage = Get.find<StorageService>();
+  final AudioPlayer _player = AudioPlayer();
+  final List<StreamSubscription> _subs = [];
 
-  final RxBool isPlaying = false.obs;
-  final RxBool showTranslation = true.obs;
-  final RxDouble fontSize = 24.0.obs;
-  final RxString selectedReciter = 'Mishary Rashid Alafasy'.obs;
-  final RxList<int> bookmarks = <int>[].obs;
-  final RxInt currentPage = 1.obs;
-  final RxInt currentSurah = 1.obs;
-
-  final List<String> reciters = [
-    'Mishary Rashid Alafasy',
-    'Abdul Basit Abdul Samad',
-    'Maher Al-Muaiqly',
-    'Saud Al-Shuraim',
-    'Abu Bakr Al-Shatri',
+  static const List<Reciter> reciters = [
+    Reciter('Mishary Rashid Alafasy', 'ar.alafasy'),
+    Reciter('Abdul Basit Abdul Samad (Murattal)', 'ar.abdulbasitmurattal'),
+    Reciter('Mahmoud Khalil Al-Husary', 'ar.husary'),
+    Reciter('Mohamed Siddiq Al-Minshawi', 'ar.minshawi'),
+    Reciter('Maher Al-Muaiqly', 'ar.mahermuaiqly'),
+    Reciter('Abu Bakr Al-Shatri', 'ar.shaatree'),
+    Reciter('Saud Al-Shuraim', 'ar.saoodshuraym'),
   ];
 
-  void selectReciter(String reciter) {
-    selectedReciter.value = reciter;
-  }
+  // --- Affichage ---
+  final RxBool showTranslation = true.obs;
+  final RxDouble fontSize = 26.0.obs;
 
-  // --- Surahs list (API AlQuran.cloud) ---
+  // --- Signets & reprise ---
+  final RxList<String> bookmarks = <String>[].obs;
+  final RxnString lastRead = RxnString();
+
+  // --- Liste des sourates ---
   final RxList<Map<String, dynamic>> surahs = <Map<String, dynamic>>[].obs;
   final RxBool isLoadingSurahs = true.obs;
   final RxString surahsError = ''.obs;
 
-  // --- Ayahs (API AlQuran.cloud) ---
-  final RxList<Map<String, dynamic>> currentAyahs = <Map<String, dynamic>>[].obs;
+  // --- Versets ---
+  final RxList<Ayah> currentAyahs = <Ayah>[].obs;
   final RxBool isLoadingAyahs = false.obs;
+  final RxString ayahsError = ''.obs;
   final RxInt loadedSurahNumber = 0.obs;
-  final RxBool isCurrentSurahCached = false.obs;
-  final RxBool isSaving = false.obs;
+
+  // --- Audio ---
+  final RxString selectedReciter = 'ar.alafasy'.obs;
+  final RxBool isPlaying = false.obs;
+  final RxBool isAudioLoading = false.obs;
+  final RxInt playingSurah = 0.obs;
+
+  /// Numéro (dans la sourate) du verset en cours de récitation, 0 si aucun.
+  final RxInt playingAyah = 0.obs;
 
   @override
   void onInit() {
     super.onInit();
-    currentPage.value = _storage.lastQuranPage;
     bookmarks.value = _storage.quranBookmarks;
+    lastRead.value = _storage.lastRead;
+    selectedReciter.value = _storage.quranReciter;
+    _subs.add(_player.playerStateStream.listen((state) {
+      isPlaying.value =
+          state.playing && state.processingState != ProcessingState.completed;
+      if (state.processingState == ProcessingState.completed) {
+        playingAyah.value = 0;
+      }
+    }));
+    _subs.add(_player.currentIndexStream.listen((index) {
+      if (index != null && playingSurah.value != 0) {
+        playingAyah.value = index + 1;
+      }
+    }));
     _loadSurahs();
+  }
+
+  @override
+  void onClose() {
+    for (final s in _subs) {
+      s.cancel();
+    }
+    _player.dispose();
+    super.onClose();
+  }
+
+  Reciter get reciter =>
+      reciters.firstWhere((r) => r.edition == selectedReciter.value,
+          orElse: () => reciters.first);
+
+  // ================= Sourates =================
+
+  Future<File> _file(String name) async {
+    final dir = await getApplicationDocumentsDirectory();
+    return File('${dir.path}/$name');
   }
 
   Future<void> _loadSurahs() async {
     isLoadingSurahs.value = true;
     surahsError.value = '';
+    final cache = await _file('quran_surahs_v$_cacheVersion.json');
     try {
+      if (await cache.exists()) {
+        surahs.value = (jsonDecode(await cache.readAsString()) as List)
+            .cast<Map<String, dynamic>>();
+        return;
+      }
       final response = await _dio.get('/surah');
       if (response.statusCode == 200 && response.data['code'] == 200) {
         final list = response.data['data'] as List;
-        surahs.value = list.map<Map<String, dynamic>>((s) => {
-          'number': s['number'] as int,
-          'name': s['englishName'] as String,
-          'nameAr': s['name'] as String,
-          'verses': s['numberOfAyahs'] as int,
-          'type': (s['revelationType'] as String) == 'Meccan' ? 'Mecquoise' : 'Médinoise',
-        }).toList();
+        surahs.value = list
+            .map<Map<String, dynamic>>((s) => {
+                  'number': s['number'] as int,
+                  'name': s['englishName'] as String,
+                  'nameAr': s['name'] as String,
+                  'verses': s['numberOfAyahs'] as int,
+                  'type': (s['revelationType'] as String) == 'Meccan'
+                      ? 'Mecquoise'
+                      : 'Médinoise',
+                })
+            .toList();
+        await cache.writeAsString(jsonEncode(surahs.toList()));
       }
     } on DioException {
-      surahsError.value = 'Connexion impossible. Vérifiez votre réseau.';
+      surahsError.value =
+          'Connexion impossible. Vérifiez votre réseau puis réessayez.';
     } catch (_) {
       surahsError.value = 'Erreur inattendue.';
     } finally {
@@ -79,36 +184,33 @@ class QuranController extends GetxController {
     }
   }
 
-  Future<File> _cacheFile(int surahNumber) async {
-    final dir = await getApplicationDocumentsDirectory();
-    return File('${dir.path}/quran_surah_$surahNumber.json');
-  }
+  Future<void> retrySurahs() => _loadSurahs();
 
-  Future<bool> isSurahCached(int surahNumber) async {
-    final file = await _cacheFile(surahNumber);
-    return file.existsSync();
-  }
+  Map<String, dynamic>? surahInfo(int number) =>
+      surahs.firstWhereOrNull((s) => s['number'] == number);
+
+  // ================= Versets =================
 
   Future<void> fetchSurahAyahs(int surahNumber) async {
-    if (loadedSurahNumber.value == surahNumber && currentAyahs.isNotEmpty) return;
+    if (loadedSurahNumber.value == surahNumber && currentAyahs.isNotEmpty) {
+      return;
+    }
     isLoadingAyahs.value = true;
+    ayahsError.value = '';
     currentAyahs.clear();
 
-    // Check cache first
-    final cached = await isSurahCached(surahNumber);
-    isCurrentSurahCached.value = cached;
-
-    if (cached) {
-      try {
-        final file = await _cacheFile(surahNumber);
-        final data = jsonDecode(await file.readAsString()) as List;
-        currentAyahs.value = data.cast<Map<String, dynamic>>();
+    final cache =
+        await _file('quran_v${_cacheVersion}_surah_$surahNumber.json');
+    try {
+      if (await cache.exists()) {
+        currentAyahs.value = (jsonDecode(await cache.readAsString()) as List)
+            .map((e) => Ayah.fromJson(e as Map<String, dynamic>))
+            .toList();
         loadedSurahNumber.value = surahNumber;
-        isLoadingAyahs.value = false;
         return;
-      } catch (_) {
-        // cache corrupted, fetch from network
       }
+    } catch (_) {
+      // Cache illisible : on recharge depuis le réseau.
     }
 
     try {
@@ -119,79 +221,126 @@ class QuranController extends GetxController {
         final editions = response.data['data'] as List;
         final arabicAyahs = editions[0]['ayahs'] as List;
         final frenchAyahs = editions[1]['ayahs'] as List;
-        currentAyahs.value = List.generate(arabicAyahs.length, (i) => {
-          'number': '${arabicAyahs[i]['numberInSurah']}',
-          'arabic': arabicAyahs[i]['text'] as String,
-          'translation': frenchAyahs[i]['text'] as String,
+        currentAyahs.value = List.generate(arabicAyahs.length, (i) {
+          final a = arabicAyahs[i];
+          final n = a['numberInSurah'] as int;
+          return Ayah(
+            surah: surahNumber,
+            numberInSurah: n,
+            globalNumber: a['number'] as int,
+            juz: a['juz'] as int,
+            // L'édition uthmani inclut la basmala dans le verset 1 de chaque
+            // sourate (sauf Al-Fatiha, où elle est le verset 1) : on l'affiche
+            // à part, en en-tête, pour ne pas la dupliquer.
+            arabic: QuranText.stripLeadingBasmala(
+                a['text'] as String, surahNumber, n),
+            translation: frenchAyahs[i]['text'] as String,
+          );
         });
         loadedSurahNumber.value = surahNumber;
+        // Mise en cache automatique pour la lecture hors-ligne.
+        await cache.writeAsString(
+            jsonEncode(currentAyahs.map((a) => a.toJson()).toList()));
       }
     } on DioException {
-      Get.snackbar('Erreur', 'Impossible de charger les versets. Vérifiez votre connexion.');
+      ayahsError.value =
+          'Impossible de charger les versets. Vérifiez votre connexion.';
     } catch (_) {
-      Get.snackbar('Erreur', 'Erreur inattendue lors du chargement.');
+      ayahsError.value = 'Erreur inattendue lors du chargement.';
     } finally {
       isLoadingAyahs.value = false;
     }
   }
 
-  Future<void> saveSurahOffline(int surahNumber) async {
-    if (currentAyahs.isEmpty) return;
-    isSaving.value = true;
-    try {
-      final file = await _cacheFile(surahNumber);
-      await file.writeAsString(jsonEncode(currentAyahs.toList()));
-      isCurrentSurahCached.value = true;
-      Get.snackbar(
-        'Sauvegardé',
-        'Sourate enregistrée pour la lecture hors-ligne',
-        backgroundColor: Colors.green.shade600,
-        colorText: Colors.white,
-        duration: const Duration(seconds: 2),
-      );
-    } catch (_) {
-      Get.snackbar('Erreur', 'Impossible de sauvegarder.');
-    } finally {
-      isSaving.value = false;
-    }
-  }
+  // ================= Signets & reprise =================
 
-  Future<void> deleteSurahCache(int surahNumber) async {
-    try {
-      final file = await _cacheFile(surahNumber);
-      if (file.existsSync()) await file.delete();
-      isCurrentSurahCached.value = false;
-      Get.snackbar('Supprimé', 'Sourate retirée du cache hors-ligne.',
-          duration: const Duration(seconds: 2));
-    } catch (_) {}
-  }
+  bool isBookmarked(Ayah ayah) => bookmarks.contains(ayah.key);
 
-  // --- Bookmarks & page ---
-  void goToPage(int page) {
-    currentPage.value = page;
-    _storage.setLastQuranPage(page);
-  }
-
-  void toggleBookmark(int ayahNumber) {
-    _storage.toggleQuranBookmark(ayahNumber);
+  Future<void> toggleBookmark(Ayah ayah) async {
+    await _storage.toggleQuranBookmark(ayah.key);
     bookmarks.value = _storage.quranBookmarks;
   }
 
-  bool isBookmarked(int page) => bookmarks.contains(page);
+  Future<void> removeBookmark(String key) async {
+    await _storage.toggleQuranBookmark(key);
+    bookmarks.value = _storage.quranBookmarks;
+  }
 
-  // --- Playback ---
-  void togglePlayPause() => isPlaying.value = !isPlaying.value;
+  Future<void> markLastRead(Ayah ayah) async {
+    await _storage.setLastRead(ayah.key);
+    lastRead.value = ayah.key;
+  }
 
-  // --- Display ---
+  // ================= Audio =================
+
+  Future<void> selectReciter(String edition) async {
+    selectedReciter.value = edition;
+    await _storage.setQuranReciter(edition);
+    if (playingSurah.value != 0) await stopAudio();
+  }
+
+  /// Lance la récitation de la sourate à partir du verset [fromAyah].
+  Future<void> playSurah(int surahNumber, {int fromAyah = 1}) async {
+    // Même sourate déjà chargée : on se contente de sauter au verset.
+    if (playingSurah.value == surahNumber && _player.audioSource != null) {
+      await _player.seek(Duration.zero, index: fromAyah - 1);
+      await _player.play();
+      return;
+    }
+    isAudioLoading.value = true;
+    try {
+      final response = await _dio.get('/surah/$surahNumber/${reciter.edition}');
+      final ayahs = response.data['data']['ayahs'] as List;
+      final source = ConcatenatingAudioSource(
+        children: [
+          for (final a in ayahs)
+            AudioSource.uri(Uri.parse(a['audio'] as String)),
+        ],
+      );
+      await _player.setAudioSource(source, initialIndex: fromAyah - 1);
+      playingSurah.value = surahNumber;
+      playingAyah.value = fromAyah;
+      unawaited(_player.play());
+    } catch (_) {
+      Get.snackbar('Récitation indisponible',
+          'Vérifiez votre connexion internet puis réessayez.');
+    } finally {
+      isAudioLoading.value = false;
+    }
+  }
+
+  Future<void> togglePlayPause(int surahNumber) async {
+    if (playingSurah.value != surahNumber) {
+      await playSurah(surahNumber);
+    } else if (_player.playing) {
+      await _player.pause();
+    } else {
+      if (_player.processingState == ProcessingState.completed) {
+        await _player.seek(Duration.zero, index: 0);
+      }
+      await _player.play();
+    }
+  }
+
+  Future<void> nextAyah() => _player.seekToNext();
+
+  Future<void> previousAyah() => _player.seekToPrevious();
+
+  Future<void> stopAudio() async {
+    await _player.stop();
+    playingSurah.value = 0;
+    playingAyah.value = 0;
+  }
+
+  // ================= Affichage =================
+
   void toggleTranslation() => showTranslation.value = !showTranslation.value;
 
   void increaseFontSize() {
-    if (fontSize.value < 36) fontSize.value += 2;
+    if (fontSize.value < 40) fontSize.value += 2;
   }
 
   void decreaseFontSize() {
-    if (fontSize.value > 16) fontSize.value -= 2;
+    if (fontSize.value > 18) fontSize.value -= 2;
   }
-
-  Future<void> retrySurahs() => _loadSurahs();
 }

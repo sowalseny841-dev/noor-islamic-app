@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
-import '../../../../core/widgets/gradient_background.dart';
 import '../../../../shared/services/storage_service.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -42,14 +41,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           'Suivez vos azkar quotidiens du matin et du soir, et utilisez le tasbih électronique.',
       icon: '📿',
       gradientColors: [const Color(0xFF001A3A), const Color(0xFF003A7A)],
-    ),
-    _OnboardingData(
-      title: 'Communauté Ummah',
-      titleAr: 'أمة واحدة',
-      description:
-          'Partagez des récitations, des moments spirituels et connectez-vous avec la communauté musulmane.',
-      icon: '🌙',
-      gradientColors: [const Color(0xFF1A0030), const Color(0xFF400070)],
     ),
   ];
 

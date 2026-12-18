@@ -1,19 +1,19 @@
 # Noor نور — Application Islamique Complète
 
-Une application mobile islamique premium développée avec **Flutter 3.24+**, **GetX** et **Clean Architecture**.
+Une application mobile islamique premium développée avec **Flutter 3.29**, **GetX** et **Clean Architecture**.
 
 ## Fonctionnalités
 
 | Feature | Description |
 |---|---|
-| 🕌 **Prières & Azan** | Horaires précis par GPS, notifications Azan, plein écran Azan |
-| 📖 **Saint Coran** | Lecture complète, traduction française, récitation audio |
-| 🌿 **Azkar** | Azkar du matin/soir/réveil/prière avec suivi quotidien |
-| 📿 **Tasbih** | Compteur électronique avec perles animées, vibration |
-| 📅 **Calendrier** | Convertisseur grégorien ↔ hijri, fêtes islamiques |
-| 🧭 **Qibla** | Boussole pointant vers La Mecque |
-| 🌐 **Ummah** | Feed social communautaire |
-| ⚙️ **Paramètres** | Thème, langue, méthode de calcul, notifications |
+| 🕌 **Prières & Azan** | 13 méthodes de calcul, Asr majorité/hanafite, ajustements, hautes latitudes, adhans programmés 7 jours |
+| 📖 **Saint Coran** | 114 sourates (uthmani + Hamidullah), récitation audio (7 récitateurs), signets, juz, reprise, cache hors-ligne |
+| 🌿 **Azkar** | 78 invocations sourcées (Hisn al-Muslim) en 9 catégories, progression quotidienne |
+| 📿 **Tasbih** | 12 dhikr avec mérites et références, tours et total |
+| ✨ **99 noms d'Allah** | Liste complète avec recherche |
+| 📅 **Calendrier** | Convertisseur grégorien ↔ hégirien, décalage ±2 jours, prochaines fêtes |
+| 🧭 **Qibla** | Boussole orientée nord réel, aiguille de la Qibla, guidage gauche/droite |
+| ⚙️ **Réglages** | Localisation GPS ou ville, méthode, madhab, ajustements, thème |
 
 ## Structure du Projet
 
@@ -33,22 +33,22 @@ lib/
 │   ├── quran/             # QuranScreen + QuranSurahScreen + Controller
 │   ├── tasbih/            # TasbihScreen + Controller
 │   ├── calendar/          # CalendarScreen (Hijri + Gregorian)
-│   ├── ummah/             # UmmahScreen (social feed)
 │   └── settings/          # SettingsScreen + QiblaScreen
 └── shared/
     ├── models/            # PrayerModel, AzkarModel
     └── services/          # StorageService, LocationService, NotificationService
 assets/
 ├── json/
-│   ├── azkar.json         # Données Azkar complètes (21 azkar, 9 catégories)
-│   └── tasbih.json        # Liste Tasbih (12 entrées)
+│   ├── azkar.json         # 78 azkar sourcés, 9 catégories
+│   ├── tasbih.json        # 12 dhikr avec références
+│   └── names_of_allah.json # 99 noms d'Allah
 └── fonts/                 # Amiri, ScheherazadeNew, NotoNaskhArabic
 ```
 
 ## Installation
 
 ### Prérequis
-- Flutter 3.24+
+- Flutter 3.29 (version de la CI)
 - Dart 3.0+
 - Android SDK 21+ / iOS 12+
 
@@ -62,35 +62,27 @@ cd noor_app
 # 2. Installer les dépendances
 flutter pub get
 
-# 3. Télécharger les polices arabes
-# Placer dans assets/fonts/:
-#   - Amiri-Regular.ttf, Amiri-Bold.ttf
-#   - ScheherazadeNew-Regular.ttf, ScheherazadeNew-Bold.ttf
-#   - NotoNaskhArabic-Regular.ttf, NotoNaskhArabic-Bold.ttf
+# 3. Lancer les tests
+flutter test
 
 # 4. Lancer l'application
 flutter run
 ```
 
-### Téléchargement des polices
-
-Les polices sont disponibles sur Google Fonts :
-- **Amiri** : https://fonts.google.com/specimen/Amiri
-- **Scheherazade New** : https://fonts.google.com/specimen/Scheherazade+New
-- **Noto Naskh Arabic** : https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic
+Les polices arabes (Amiri, Scheherazade New, Noto Naskh Arabic) sont déjà incluses dans `assets/fonts/`.
 
 ## Dépendances Principales
 
 ```yaml
-get: ^4.6.6                    # State management
-adhan: ^1.2.0                  # Calcul horaires de prière
-hijri: ^2.0.1                  # Calendrier islamique
-awesome_notifications: ^0.9.3  # Notifications push
-geolocator: ^11.0.0            # Géolocalisation
-flutter_compass: ^0.7.0        # Boussole Qibla
-just_audio: ^0.9.39            # Lecture audio Coran
-flutter_animate: ^4.5.0        # Animations fluides
+get: 4.6.6                     # State management
+adhan_dart: ^1.2.0             # Calcul des horaires de prière (renvoie de l'UTC → .toLocal())
+awesome_notifications: ^0.11.0 # Notifications d'adhan
+geolocator / geocoding         # Position et recherche de ville
+flutter_compass: ^0.8.0        # Boussole Qibla
+just_audio: ^0.9.39            # Récitation du Coran
+dio: ^5.4.1                    # API AlQuran.cloud
 shared_preferences: ^2.2.3     # Stockage local
+# Calendrier hégirien : implémenté dans lib/core/utils/hijri_utils.dart
 ```
 
 ## Permissions Requises
@@ -100,14 +92,15 @@ shared_preferences: ^2.2.3     # Stockage local
 - `POST_NOTIFICATIONS` — Notifications Azan
 - `SCHEDULE_EXACT_ALARM` — Notifications précises
 - `VIBRATE` — Retour haptique Tasbih
-- `WAKE_LOCK` — Écran plein Azan
+- `WAKE_LOCK` — Réveil de l'appareil pour l'adhan
+- `RECEIVE_BOOT_COMPLETED` — Reprogrammation des adhans après redémarrage
 
 ### iOS (`Info.plist`)
 ```xml
 <key>NSLocationWhenInUseUsageDescription</key>
 <string>Pour calculer vos horaires de prière précis</string>
-<key>NSLocationAlwaysUsageDescription</key>
-<string>Pour les rappels de prière en arrière-plan</string>
+<key>NSMotionUsageDescription</key>
+<string>Pour la boussole de la Qibla</string>
 ```
 
 ## Palette de Couleurs

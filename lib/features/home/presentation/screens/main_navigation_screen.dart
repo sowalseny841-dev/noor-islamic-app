@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import 'home_screen.dart';
 import '../../../prayer/presentation/screens/prayer_screen.dart';
-import '../../../ummah/presentation/screens/ummah_screen.dart';
+import '../../../quran/presentation/screens/quran_screen.dart';
 import '../../../settings/presentation/screens/settings_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
@@ -18,7 +18,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const PrayerScreen(),
-    const UmmahScreen(),
+    const QuranScreen(showBackButton: false),
     const SettingsScreen(),
   ];
 
@@ -91,8 +91,8 @@ class _NoorBottomNavBar extends StatelessWidget {
                 isActive: currentIndex == 2,
               ),
               _NavItem(
-                icon: Icons.person_outline_rounded,
-                label: 'Moi',
+                icon: Icons.settings_outlined,
+                label: 'Réglages',
                 index: 3,
                 current: currentIndex,
                 onTap: onTap,
@@ -176,7 +176,8 @@ class _NavItemCenter extends StatelessWidget {
             height: 52,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: isActive ? AppColors.goldGradient : AppColors.primaryGradient,
+              gradient:
+                  isActive ? AppColors.goldGradient : AppColors.primaryGradient,
               boxShadow: [
                 BoxShadow(
                   color: (isActive ? AppColors.gold : AppColors.primary)
@@ -187,14 +188,14 @@ class _NavItemCenter extends StatelessWidget {
               ],
             ),
             child: const Icon(
-              Icons.people_outline_rounded,
+              Icons.menu_book_rounded,
               color: Colors.white,
               size: 26,
             ),
           ),
           const SizedBox(height: 2),
           Text(
-            'Ummah',
+            'Coran',
             style: TextStyle(
               fontSize: 11,
               fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,

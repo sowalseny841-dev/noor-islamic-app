@@ -3,7 +3,7 @@ description: Noor - Application Islamique Complète
 
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 2.1.0+2
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -18,16 +18,8 @@ dependencies:
   # State Management
   get: 4.6.6
 
-  # Local Storage
-  hive: ^2.2.3
-  hive_flutter: ^1.1.0
-
-  # Navigation
-  go_router: ^13.2.0
-
   # HTTP & API
   dio: ^5.4.1
-  connectivity_plus: ^6.0.3
 
   # Location & Maps
   geolocator: ^13.0.0
@@ -39,46 +31,28 @@ dependencies:
 
   # Notifications
   awesome_notifications: ^0.11.0
-  timezone: ^0.9.4
 
   # Audio
   just_audio: ^0.9.39
-  audio_service: ^0.18.17
-  rxdart: ^0.27.7
 
   # UI Components
-  flutter_svg: ^2.0.10+1
-  cached_network_image: ^3.3.1
-  shimmer: ^3.0.0
-  lottie: ^3.1.0
   flutter_animate: ^4.5.0
   percent_indicator: ^4.2.3
   smooth_page_indicator: ^1.1.0
 
   # Fonts & Text
   google_fonts: ^6.2.1
-  auto_size_text: ^3.0.0
 
   # Date & Time
   # hijri: implémenté nativement dans HijriUtils (aucun package nécessaire)
   intl: ^0.20.0
-
-  # Permissions
-  permission_handler: ^11.3.0
 
   # Utils
   shared_preferences: ^2.2.3
   path_provider: ^2.1.3
   url_launcher: ^6.2.5
   share_plus: ^10.0.0
-  flutter_rating_bar: ^4.0.1
-  fluttertoast: ^8.2.8
-  vibration: ^3.0.0
-  wakelock_plus: ^1.2.4
   flutter_screenutil: ^5.9.1
-  gap: ^3.0.1
-  iconsax: ^0.0.8
-  country_flags: ^3.0.0
 
 dependency_overrides:
   intl: ^0.20.0
@@ -87,8 +61,6 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^3.0.0
-  hive_generator: ^2.0.1
-  build_runner: ^2.4.8
 
 flutter:
   uses-material-design: true
@@ -98,7 +70,7 @@ flutter:
     - assets/fonts/
     - assets/audio/
     - assets/json/
-    - assets/lottie/
+    - assets/google_fonts/
 
   fonts:
     - family: Amiri

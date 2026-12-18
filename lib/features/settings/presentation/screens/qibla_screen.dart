@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:get/get.dart';
+import '../../../../core/i18n/app_lang.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/prayer_time_utils.dart';
@@ -79,12 +80,13 @@ class _QiblaScreenState extends State<QiblaScreen> {
                     const Spacer(),
                     Column(
                       children: [
-                        Text('Qibla',
+                        Text('Qibla'.tr,
                             style:
                                 AppTextStyles.heading3(color: AppColors.white)),
-                        Text('القبلة',
-                            style: AppTextStyles.arabicSmall(
-                                color: AppColors.goldLight)),
+                        if (!AppLang.isArabic)
+                          Text('القبلة',
+                              style: AppTextStyles.arabicSmall(
+                                  color: AppColors.goldLight)),
                       ],
                     ),
                     const Spacer(),
@@ -96,8 +98,8 @@ class _QiblaScreenState extends State<QiblaScreen> {
                 _InfoBanner(
                   icon: Icons.location_off_outlined,
                   text:
-                      'Position non définie : direction calculée depuis $_city. '
-                      'Définissez votre position dans les Réglages.',
+                      'Position non définie : direction calculée depuis @city. Définissez votre position dans les Réglages.'
+                          .trParams({'city': _city}),
                 ),
               const Spacer(),
               StreamBuilder<CompassEvent>(
@@ -134,16 +136,19 @@ class _QiblaScreenState extends State<QiblaScreen> {
                       const SizedBox(height: 24),
                       Text(
                         aligned
-                            ? 'Vous êtes face à la Qibla'
+                            ? 'Vous êtes face à la Qibla'.tr
                             : delta > 0
-                                ? 'Tournez à droite de ${delta.abs().round()}°'
-                                : 'Tournez à gauche de ${delta.abs().round()}°',
+                                ? 'Tournez à droite de @deg°'
+                                    .trParams({'deg': '${delta.abs().round()}'})
+                                : 'Tournez à gauche de @deg°'.trParams(
+                                    {'deg': '${delta.abs().round()}'}),
                         style: AppTextStyles.heading3(
                             color: aligned ? AppColors.gold : AppColors.white),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Qibla : ${_qiblaAngle.toStringAsFixed(1)}° depuis le nord',
+                        'Qibla : @deg° depuis le nord'
+                            .trParams({'deg': _qiblaAngle.toStringAsFixed(1)}),
                         style: AppTextStyles.bodyMedium(color: white70),
                       ),
                     ],
@@ -151,11 +156,11 @@ class _QiblaScreenState extends State<QiblaScreen> {
                 },
               ),
               const Spacer(),
-              const _InfoBanner(
+              _InfoBanner(
                 icon: Icons.info_outline_rounded,
-                text: 'Tenez le téléphone à plat, loin des objets métalliques. '
-                    'Si la boussole semble fausse, calibrez-la en dessinant un '
-                    '« 8 » dans l\'air avec le téléphone.',
+                text:
+                    'Tenez le téléphone à plat, loin des objets métalliques. Si la boussole semble fausse, calibrez-la en dessinant un « 8 » dans l\'air avec le téléphone.'
+                        .tr,
               ),
               const SizedBox(height: 16),
             ],
@@ -213,13 +218,13 @@ class _NoSensor extends StatelessWidget {
           const Icon(Icons.explore_off_outlined,
               color: AppColors.gold, size: 56),
           const SizedBox(height: 16),
-          Text('Boussole indisponible sur cet appareil',
+          Text('Boussole indisponible sur cet appareil'.tr,
               textAlign: TextAlign.center,
               style: AppTextStyles.heading3(color: AppColors.white)),
           const SizedBox(height: 8),
           Text(
-            'La Qibla se trouve à ${qiblaAngle.toStringAsFixed(1)}° depuis le nord '
-            '(dans le sens des aiguilles d\'une montre).',
+            'La Qibla se trouve à @deg° depuis le nord (dans le sens des aiguilles d\'une montre).'
+                .trParams({'deg': qiblaAngle.toStringAsFixed(1)}),
             textAlign: TextAlign.center,
             style: AppTextStyles.bodyMedium(
                 color: AppColors.white.withValues(alpha: 0.85)),

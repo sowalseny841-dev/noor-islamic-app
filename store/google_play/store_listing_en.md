@@ -12,7 +12,7 @@ Prayer Times, Quran, Dhikr, Tasbih & Islamic Calendar — نور
 
 ## Full Description (max 4000 characters)
 ```
-Noor (نور) is your daily Islamic companion: reliable prayer times, recited Quran, sourced azkar, tasbih and Qibla. The app interface is in French.
+Noor (نور) is your daily Islamic companion: reliable prayer times, recited Quran, sourced azkar, tasbih and Qibla. The app is available in English, French and Arabic.
 
 🕌 PRAYER TIMES
 • The 5 daily prayers from your GPS location or a city of your choice
@@ -23,7 +23,7 @@ Noor (نور) is your daily Islamic companion: reliable prayer times, recited Qu
 • Countdown to the next prayer
 
 📖 HOLY QURAN
-• All 114 surahs in Uthmani script, with Muhammad Hamidullah's French translation
+• All 114 surahs in Uthmani script, with an English translation (Sahih International), or Muhammad Hamidullah's French translation
 • Verse-by-verse audio recitation: Alafasy, Abdul Basit, Al-Husary, Al-Minshawi, Al-Muaiqly, Al-Shatri, Al-Shuraim
 • Browse by surah or juz, bookmarks, resume last reading
 • Surahs you have opened stay available offline

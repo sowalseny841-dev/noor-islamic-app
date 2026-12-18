@@ -22,7 +22,8 @@ class StorageService extends GetxService {
   Future<void> setThemeMode(String mode) =>
       _prefs.setString(AppConstants.keyThemeMode, mode);
 
-  String get language => _prefs.getString(AppConstants.keyLanguage) ?? 'fr';
+  /// 'system' (langue du téléphone), 'fr', 'en' ou 'ar'.
+  String get language => _prefs.getString(AppConstants.keyLanguage) ?? 'system';
   Future<void> setLanguage(String lang) =>
       _prefs.setString(AppConstants.keyLanguage, lang);
 

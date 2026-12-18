@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.0] - 2026-12-18
+
+### Ajouté
+- Application en trois langues : français, anglais et arabe (interface de
+  droite à gauche). Langue du téléphone par défaut, modifiable dans les
+  Réglages et dès l'écran d'accueil.
+- Contenu religieux en anglais : traduction des 78 azkar et de leurs mérites,
+  du tasbih, des 99 noms et des versets du jour ; sources des hadiths en
+  anglais et en arabe.
+- Coran : traduction Sahih International en anglais ; en arabe, le texte
+  seul, sans traduction.
+- Notifications d'adhan, dates (mois hégiriens, jours) et fêtes dans la
+  langue choisie.
+
+### Modifié
+- En arabe, les doublons (noms arabes secondaires, translittérations,
+  traductions) sont masqués.
+
 ## [2.1.0] - 2026-12-17
 
 ### Ajouté

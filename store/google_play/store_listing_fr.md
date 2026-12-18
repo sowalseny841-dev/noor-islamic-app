@@ -23,7 +23,7 @@ Noor (نور) est votre compagnon islamique au quotidien : horaires de prière f
 • Compte à rebours jusqu'à la prochaine prière
 
 📖 SAINT CORAN
-• Les 114 sourates en écriture uthmanie, avec la traduction française de Muhammad Hamidullah
+• Les 114 sourates en écriture uthmanie, avec la traduction française de Muhammad Hamidullah (ou anglaise, Sahih International)
 • Récitation audio verset par verset : Alafasy, Abdul Basit, Al-Husary, Al-Minshawi, Al-Muaiqly, Al-Shatri, Al-Shuraim
 • Navigation par sourate ou par juz, signets, reprise de la dernière lecture
 • Sourates déjà ouvertes disponibles hors connexion

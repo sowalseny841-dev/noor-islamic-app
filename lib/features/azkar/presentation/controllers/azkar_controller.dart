@@ -30,17 +30,9 @@ class AzkarController extends GetxController {
       final progress = _storage.azkarProgress;
 
       _allAzkar = (json['azkar'] as List)
-          .map((item) => AzkarItem(
-                id: item['id'],
-                categoryId: item['categoryId'],
-                arabic: item['arabic'],
-                transliteration: item['transliteration'],
-                translation: item['translation'],
-                source: item['source'],
-                repeatCount: item['repeatCount'],
-                benefit: item['benefit'],
+          .map((item) => AzkarItem.fromJson(
+                Map<String, dynamic>.from(item),
                 currentCount: progress['${item['id']}'] ?? 0,
-                isDone: (progress['${item['id']}'] ?? 0) >= item['repeatCount'],
               ))
           .toList();
 
@@ -50,6 +42,7 @@ class AzkarController extends GetxController {
         return AzkarCategory(
           id: c['id'],
           name: c['name'],
+          nameEn: c['name_en'] ?? '',
           nameAr: c['nameAr'],
           icon: c['icon'],
           totalCount: catAzkar.length,
@@ -59,7 +52,7 @@ class AzkarController extends GetxController {
 
       categories.value = cats;
     } catch (e) {
-      Get.snackbar('Erreur', 'Impossible de charger les azkar');
+      Get.snackbar('Erreur'.tr, 'Impossible de charger les azkar'.tr);
     } finally {
       isLoading.value = false;
     }
@@ -103,16 +96,7 @@ class AzkarController extends GetxController {
   void resetCategory(String categoryId) {
     for (int i = 0; i < _allAzkar.length; i++) {
       if (_allAzkar[i].categoryId == categoryId) {
-        _allAzkar[i] = AzkarItem(
-          id: _allAzkar[i].id,
-          categoryId: _allAzkar[i].categoryId,
-          arabic: _allAzkar[i].arabic,
-          transliteration: _allAzkar[i].transliteration,
-          translation: _allAzkar[i].translation,
-          source: _allAzkar[i].source,
-          repeatCount: _allAzkar[i].repeatCount,
-          benefit: _allAzkar[i].benefit,
-        );
+        _allAzkar[i] = _allAzkar[i].withCount(0);
         _storage.setAzkarProgress('${_allAzkar[i].id}', 0);
       }
     }

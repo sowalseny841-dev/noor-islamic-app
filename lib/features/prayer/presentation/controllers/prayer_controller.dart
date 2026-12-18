@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:get/get.dart';
+import '../../../../core/i18n/app_lang.dart';
 import '../../../../core/utils/prayer_time_utils.dart';
 import '../../../../shared/models/prayer_model.dart';
 import '../../../../shared/services/location_service.dart';
@@ -42,10 +43,18 @@ class PrayerController extends GetxController {
     _computeTimes();
     _refreshFromGps();
     _startTimer();
+    AppLang.addListener(_onLanguageChanged);
+  }
+
+  /// Compte à rebours et textes des notifications dans la nouvelle langue.
+  void _onLanguageChanged() {
+    _tick();
+    unawaited(recompute());
   }
 
   @override
   void onClose() {
+    AppLang.removeListener(_onLanguageChanged);
     _timer?.cancel();
     super.onClose();
   }
@@ -158,7 +167,7 @@ class PrayerController extends GetxController {
           await _notifications.schedulePrayerNotification(
             // Identifiant stable : 1000 + jour * 10 + prière.
             id: 1000 + d * 10 + p.index,
-            prayerName: p.nameFr,
+            prayerName: p.label,
             prayerTime: _format(time),
             scheduledTime: time,
           );

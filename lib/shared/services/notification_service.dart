@@ -12,8 +12,8 @@ class NotificationService extends GetxService {
       [
         NotificationChannel(
           channelKey: prayerChannelKey,
-          channelName: 'Rappels de prière',
-          channelDescription: 'Notifications pour les horaires de prière',
+          channelName: 'Rappels de prière'.tr,
+          channelDescription: 'Notifications pour les horaires de prière'.tr,
           defaultColor: AppColors.primary,
           importance: NotificationImportance.High,
           channelShowBadge: true,
@@ -21,8 +21,8 @@ class NotificationService extends GetxService {
         ),
         NotificationChannel(
           channelKey: azkarChannelKey,
-          channelName: 'Azkar quotidiens',
-          channelDescription: 'Rappels pour les azkar du matin et du soir',
+          channelName: 'Azkar quotidiens'.tr,
+          channelDescription: 'Rappels pour les azkar du matin et du soir'.tr,
           defaultColor: AppColors.primary,
           importance: NotificationImportance.Default,
           channelShowBadge: true,
@@ -74,7 +74,8 @@ class NotificationService extends GetxService {
         id: id,
         channelKey: prayerChannelKey,
         title: '🕌 $prayerName',
-        body: "C'est l'heure de la prière de $prayerName ($prayerTime)",
+        body: "C'est l'heure de la prière de @prayer (@time)"
+            .trParams({'prayer': prayerName, 'time': prayerTime}),
         category: NotificationCategory.Reminder,
         notificationLayout: NotificationLayout.Default,
         color: AppColors.primary,

@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
+import '../../../../core/i18n/app_lang.dart';
 import '../../../../shared/services/storage_service.dart';
 import '../../domain/quran_text.dart';
 
@@ -98,6 +99,26 @@ class QuranController extends GetxController {
   final RxString ayahsError = ''.obs;
   final RxInt loadedSurahNumber = 0.obs;
 
+  /// Édition de traduction affichée sous chaque verset, selon la langue de
+  /// l'interface ; aucune en arabe (le texte original suffit).
+  static String translationEditionFor(String lang) {
+    switch (lang) {
+      case 'en':
+        return 'en.sahih';
+      case 'ar':
+        return '';
+      default:
+        return 'fr.hamidullah';
+    }
+  }
+
+  String get translationEdition => translationEditionFor(AppLang.code);
+
+  bool get hasTranslation => translationEdition.isNotEmpty;
+
+  /// Édition des versets actuellement chargés.
+  String _loadedEdition = '';
+
   // --- Audio ---
   final RxString selectedReciter = 'ar.alafasy'.obs;
   final RxBool isPlaying = false.obs;
@@ -126,10 +147,12 @@ class QuranController extends GetxController {
       }
     }));
     _loadSurahs();
+    AppLang.addListener(onLanguageChanged);
   }
 
   @override
   void onClose() {
+    AppLang.removeListener(onLanguageChanged);
     for (final s in _subs) {
       s.cancel();
     }
@@ -176,9 +199,9 @@ class QuranController extends GetxController {
       }
     } on DioException {
       surahsError.value =
-          'Connexion impossible. Vérifiez votre réseau puis réessayez.';
+          'Connexion impossible. Vérifiez votre réseau puis réessayez.'.tr;
     } catch (_) {
-      surahsError.value = 'Erreur inattendue.';
+      surahsError.value = 'Erreur inattendue.'.tr;
     } finally {
       isLoadingSurahs.value = false;
     }
@@ -189,24 +212,51 @@ class QuranController extends GetxController {
   Map<String, dynamic>? surahInfo(int number) =>
       surahs.firstWhereOrNull((s) => s['number'] == number);
 
+  /// Nom d'une sourate dans la langue de l'interface : nom arabe en arabe,
+  /// translittération sinon.
+  static String nameOf(Map<String, dynamic> info) =>
+      AppLang.isArabic ? info['nameAr'] as String : info['name'] as String;
+
+  String surahName(int number) {
+    final info = surahInfo(number);
+    if (info == null) return 'Sourate @n'.trParams({'n': '$number'});
+    return nameOf(info);
+  }
+
+  /// « Mecquoise • 7 versets », traduit.
+  static String surahDetails(Map<String, dynamic> info) =>
+      '@type • @n versets'.trParams({
+        'type': (info['type'] as String).tr,
+        'n': '${info['verses']}',
+      });
+
   // ================= Versets =================
 
   Future<void> fetchSurahAyahs(int surahNumber) async {
-    if (loadedSurahNumber.value == surahNumber && currentAyahs.isNotEmpty) {
+    final edition = translationEdition;
+    if (loadedSurahNumber.value == surahNumber &&
+        currentAyahs.isNotEmpty &&
+        _loadedEdition == edition) {
       return;
     }
     isLoadingAyahs.value = true;
     ayahsError.value = '';
     currentAyahs.clear();
 
+    // Le nom historique (sans suffixe) correspond à la traduction française :
+    // on le garde pour ne pas invalider les caches hors-ligne existants.
+    final suffix = edition == 'fr.hamidullah'
+        ? ''
+        : '_${edition.isEmpty ? 'ar' : edition}';
     final cache =
-        await _file('quran_v${_cacheVersion}_surah_$surahNumber.json');
+        await _file('quran_v${_cacheVersion}_surah_$surahNumber$suffix.json');
     try {
       if (await cache.exists()) {
         currentAyahs.value = (jsonDecode(await cache.readAsString()) as List)
             .map((e) => Ayah.fromJson(e as Map<String, dynamic>))
             .toList();
         loadedSurahNumber.value = surahNumber;
+        _loadedEdition = edition;
         return;
       }
     } catch (_) {
@@ -215,12 +265,15 @@ class QuranController extends GetxController {
 
     try {
       final response = await _dio.get(
-        '/surah/$surahNumber/editions/quran-uthmani,fr.hamidullah',
+        edition.isEmpty
+            ? '/surah/$surahNumber/editions/quran-uthmani'
+            : '/surah/$surahNumber/editions/quran-uthmani,$edition',
       );
       if (response.statusCode == 200 && response.data['code'] == 200) {
         final editions = response.data['data'] as List;
         final arabicAyahs = editions[0]['ayahs'] as List;
-        final frenchAyahs = editions[1]['ayahs'] as List;
+        final translated =
+            edition.isEmpty ? null : editions[1]['ayahs'] as List;
         currentAyahs.value = List.generate(arabicAyahs.length, (i) {
           final a = arabicAyahs[i];
           final n = a['numberInSurah'] as int;
@@ -234,22 +287,32 @@ class QuranController extends GetxController {
             // à part, en en-tête, pour ne pas la dupliquer.
             arabic: QuranText.stripLeadingBasmala(
                 a['text'] as String, surahNumber, n),
-            translation: frenchAyahs[i]['text'] as String,
+            translation:
+                translated == null ? '' : translated[i]['text'] as String,
           );
         });
         loadedSurahNumber.value = surahNumber;
+        _loadedEdition = edition;
         // Mise en cache automatique pour la lecture hors-ligne.
         await cache.writeAsString(
             jsonEncode(currentAyahs.map((a) => a.toJson()).toList()));
       }
     } on DioException {
       ayahsError.value =
-          'Impossible de charger les versets. Vérifiez votre connexion.';
+          'Impossible de charger les versets. Vérifiez votre connexion.'.tr;
     } catch (_) {
-      ayahsError.value = 'Erreur inattendue lors du chargement.';
+      ayahsError.value = 'Erreur inattendue lors du chargement.'.tr;
     } finally {
       isLoadingAyahs.value = false;
     }
+  }
+
+  /// Appelé après un changement de langue : recharge la sourate ouverte avec
+  /// la traduction correspondant à la nouvelle langue.
+  Future<void> onLanguageChanged() async {
+    if (_loadedEdition == translationEdition) return;
+    final open = loadedSurahNumber.value;
+    if (open != 0) await fetchSurahAyahs(open);
   }
 
   // ================= Signets & reprise =================
@@ -302,8 +365,8 @@ class QuranController extends GetxController {
       playingAyah.value = fromAyah;
       unawaited(_player.play());
     } catch (_) {
-      Get.snackbar('Récitation indisponible',
-          'Vérifiez votre connexion internet puis réessayez.');
+      Get.snackbar('Récitation indisponible'.tr,
+          'Vérifiez votre connexion internet puis réessayez.'.tr);
     } finally {
       isAudioLoading.value = false;
     }

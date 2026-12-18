@@ -1,4 +1,5 @@
 import 'package:adhan_dart/adhan_dart.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 /// Une méthode de calcul proposée à l'utilisateur.
@@ -24,6 +25,9 @@ extension DailyPrayerX on DailyPrayer {
         DailyPrayer.maghrib: 'Maghrib',
         DailyPrayer.isha: 'Isha',
       }[this]!;
+
+  /// Nom dans la langue de l'interface (français, anglais ou arabe).
+  String get label => nameFr.tr;
 
   String get nameAr => const {
         DailyPrayer.fajr: 'الفجر',
@@ -225,12 +229,19 @@ class PrayerTimeUtils {
   }
 
   static String formatCountdown(Duration diff) {
-    if (diff.isNegative) return '0min';
+    if (diff.isNegative) return '@minutes min'.trParams({'minutes': '0'});
     final hours = diff.inHours;
     final minutes = diff.inMinutes % 60;
-    if (hours > 0) return '${hours}h ${minutes.toString().padLeft(2, '0')}min';
-    if (diff.inMinutes > 0) return '${minutes}min';
-    return '< 1min';
+    if (hours > 0) {
+      return '@hours h @minutes min'.trParams({
+        'hours': '$hours',
+        'minutes': minutes.toString().padLeft(2, '0'),
+      });
+    }
+    if (diff.inMinutes > 0) {
+      return '@minutes min'.trParams({'minutes': '$minutes'});
+    }
+    return '< 1 min'.tr;
   }
 
   static String formatTime(DateTime? time, {bool use24h = true}) {

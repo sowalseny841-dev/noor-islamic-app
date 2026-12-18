@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../core/i18n/app_lang.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/constants/app_constants.dart';
@@ -38,12 +39,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         .where((p) => _storage.prayerAdjustment(p) != 0)
         .map((p) {
       final m = _storage.prayerAdjustment(p);
-      return '${p.nameFr} ${m > 0 ? '+' : ''}$m';
+      return '${p.label} ${m > 0 ? '+' : ''}$m';
     }).join(', ');
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Réglages',
+        title: Text('Réglages'.tr,
             style: AppTextStyles.heading3(color: AppColors.white)),
         backgroundColor: AppColors.primary,
         automaticallyImplyLeading: false,
@@ -51,48 +52,49 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const _SectionHeader(title: 'Prière'),
+          _SectionHeader(title: 'Prière'.tr),
           Obx(() => _SettingsTile(
                 icon: Icons.location_on_outlined,
-                title: 'Localisation',
+                title: 'Localisation'.tr,
                 subtitle: _prayer.usingDefaultLocation.value
-                    ? '${_prayer.cityName.value} — position par défaut, à définir'
+                    ? '@city — position par défaut, à définir'
+                        .trParams({'city': _prayer.cityName.value})
                     : _prayer.cityName.value,
                 onTap: _showLocationPicker,
               )),
           _SettingsTile(
             icon: Icons.calculate_outlined,
-            title: 'Méthode de calcul',
+            title: 'Méthode de calcul'.tr,
             subtitle:
-                PrayerTimeUtils.methodById(_storage.calculationMethod).label,
+                PrayerTimeUtils.methodById(_storage.calculationMethod).label.tr,
             onTap: _showMethodPicker,
           ),
           _SettingsTile(
             icon: Icons.wb_sunny_outlined,
-            title: 'Calcul de Asr',
+            title: 'Calcul de Asr'.tr,
             subtitle: _storage.madhab == 'hanafi'
-                ? 'Hanafite (ombre ×2)'
-                : 'Majorité : chaféite, malikite, hanbalite (ombre ×1)',
+                ? 'Hanafite (ombre ×2)'.tr
+                : 'Majorité : chaféite, malikite, hanbalite (ombre ×1)'.tr,
             onTap: _showMadhabPicker,
           ),
           _SettingsTile(
             icon: Icons.tune_rounded,
-            title: 'Ajustements manuels',
+            title: 'Ajustements manuels'.tr,
             subtitle: adjustments.isEmpty
-                ? 'Aligner les horaires sur votre mosquée'
-                : '$adjustments min',
+                ? 'Aligner les horaires sur votre mosquée'.tr
+                : '@list min'.trParams({'list': adjustments}),
             onTap: _showAdjustments,
           ),
           _SettingsTile(
             icon: Icons.public_rounded,
-            title: 'Hautes latitudes',
+            title: 'Hautes latitudes'.tr,
             subtitle: _highLatLabel(_storage.highLatitudeRule),
             onTap: _showHighLatitudePicker,
           ),
           _SettingsTile(
             icon: Icons.notifications_outlined,
-            title: 'Notifications d\'adhan',
-            subtitle: 'Programmées pour les 7 prochains jours',
+            title: 'Notifications d\'adhan'.tr,
+            subtitle: 'Programmées pour les 7 prochains jours'.tr,
             trailing: Switch(
               value: _storage.notificationsEnabled,
               onChanged: (val) => _applyPrayerChange(
@@ -109,9 +111,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 if (snap.data != false) return const SizedBox.shrink();
                 return _SettingsTile(
                   icon: Icons.alarm_off_rounded,
-                  title: 'Autoriser les alarmes exactes',
+                  title: 'Autoriser les alarmes exactes'.tr,
                   subtitle:
-                      'Sinon, Android peut retarder l\'adhan de plusieurs minutes',
+                      'Sinon, Android peut retarder l\'adhan de plusieurs minutes'
+                          .tr,
                   onTap: () async {
                     await Get.find<NotificationService>()
                         .requestPreciseAlarms();
@@ -123,7 +126,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           _SettingsTile(
             icon: Icons.schedule_rounded,
-            title: 'Format 24 heures',
+            title: 'Format 24 heures'.tr,
             trailing: Switch(
               value: _storage.use24hFormat,
               onChanged: (val) =>
@@ -133,18 +136,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: () => _applyPrayerChange(
                 () => _storage.setUse24hFormat(!_storage.use24hFormat)),
           ),
-          const _SectionHeader(title: 'Calendrier'),
+          _SectionHeader(title: 'Calendrier'.tr),
           _SettingsTile(
             icon: Icons.nightlight_outlined,
-            title: 'Décalage hégirien',
-            subtitle:
-                '${_offsetLabel(_storage.hijriOffset)} · aujourd\'hui : ${HijriUtils.getTodayHijri()}',
+            title: 'Décalage hégirien'.tr,
+            subtitle: '@offset · aujourd\'hui : @date'.trParams({
+              'offset': _offsetLabel(_storage.hijriOffset),
+              'date': HijriUtils.getTodayHijri(),
+            }),
             onTap: _showHijriOffsetPicker,
           ),
           _SettingsTile(
             icon: Icons.event_note_outlined,
-            title: 'Commémorations discutées',
-            subtitle: 'Mawlid, 27 Rajab, mi-Sha\'ban',
+            title: 'Commémorations discutées'.tr,
+            subtitle: 'Mawlid, 27 Rajab, mi-Sha\'ban'.tr,
             trailing: Switch(
               value: _storage.showDebatedEvents,
               onChanged: (val) async {
@@ -158,18 +163,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
               setState(() {});
             },
           ),
-          const _SectionHeader(title: 'Apparence'),
+          _SectionHeader(title: 'Apparence'.tr),
+          _SettingsTile(
+            icon: Icons.translate_rounded,
+            title: 'Langue'.tr,
+            subtitle: _languageLabel(_storage.language),
+            onTap: _showLanguagePicker,
+          ),
           _SettingsTile(
             icon: Icons.dark_mode_outlined,
-            title: 'Thème',
+            title: 'Thème'.tr,
             subtitle: _themeLabel(_storage.themeMode),
             onTap: _showThemePicker,
           ),
-          const _SectionHeader(title: 'À propos'),
+          _SectionHeader(title: 'À propos'.tr),
           _SettingsTile(
             icon: Icons.info_outline_rounded,
-            title: 'Version',
-            subtitle: '${AppConstants.appVersion} · licences et crédits',
+            title: 'Version'.tr,
+            subtitle: '@version · licences et crédits'
+                .trParams({'version': AppConstants.appVersion}),
             onTap: () => showLicensePage(
               context: context,
               applicationName: 'Noor',
@@ -178,15 +190,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           _SettingsTile(
             icon: Icons.star_outline_rounded,
-            title: 'Évaluer l\'application',
+            title: 'Évaluer l\'application'.tr,
             onTap: () => launchUrl(Uri.parse(_storeUrl),
                 mode: LaunchMode.externalApplication),
           ),
           _SettingsTile(
             icon: Icons.share_outlined,
-            title: 'Partager l\'application',
+            title: 'Partager l\'application'.tr,
             onTap: () => Share.share(
-                'Noor — horaires de prière, Coran, azkar et Qibla : $_storeUrl'),
+                'Noor — horaires de prière, Coran, azkar et Qibla : @url'
+                    .trParams({'url': _storeUrl})),
           ),
         ],
       ),
@@ -198,28 +211,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String _themeLabel(String mode) {
     switch (mode) {
       case 'light':
-        return 'Clair';
+        return 'Clair'.tr;
       case 'dark':
-        return 'Sombre';
+        return 'Sombre'.tr;
       default:
-        return 'Système';
+        return 'Système'.tr;
     }
   }
+
+  String _languageLabel(String setting) => setting == 'system'
+      ? 'Langue du téléphone'.tr
+      : AppLang.nativeNames[setting] ?? setting;
 
   String _highLatLabel(String rule) {
     switch (rule) {
       case 'seventh':
-        return 'Septième de la nuit';
+        return 'Septième de la nuit'.tr;
       case 'angle':
-        return 'Angle du crépuscule';
+        return 'Angle du crépuscule'.tr;
       default:
-        return 'Milieu de la nuit (par défaut)';
+        return 'Milieu de la nuit (par défaut)'.tr;
     }
   }
 
   String _offsetLabel(int offset) {
-    if (offset == 0) return 'Aucun';
-    return '${offset > 0 ? '+' : ''}$offset jour${offset.abs() > 1 ? 's' : ''}';
+    if (offset == 0) return 'Aucun'.tr;
+    final n = '${offset > 0 ? '+' : ''}$offset';
+    return (offset.abs() > 1 ? '@n jours' : '@n jour').trParams({'n': n});
   }
 
   // ---------- Sélecteurs ----------
@@ -263,12 +281,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _showMethodPicker() {
     final current = PrayerTimeUtils.methodById(_storage.calculationMethod).id;
     _sheet(
-        'Méthode de calcul',
+        'Méthode de calcul'.tr,
         [
           for (final m in PrayerTimeUtils.methods)
             ListTile(
-              title: Text(m.label),
-              subtitle: Text(m.description, style: AppTextStyles.caption()),
+              title: Text(m.label.tr),
+              subtitle: Text(m.description.tr, style: AppTextStyles.caption()),
               trailing: _check(current == m.id),
               onTap: () {
                 Navigator.pop(context);
@@ -277,16 +295,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
         ],
         footer:
-            'Choisissez la méthode utilisée par les mosquées de votre région.');
+            'Choisissez la méthode utilisée par les mosquées de votre région.'
+                .tr);
   }
 
   void _showMadhabPicker() {
     _sheet(
-        'Calcul de Asr',
+        'Calcul de Asr'.tr,
         [
-          for (final e in const {
-            'shafi': 'Majorité (chaféite, malikite, hanbalite)',
-            'hanafi': 'Hanafite',
+          for (final e in {
+            'shafi': 'Majorité (chaféite, malikite, hanbalite)'.tr,
+            'hanafi': 'Hanafite'.tr,
           }.entries)
             ListTile(
               title: Text(e.value),
@@ -298,12 +317,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
         ],
         footer:
-            'L\'avis hanafite place Asr plus tard (ombre égale à deux fois la hauteur de l\'objet).');
+            'L\'avis hanafite place Asr plus tard (ombre égale à deux fois la hauteur de l\'objet).'
+                .tr);
   }
 
   void _showHighLatitudePicker() {
     _sheet(
-        'Hautes latitudes',
+        'Hautes latitudes'.tr,
         [
           for (final rule in const ['middle', 'seventh', 'angle'])
             ListTile(
@@ -316,12 +336,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
         ],
         footer:
-            'Utile au-delà d\'environ 48° de latitude (nord de la France, Belgique, Canada…), quand le crépuscule ne disparaît pas en été.');
+            'Utile au-delà d\'environ 48° de latitude (nord de la France, Belgique, Canada…), quand le crépuscule ne disparaît pas en été.'
+                .tr);
   }
 
   void _showHijriOffsetPicker() {
     _sheet(
-        'Décalage hégirien',
+        'Décalage hégirien'.tr,
         [
           for (final o in const [-2, -1, 0, 1, 2])
             ListTile(
@@ -336,7 +357,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
         ],
         footer:
-            'Le début des mois dépend de l\'observation du croissant, qui diffère selon les pays. Ajustez pour suivre l\'annonce de votre pays.');
+            'Le début des mois dépend de l\'observation du croissant, qui diffère selon les pays. Ajustez pour suivre l\'annonce de votre pays.'
+                .tr);
   }
 
   void _showAdjustments() {
@@ -350,11 +372,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               const SizedBox(height: 16),
-              Text('Ajustements (minutes)', style: AppTextStyles.heading3()),
+              Text('Ajustements (minutes)'.tr, style: AppTextStyles.heading3()),
               const SizedBox(height: 8),
               for (final p in DailyPrayer.values)
                 ListTile(
-                  title: Text(p.nameFr),
+                  title: Text(p.label),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -396,18 +418,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _showLocationPicker() {
-    _sheet('Localisation', [
+    _sheet('Localisation'.tr, [
       ListTile(
         leading:
             const Icon(Icons.my_location_rounded, color: AppColors.primary),
-        title: const Text('Utiliser ma position GPS'),
+        title: Text('Utiliser ma position GPS'.tr),
         onTap: () async {
           Navigator.pop(context);
           await _prayer.refreshLocation();
           if (!mounted) return;
           if (_prayer.usingDefaultLocation.value) {
-            Get.snackbar('Position indisponible',
-                'Activez la localisation ou saisissez votre ville.');
+            Get.snackbar('Position indisponible'.tr,
+                'Activez la localisation ou saisissez votre ville.'.tr);
           }
           setState(() {});
         },
@@ -415,7 +437,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ListTile(
         leading: const Icon(Icons.edit_location_alt_outlined,
             color: AppColors.primary),
-        title: const Text('Saisir une ville'),
+        title: Text('Saisir une ville'.tr),
         onTap: () {
           Navigator.pop(context);
           _askCity();
@@ -429,30 +451,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final city = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Votre ville'),
+        title: Text('Votre ville'.tr),
         content: TextField(
           controller: controller,
           autofocus: true,
           textCapitalization: TextCapitalization.words,
           decoration:
-              const InputDecoration(hintText: 'Ex. : Conakry, Lyon, Dakar'),
+              InputDecoration(hintText: 'Ex. : Conakry, Lyon, Dakar'.tr),
           onSubmitted: (v) => Navigator.pop(ctx, v),
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('Annuler')),
+              onPressed: () => Navigator.pop(ctx), child: Text('Annuler'.tr)),
           TextButton(
               onPressed: () => Navigator.pop(ctx, controller.text),
-              child: const Text('Valider')),
+              child: Text('Valider'.tr)),
         ],
       ),
     );
     if (city == null || city.trim().isEmpty) return;
     final result = await Get.find<LocationService>().searchCity(city);
     if (result == null) {
-      Get.snackbar(
-          'Ville introuvable', 'Vérifiez l\'orthographe ou votre connexion.');
+      Get.snackbar('Ville introuvable'.tr,
+          'Vérifiez l\'orthographe ou votre connexion.'.tr);
       return;
     }
     await _applyPrayerChange(() => _storage.saveLocation(
@@ -462,8 +483,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ));
   }
 
+  void _showLanguagePicker() {
+    final current = _storage.language;
+    _sheet('Langue'.tr, [
+      for (final code in ['system', ...AppLang.supported])
+        ListTile(
+          title: Text(_languageLabel(code)),
+          trailing: _check(current == code),
+          onTap: () async {
+            Navigator.pop(context);
+            await _storage.setLanguage(code);
+            // Rafraîchit aussi notifications, compte à rebours et Coran.
+            await AppLang.apply(AppLang.resolve(code));
+            if (mounted) setState(() {});
+          },
+        ),
+    ]);
+  }
+
   void _showThemePicker() {
-    _sheet('Choisir un thème', [
+    _sheet('Choisir un thème'.tr, [
       for (final t in const ['system', 'light', 'dark'])
         ListTile(
           leading: Icon(
@@ -500,8 +539,9 @@ class _SectionHeader extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
         child: Text(
           title.toUpperCase(),
-          style: AppTextStyles.caption(color: AppColors.primary)
-              .copyWith(letterSpacing: 1.2, fontWeight: FontWeight.w600),
+          style: AppTextStyles.caption(color: AppColors.primary).copyWith(
+              letterSpacing: AppLang.isArabic ? 0 : 1.2,
+              fontWeight: FontWeight.w600),
         ),
       );
 }

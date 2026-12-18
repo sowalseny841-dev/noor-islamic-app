@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../../core/theme/app_colors.dart';
 import 'home_screen.dart';
 import '../../../prayer/presentation/screens/prayer_screen.dart';
@@ -74,14 +75,14 @@ class _NoorBottomNavBar extends StatelessWidget {
             children: [
               _NavItem(
                 icon: Icons.home_rounded,
-                label: 'Accueil',
+                label: 'Accueil'.tr,
                 index: 0,
                 current: currentIndex,
                 onTap: onTap,
               ),
               _NavItem(
                 icon: Icons.access_time_rounded,
-                label: 'Prière',
+                label: 'Prière'.tr,
                 index: 1,
                 current: currentIndex,
                 onTap: onTap,
@@ -92,7 +93,7 @@ class _NoorBottomNavBar extends StatelessWidget {
               ),
               _NavItem(
                 icon: Icons.settings_outlined,
-                label: 'Réglages',
+                label: 'Réglages'.tr,
                 index: 3,
                 current: currentIndex,
                 onTap: onTap,
@@ -195,7 +196,7 @@ class _NavItemCenter extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            'Coran',
+            'Coran'.tr,
             style: TextStyle(
               fontSize: 11,
               fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,

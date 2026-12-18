@@ -31,7 +31,7 @@ class AzkarListScreen extends StatelessWidget {
                 children: [
                   _buildFavoriteCard(controller, isDark),
                   const SizedBox(height: 20),
-                  Text('Toutes les catégories',
+                  Text('Toutes les catégories'.tr,
                       style: AppTextStyles.heading3()),
                   const SizedBox(height: 12),
                   ...controller.categories.asMap().entries.map((e) =>
@@ -77,13 +77,13 @@ class AzkarListScreen extends StatelessWidget {
                 ],
               ),
               Text(
-                'Azkar',
+                'Azkar'.tr,
                 style: AppTextStyles.heading1(color: AppColors.white)
                     .copyWith(fontSize: 36, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
               Text(
-                'Invocations et dhikr tirés\ndu Coran et de la Sunna',
+                'Invocations et dhikr tirés\ndu Coran et de la Sunna'.tr,
                 style: AppTextStyles.bodyMedium(
                     color: AppColors.white.withOpacity(0.85)),
                 textAlign: TextAlign.center,
@@ -127,12 +127,15 @@ class AzkarListScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Azkar du matin',
+                  Text(morning.label,
                       style: AppTextStyles.heading3(color: AppColors.white)
                           .copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),
                   Text(
-                    "Lecture d'aujourd'hui ${morning.readCount}/${morning.totalCount}",
+                    "Lecture d'aujourd'hui @read/@total".trParams({
+                      'read': '${morning.readCount}',
+                      'total': '${morning.totalCount}',
+                    }),
                     style: AppTextStyles.bodySmall(
                         color: AppColors.white.withOpacity(0.8)),
                   ),
@@ -213,10 +216,13 @@ class _AzkarCategoryTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(category.name, style: AppTextStyles.bodyLarge()),
+                  Text(category.label, style: AppTextStyles.bodyLarge()),
                   const SizedBox(height: 2),
                   Text(
-                    "Lecture d'aujourd'hui ${category.readCount}/${category.totalCount}",
+                    "Lecture d'aujourd'hui @read/@total".trParams({
+                      'read': '${category.readCount}',
+                      'total': '${category.totalCount}',
+                    }),
                     style: AppTextStyles.bodySmall(),
                   ),
                   if (progress > 0) ...[

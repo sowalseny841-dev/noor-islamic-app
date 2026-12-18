@@ -100,7 +100,7 @@ class _SplashScreenState extends State<SplashScreen>
                   ).animate(delay: 800.ms).scaleX(duration: 600.ms),
                   const SizedBox(height: 16),
                   Text(
-                    'Votre compagnon islamique',
+                    'Votre compagnon islamique'.tr,
                     style: AppTextStyles.bodyMedium(
                         color: AppColors.white.withOpacity(0.8)),
                   ).animate(delay: 1000.ms).fadeIn(duration: 600.ms),

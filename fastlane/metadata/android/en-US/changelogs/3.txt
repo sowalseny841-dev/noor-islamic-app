@@ -1,0 +1,4 @@
+• Noor now speaks English, French and Arabic (right-to-left interface)
+• Uses your phone's language by default; change it in Settings
+• Quran with English translation (Sahih International); adhkar, tasbih and the 99 Names translated into English
+• Notifications, Hijri dates and Islamic events in your language

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import '../../../../core/i18n/app_lang.dart';
 import '../../../../shared/services/storage_service.dart';
 
 class TasbihItem {
@@ -8,17 +9,28 @@ class TasbihItem {
   final String arabic;
   final String transliteration;
   final String translation;
+  final String translationEn;
   final int targetCount;
   final String benefit;
+  final String benefitEn;
 
   const TasbihItem({
     required this.id,
     required this.arabic,
     required this.transliteration,
     required this.translation,
+    this.translationEn = '',
     required this.targetCount,
     required this.benefit,
+    this.benefitEn = '',
   });
+
+  String get localTranslation =>
+      AppLang.content(fr: translation, en: translationEn);
+
+  String get localTransliteration => AppLang.isArabic ? '' : transliteration;
+
+  String get localBenefit => AppLang.content(fr: benefit, en: benefitEn);
 }
 
 class TasbihController extends GetxController {
@@ -50,12 +62,14 @@ class TasbihController extends GetxController {
                 arabic: item['arabic'],
                 transliteration: item['transliteration'],
                 translation: item['translation'],
+                translationEn: item['translation_en'] ?? '',
                 targetCount: item['count'],
                 benefit: item['benefit'],
+                benefitEn: item['benefit_en'] ?? '',
               ))
           .toList();
     } catch (e) {
-      Get.snackbar('Erreur', 'Impossible de charger les tasbih');
+      Get.snackbar('Erreur'.tr, 'Impossible de charger les tasbih'.tr);
     } finally {
       isLoading.value = false;
     }

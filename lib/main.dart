@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'core/i18n/app_lang.dart';
+import 'core/i18n/translations.dart';
 import 'core/utils/hijri_utils.dart';
 import 'shared/services/storage_service.dart';
 import 'shared/services/location_service.dart';
@@ -41,10 +43,17 @@ void main() async {
 
   // Données de format de date (sinon DateFormat(..., 'fr') lève une exception).
   await initializeDateFormatting('fr');
+  await initializeDateFormatting('en');
   await initializeDateFormatting('ar');
 
   // Initialize services
   await Get.putAsync(() => StorageService().init());
+
+  // Langue choisie, appliquée dès maintenant pour les textes créés avant
+  // l'interface (canaux de notification).
+  Get.addTranslations(AppTranslations().keys);
+  Get.locale =
+      AppLang.localeFor(AppLang.resolve(Get.find<StorageService>().language));
   try {
     await Get.putAsync(() => LocationService().init());
   } catch (_) {

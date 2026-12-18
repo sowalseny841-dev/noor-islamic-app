@@ -1,3 +1,5 @@
+import 'package:get/get.dart';
+
 /// Date hégirienne calculée par l'algorithme tabulaire (arithmétique).
 ///
 /// Le calendrier réel dépend de l'observation du croissant, qui varie selon
@@ -115,6 +117,10 @@ class IslamicEvent {
     required this.description,
     this.debated = false,
   });
+
+  /// Nom et description dans la langue de l'interface.
+  String get name => nameFr.tr;
+  String get descriptionTr => description.tr;
 }
 
 class HijriUtils {
@@ -133,8 +139,8 @@ class HijriUtils {
       emoji: '🕌',
       nameFr: 'Jour de Achoura',
       nameAr: 'يوم عاشوراء',
-      description: 'Jeûne recommandé, avec le 9 (Muslim 1134). '
-          'Il expie les péchés de l\'année passée (Muslim 1162).',
+      description:
+          'Jeûne recommandé, avec le 9 (Muslim 1134). Il expie les péchés de l\'année passée (Muslim 1162).',
     ),
     IslamicEvent(
       hDay: 12,
@@ -142,8 +148,8 @@ class HijriUtils {
       emoji: '💚',
       nameFr: 'Mawlid (date commémorée)',
       nameAr: 'المولد النبوي',
-      description: 'Date retenue par beaucoup pour la naissance du Prophète ﷺ. '
-          'Sa célébration est discutée entre savants.',
+      description:
+          'Date retenue par beaucoup pour la naissance du Prophète ﷺ. Sa célébration est discutée entre savants.',
       debated: true,
     ),
     IslamicEvent(
@@ -152,8 +158,8 @@ class HijriUtils {
       emoji: '✨',
       nameFr: 'Isra et Mi\'raj (date commémorée)',
       nameAr: 'الإسراء والمعراج',
-      description: 'Date retenue par certains pour le Voyage nocturne ; '
-          'la date exacte n\'est pas établie et sa célébration est discutée.',
+      description:
+          'Date retenue par certains pour le Voyage nocturne ; la date exacte n\'est pas établie et sa célébration est discutée.',
       debated: true,
     ),
     IslamicEvent(
@@ -180,8 +186,8 @@ class HijriUtils {
       emoji: '✨',
       nameFr: 'Dix dernières nuits',
       nameAr: 'العشر الأواخر',
-      description: 'La Nuit du Destin (Laylat al-Qadr) est à rechercher dans '
-          'les nuits impaires des dix dernières nuits (Al-Boukhârî 2017).',
+      description:
+          'La Nuit du Destin (Laylat al-Qadr) est à rechercher dans les nuits impaires des dix dernières nuits (Al-Boukhârî 2017).',
     ),
     IslamicEvent(
       hDay: 1,
@@ -207,8 +213,8 @@ class HijriUtils {
       emoji: '🤲',
       nameFr: 'Jour de Arafat',
       nameAr: 'يوم عرفة',
-      description: 'Jeûne recommandé pour qui n\'est pas au Hajj : '
-          'il expie deux années (Muslim 1162).',
+      description:
+          'Jeûne recommandé pour qui n\'est pas au Hajj : il expie deux années (Muslim 1162).',
     ),
     IslamicEvent(
       hDay: 10,
@@ -222,7 +228,11 @@ class HijriUtils {
 
   static String getTodayHijri() {
     final h = HijriDate.now();
-    return '${h.hDay} ${getMonthName(h.hMonth)} ${h.hYear} H';
+    return '@day @month @year H'.trParams({
+      'day': '${h.hDay}',
+      'month': getMonthName(h.hMonth),
+      'year': '${h.hYear}',
+    });
   }
 
   static String getHijriDate(DateTime date) {
@@ -232,7 +242,8 @@ class HijriUtils {
 
   static String getHijriMonthYear() {
     final h = HijriDate.now();
-    return '${getMonthName(h.hMonth)} ${h.hYear} H';
+    return '@month @year H'
+        .trParams({'month': getMonthName(h.hMonth), 'year': '${h.hYear}'});
   }
 
   static String getMonthName(int month) {
@@ -251,7 +262,7 @@ class HijriUtils {
       'Dhul-Hijja',
     ];
     if (month < 1 || month > 12) return '';
-    return months[month - 1];
+    return months[month - 1].tr;
   }
 
   static String getMonthNameAr(int month) {

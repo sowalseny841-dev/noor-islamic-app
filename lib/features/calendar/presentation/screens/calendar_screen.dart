@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
+import '../../../../core/i18n/app_lang.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -82,7 +83,7 @@ class _CalendarScreenState extends State<CalendarScreen>
       ),
       title: Column(
         children: [
-          Text('Calendrier',
+          Text('Calendrier'.tr,
               style: AppTextStyles.heading3(color: AppColors.white)),
           Text('التقويم الإسلامي',
               style: AppTextStyles.arabicSmall(color: AppColors.goldLight)),
@@ -95,7 +96,7 @@ class _CalendarScreenState extends State<CalendarScreen>
           icon: const Icon(Icons.swap_vert_rounded, color: Colors.white),
           onPressed: () =>
               setState(() => _showIslamicFirst = !_showIslamicFirst),
-          tooltip: 'Inverser l\'affichage',
+          tooltip: 'Inverser l\'affichage'.tr,
         ),
       ],
     );
@@ -153,7 +154,8 @@ class _CalendarScreenState extends State<CalendarScreen>
                     Row(
                       children: [
                         Text(
-                          DateFormat('MMMM, yyyy', 'fr').format(_selectedDate),
+                          DateFormat('MMMM yyyy', AppLang.code)
+                              .format(_selectedDate),
                           style: AppTextStyles.heading3(),
                         ),
                         const SizedBox(width: 4),
@@ -186,7 +188,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                             color: AppColors.primary.withOpacity(0.3)),
                       ),
                       child: Text(
-                        'Islamique',
+                        'Islamique'.tr,
                         style: AppTextStyles.caption(color: AppColors.primary),
                       ),
                     ),
@@ -200,7 +202,11 @@ class _CalendarScreenState extends State<CalendarScreen>
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam']
+              children: [
+                // Semaine commençant le dimanche (2026-12-20 est un dimanche).
+                for (var i = 0; i < 7; i++)
+                  DateFormat.E(AppLang.code).format(DateTime(2026, 12, 20 + i))
+              ]
                   .map((d) => SizedBox(
                         width: 36,
                         child: Text(d,
@@ -300,9 +306,9 @@ class _CalendarScreenState extends State<CalendarScreen>
         labelColor: Colors.white,
         unselectedLabelColor: AppColors.textSecondaryLight,
         dividerColor: Colors.transparent,
-        tabs: const [
-          Tab(text: 'Horaires des prières'),
-          Tab(text: 'Fêtes islamiques'),
+        tabs: [
+          Tab(text: 'Horaires des prières'.tr),
+          Tab(text: 'Fêtes islamiques'.tr),
         ],
       ),
     );
@@ -319,7 +325,7 @@ class _CalendarScreenState extends State<CalendarScreen>
           final p = prayer.prayers[i];
           return ListTile(
             leading: Icon(p.icon, color: p.color, size: 22),
-            title: Text(p.name, style: AppTextStyles.bodyLarge()),
+            title: Text(p.name.tr, style: AppTextStyles.bodyLarge()),
             trailing: Text(p.time,
                 style: AppTextStyles.bodyMedium(color: p.color)
                     .copyWith(fontWeight: FontWeight.w600)),
@@ -340,9 +346,8 @@ class _CalendarScreenState extends State<CalendarScreen>
           return Padding(
             padding: const EdgeInsets.all(12),
             child: Text(
-              'Dates estimées par le calcul. Le début des mois dépend de '
-              'l\'observation du croissant : suivez les annonces de votre pays. '
-              'Le décalage hégirien est réglable dans les Réglages.',
+              'Dates estimées par le calcul. Le début des mois dépend de l\'observation du croissant : suivez les annonces de votre pays. Le décalage hégirien est réglable dans les Réglages.'
+                  .tr,
               style: AppTextStyles.caption(),
             ),
           );
@@ -367,20 +372,22 @@ class _CalendarScreenState extends State<CalendarScreen>
               child: Center(
                   child: Text(e.emoji, style: const TextStyle(fontSize: 22))),
             ),
-            title: Text(e.nameFr, style: AppTextStyles.bodyLarge()),
+            title: Text(e.name, style: AppTextStyles.bodyLarge()),
             subtitle: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(e.nameAr,
-                    style: AppTextStyles.arabicSmall(color: AppColors.primary),
-                    textDirection: TextDirection.rtl),
+                if (!AppLang.isArabic)
+                  Text(e.nameAr,
+                      style:
+                          AppTextStyles.arabicSmall(color: AppColors.primary),
+                      textDirection: TextDirection.rtl),
                 Text(
-                  '${DateFormat('EEEE d MMMM yyyy', 'fr').format(greg)} · '
+                  '${DateFormat('EEEE d MMMM yyyy', AppLang.code).format(greg)} · '
                   '${e.hDay} ${HijriUtils.getMonthName(e.hMonth)}',
                   style: AppTextStyles.caption(),
                 ),
                 const SizedBox(height: 2),
-                Text(e.description,
+                Text(e.descriptionTr,
                     style: AppTextStyles.caption(
                         color: AppColors.textSecondaryLight)),
               ],
@@ -394,7 +401,8 @@ class _CalendarScreenState extends State<CalendarScreen>
 
   Widget _buildDateConverter(bool isDark) {
     final hijri = HijriDate.fromGregorian(_selectedDate);
-    final gregorianStr = DateFormat('d MMMM yyyy', 'fr').format(_selectedDate);
+    final gregorianStr =
+        DateFormat('d MMMM yyyy', AppLang.code).format(_selectedDate);
     final islamicStr =
         '${hijri.hDay} ${HijriUtils.getMonthNameAr(hijri.hMonth)} ${hijri.hYear}';
 
@@ -414,7 +422,7 @@ class _CalendarScreenState extends State<CalendarScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Date', style: AppTextStyles.heading3()),
+          Text('Date'.tr, style: AppTextStyles.heading3()),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -429,7 +437,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Calendrier grégorien',
+                      Text('Calendrier grégorien'.tr,
                           style: AppTextStyles.caption()),
                       const SizedBox(height: 4),
                       Text(gregorianStr, style: AppTextStyles.bodyLarge()),
@@ -449,7 +457,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Calendrier islamique',
+                      Text('Calendrier islamique'.tr,
                           style: AppTextStyles.caption()),
                       const SizedBox(height: 4),
                       Text(islamicStr,

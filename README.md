@@ -13,7 +13,8 @@ Une application mobile islamique premium développée avec **Flutter 3.29**, **G
 | ✨ **99 noms d'Allah** | Liste complète avec recherche |
 | 📅 **Calendrier** | Convertisseur grégorien ↔ hégirien, décalage ±2 jours, prochaines fêtes |
 | 🧭 **Qibla** | Boussole orientée nord réel, aiguille de la Qibla, guidage gauche/droite |
-| ⚙️ **Réglages** | Localisation GPS ou ville, méthode, madhab, ajustements, thème |
+| ⚙️ **Réglages** | Localisation GPS ou ville, méthode, madhab, ajustements, thème, langue |
+| 🌐 **Langues** | Français, anglais et arabe (interface RTL) ; traductions du Coran et des azkar selon la langue |
 
 ## Structure du Projet
 
@@ -21,6 +22,7 @@ Une application mobile islamique premium développée avec **Flutter 3.29**, **G
 lib/
 ├── core/
 │   ├── constants/         # AppConstants
+│   ├── i18n/              # AppLang, AppTranslations (en, ar ; la clé est le texte français)
 │   ├── theme/             # AppColors, AppTheme, AppTextStyles
 │   ├── utils/             # PrayerTimeUtils, HijriUtils
 │   └── widgets/           # GradientBackground, NoorAppBar

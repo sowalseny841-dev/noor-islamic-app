@@ -191,7 +191,7 @@ class PrayerScreen extends StatelessWidget {
         crossAxisCount: 4,
         mainAxisSpacing: 12,
         crossAxisSpacing: 8,
-        childAspectRatio: 0.85,
+        childAspectRatio: 1.0,
       ),
       itemCount: items.length,
       itemBuilder: (_, i) => _QuickItemTile(item: items[i]),

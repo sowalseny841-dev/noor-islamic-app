@@ -88,9 +88,11 @@ class PrayerTrackerScreen extends StatelessWidget {
                       for (final p in PrayerTrackerController.obligatory)
                         SizedBox(
                           width: 44,
-                          child: Text(p.nameFr,
-                              textAlign: TextAlign.center,
-                              style: AppTextStyles.caption()),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(p.nameFr,
+                                maxLines: 1, style: AppTextStyles.caption()),
+                          ),
                         ),
                     ],
                   ),

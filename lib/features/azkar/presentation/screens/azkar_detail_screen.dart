@@ -53,8 +53,8 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
           Expanded(
             child: Obx(() {
               if (controller.currentAzkar.isEmpty) {
-                return const Center(
-                    child: Text('Aucun zikr dans cette catégorie'));
+                return Center(
+                    child: Text('Aucun zikr dans cette catégorie'.tr));
               }
               return PageView.builder(
                 controller: _pageController,
@@ -84,7 +84,7 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 8, 16, 16),
+          padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 16, 16),
           child: Column(
             children: [
               Row(
@@ -97,12 +97,15 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
                   Expanded(
                     child: Column(
                       children: [
-                        Text(cat?.name ?? 'Azkar',
+                        Text(cat?.label ?? 'Azkar'.tr,
                             style:
                                 AppTextStyles.heading3(color: AppColors.white)),
                         if (cat != null)
                           Text(
-                            "Lecture d'aujourd'hui ${cat.readCount}/${cat.totalCount}",
+                            "Lecture d'aujourd'hui @read/@total".trParams({
+                              'read': '${cat.readCount}',
+                              'total': '${cat.totalCount}',
+                            }),
                             style: AppTextStyles.bodySmall(
                                 color: AppColors.white.withOpacity(0.8)),
                           ),
@@ -203,25 +206,27 @@ class _AzkarCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     // Translation
-                    Text(
-                      item.translation,
-                      style: AppTextStyles.bodyLarge(
-                        color: isDark
-                            ? AppColors.textPrimaryDark
-                            : AppColors.textPrimaryLight,
-                      ),
-                      textAlign: TextAlign.center,
-                    ).animate(delay: 100.ms).fadeIn(duration: 300.ms),
+                    if (item.localTranslation.isNotEmpty)
+                      Text(
+                        item.localTranslation,
+                        style: AppTextStyles.bodyLarge(
+                          color: isDark
+                              ? AppColors.textPrimaryDark
+                              : AppColors.textPrimaryLight,
+                        ),
+                        textAlign: TextAlign.center,
+                      ).animate(delay: 100.ms).fadeIn(duration: 300.ms),
                     const SizedBox(height: 12),
                     // Transliteration
-                    Text(
-                      item.transliteration,
-                      style: AppTextStyles.bodyMedium().copyWith(
-                        fontStyle: FontStyle.italic,
-                      ),
-                      textAlign: TextAlign.center,
-                    ).animate(delay: 200.ms).fadeIn(duration: 300.ms),
-                    if (item.source.isNotEmpty) ...[
+                    if (item.localTransliteration.isNotEmpty)
+                      Text(
+                        item.localTransliteration,
+                        style: AppTextStyles.bodyMedium().copyWith(
+                          fontStyle: FontStyle.italic,
+                        ),
+                        textAlign: TextAlign.center,
+                      ).animate(delay: 200.ms).fadeIn(duration: 300.ms),
+                    if (item.localSource.isNotEmpty) ...[
                       const SizedBox(height: 12),
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -231,13 +236,13 @@ class _AzkarCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          item.source,
+                          item.localSource,
                           style:
                               AppTextStyles.caption(color: AppColors.primary),
                         ),
                       ),
                     ],
-                    if (item.benefit != null) ...[
+                    if (item.localBenefit != null) ...[
                       const SizedBox(height: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -255,7 +260,7 @@ class _AzkarCard extends StatelessWidget {
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(
-                                item.benefit!,
+                                item.localBenefit!,
                                 style: AppTextStyles.bodySmall(
                                     color: AppColors.goldDark),
                               ),

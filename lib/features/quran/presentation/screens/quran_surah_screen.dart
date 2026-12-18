@@ -87,10 +87,10 @@ class _QuranSurahScreenState extends State<QuranSurahScreen> {
         ),
         title: Column(
           children: [
-            Text(widget.surah['name'],
+            Text(QuranController.nameOf(widget.surah),
                 style: AppTextStyles.heading3(color: fg)),
             Text(
-              '${widget.surah['type']} · ${widget.surah['verses']} versets',
+              QuranController.surahDetails(widget.surah),
               style: AppTextStyles.bodySmall(),
             ),
           ],
@@ -99,7 +99,7 @@ class _QuranSurahScreenState extends State<QuranSurahScreen> {
         actions: [
           IconButton(
             icon: Icon(Icons.text_fields_rounded, color: fg),
-            tooltip: 'Affichage',
+            tooltip: 'Affichage'.tr,
             onPressed: () => _showDisplayOptions(context),
           ),
         ],
@@ -114,7 +114,7 @@ class _QuranSurahScreenState extends State<QuranSurahScreen> {
           return _ErrorView(
             message: controller.ayahsError.value.isNotEmpty
                 ? controller.ayahsError.value
-                : 'Chargement impossible.',
+                : 'Chargement impossible.'.tr,
             onRetry: _load,
           );
         }
@@ -153,16 +153,17 @@ class _QuranSurahScreenState extends State<QuranSurahScreen> {
           child: Obx(() => Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Affichage', style: AppTextStyles.heading3()),
+                  Text('Affichage'.tr, style: AppTextStyles.heading3()),
                   const SizedBox(height: 12),
-                  SwitchListTile(
-                    title: const Text('Traduction française (Hamidullah)'),
-                    value: controller.showTranslation.value,
-                    activeColor: AppColors.primary,
-                    onChanged: (_) => controller.toggleTranslation(),
-                  ),
+                  if (controller.hasTranslation)
+                    SwitchListTile(
+                      title: Text('Traduction française (Hamidullah)'.tr),
+                      value: controller.showTranslation.value,
+                      activeColor: AppColors.primary,
+                      onChanged: (_) => controller.toggleTranslation(),
+                    ),
                   ListTile(
-                    title: const Text('Taille du texte arabe'),
+                    title: Text('Taille du texte arabe'.tr),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -178,8 +179,9 @@ class _QuranSurahScreenState extends State<QuranSurahScreen> {
                   ),
                   const Divider(),
                   Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text('Récitateur', style: AppTextStyles.bodyLarge()),
+                    alignment: AlignmentDirectional.centerStart,
+                    child:
+                        Text('Récitateur'.tr, style: AppTextStyles.bodyLarge()),
                   ),
                   for (final r in QuranController.reciters)
                     RadioListTile<String>(
@@ -296,20 +298,21 @@ class _AyahTile extends StatelessWidget {
                 ),
                 if (isLastRead) ...[
                   const SizedBox(width: 8),
-                  Text('Dernière lecture',
+                  Text('Dernière lecture'.tr,
                       style: AppTextStyles.caption(color: AppColors.primary)),
                 ],
                 const Spacer(),
                 IconButton(
-                  tooltip: 'Écouter à partir de ce verset',
+                  tooltip: 'Écouter à partir de ce verset'.tr,
                   icon: const Icon(Icons.play_circle_outline_rounded,
                       color: AppColors.primary),
                   onPressed: () => controller.playSurah(ayah.surah,
                       fromAyah: ayah.numberInSurah),
                 ),
                 IconButton(
-                  tooltip:
-                      bookmarked ? 'Retirer le signet' : 'Ajouter un signet',
+                  tooltip: bookmarked
+                      ? 'Retirer le signet'.tr
+                      : 'Ajouter un signet'.tr,
                   icon: Icon(
                       bookmarked
                           ? Icons.bookmark_rounded
@@ -323,15 +326,19 @@ class _AyahTile extends StatelessWidget {
                   onSelected: (v) {
                     if (v == 'last') controller.markLastRead(ayah);
                     if (v == 'share') {
-                      Share.share('${ayah.arabic}\n\n${ayah.translation}\n'
-                          '— Coran ${ayah.surah}:${ayah.numberInSurah}');
+                      final parts = [
+                        ayah.arabic,
+                        if (ayah.translation.isNotEmpty) ayah.translation,
+                        '— ${'Coran @key'.trParams({'key': ayah.key})}',
+                      ];
+                      Share.share(parts.join('\n\n'));
                     }
                   },
-                  itemBuilder: (_) => const [
+                  itemBuilder: (_) => [
                     PopupMenuItem(
                         value: 'last',
-                        child: Text('Marquer comme dernière lecture')),
-                    PopupMenuItem(value: 'share', child: Text('Partager')),
+                        child: Text('Marquer comme dernière lecture'.tr)),
+                    PopupMenuItem(value: 'share', child: Text('Partager'.tr)),
                   ],
                 ),
               ],
@@ -347,7 +354,8 @@ class _AyahTile extends StatelessWidget {
               textAlign: TextAlign.right,
               textDirection: TextDirection.rtl,
             ),
-            if (controller.showTranslation.value) ...[
+            if (controller.showTranslation.value &&
+                ayah.translation.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(
                 ayah.translation,
@@ -402,8 +410,9 @@ class _AudioBar extends StatelessWidget {
                         overflow: TextOverflow.ellipsis),
                     Text(
                       active && controller.playingAyah.value > 0
-                          ? 'Verset ${controller.playingAyah.value}'
-                          : 'Récitation',
+                          ? 'Verset @n'.trParams(
+                              {'n': '${controller.playingAyah.value}'})
+                          : 'Récitation'.tr,
                       style: AppTextStyles.caption(color: AppColors.primary),
                     ),
                   ],
@@ -472,7 +481,7 @@ class _ErrorView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),
-            ElevatedButton(onPressed: onRetry, child: const Text('Réessayer')),
+            ElevatedButton(onPressed: onRetry, child: Text('Réessayer'.tr)),
           ],
         ),
       ),

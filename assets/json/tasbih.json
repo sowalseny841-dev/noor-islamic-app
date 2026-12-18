@@ -7,7 +7,9 @@
       "transliteration": "Subhanallah",
       "translation": "Gloire à Allah",
       "count": 33,
-      "benefit": "Après chaque prière : 33 fois, avec Alhamdulillah et Allahu akbar (Muslim 597)"
+      "benefit": "Après chaque prière : 33 fois, avec Alhamdulillah et Allahu akbar (Muslim 597)",
+      "translation_en": "Glory be to Allah",
+      "benefit_en": "After every prayer: 33 times, with Alhamdulillah and Allahu akbar (Muslim 597)"
     },
     {
       "id": 2,
@@ -15,7 +17,9 @@
       "transliteration": "Alhamdulillah",
       "translation": "Louange à Allah",
       "count": 33,
-      "benefit": "« Alhamdulillah » remplit la balance (Muslim 223)"
+      "benefit": "« Alhamdulillah » remplit la balance (Muslim 223)",
+      "translation_en": "Praise be to Allah",
+      "benefit_en": "\"Alhamdulillah\" fills the scale (Muslim 223)"
     },
     {
       "id": 3,
@@ -23,7 +27,9 @@
       "transliteration": "Allahu akbar",
       "translation": "Allah est le plus Grand",
       "count": 33,
-      "benefit": "Après chaque prière : 33 fois (Muslim 597)"
+      "benefit": "Après chaque prière : 33 fois (Muslim 597)",
+      "translation_en": "Allah is the Greatest",
+      "benefit_en": "After every prayer: 33 times (Muslim 597)"
     },
     {
       "id": 4,
@@ -31,7 +37,9 @@
       "transliteration": "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadir",
       "translation": "Nulle divinité en dehors d'Allah, Seul, sans associé ; à Lui la royauté et la louange, et Il est capable de toute chose",
       "count": 100,
-      "benefit": "Cent fois par jour : équivaut à l'affranchissement de dix esclaves, cent bonnes actions inscrites, cent péchés effacés et une protection contre Satan jusqu'au soir (Al-Boukhârî 3293, Muslim 2691)"
+      "benefit": "Cent fois par jour : équivaut à l'affranchissement de dix esclaves, cent bonnes actions inscrites, cent péchés effacés et une protection contre Satan jusqu'au soir (Al-Boukhârî 3293, Muslim 2691)",
+      "translation_en": "None has the right to be worshipped but Allah alone, without partner; His is the dominion and the praise, and He is over all things competent",
+      "benefit_en": "One hundred times a day: equal to freeing ten slaves, one hundred good deeds recorded, one hundred sins erased and protection from Satan until evening (Al-Bukhari 3293, Muslim 2691)"
     },
     {
       "id": 5,
@@ -39,7 +47,9 @@
       "transliteration": "Subhanallahi wa bihamdih",
       "translation": "Gloire et louange à Allah",
       "count": 100,
-      "benefit": "Cent fois par jour : ses péchés sont effacés, fussent-ils aussi nombreux que l'écume de la mer (Al-Boukhârî 6405, Muslim 2691)"
+      "benefit": "Cent fois par jour : ses péchés sont effacés, fussent-ils aussi nombreux que l'écume de la mer (Al-Boukhârî 6405, Muslim 2691)",
+      "translation_en": "Glory and praise be to Allah",
+      "benefit_en": "One hundred times a day: one's sins are erased, even if they are like the foam of the sea (Al-Bukhari 6405, Muslim 2691)"
     },
     {
       "id": 6,
@@ -47,7 +57,9 @@
       "transliteration": "Subhanallahi wa bihamdih, subhanallahil-'Azim",
       "translation": "Gloire et louange à Allah, gloire à Allah le Très Grand",
       "count": 33,
-      "benefit": "Deux paroles légères sur la langue, lourdes dans la balance, aimées du Tout Miséricordieux (Al-Boukhârî 6682, Muslim 2694)"
+      "benefit": "Deux paroles légères sur la langue, lourdes dans la balance, aimées du Tout Miséricordieux (Al-Boukhârî 6682, Muslim 2694)",
+      "translation_en": "Glory and praise be to Allah, glory be to Allah the Most Great",
+      "benefit_en": "Two words light on the tongue, heavy on the scale, beloved to the Most Merciful (Al-Bukhari 6682, Muslim 2694)"
     },
     {
       "id": 7,
@@ -55,7 +67,9 @@
       "transliteration": "Astaghfirullaha wa atubu ilayh",
       "translation": "Je demande pardon à Allah et je me repens à Lui",
       "count": 100,
-      "benefit": "Le Prophète ﷺ se repentait à Allah cent fois par jour (Muslim 2702 ; Al-Boukhârî 6307)"
+      "benefit": "Le Prophète ﷺ se repentait à Allah cent fois par jour (Muslim 2702 ; Al-Boukhârî 6307)",
+      "translation_en": "I seek Allah's forgiveness and I turn to Him in repentance",
+      "benefit_en": "The Prophet ﷺ repented to Allah one hundred times a day (Muslim 2702; Al-Bukhari 6307)"
     },
     {
       "id": 8,
@@ -63,7 +77,9 @@
       "transliteration": "La hawla wa la quwwata illa billah",
       "translation": "Il n'y a de force ni de puissance qu'en Allah",
       "count": 33,
-      "benefit": "Un trésor parmi les trésors du Paradis (Al-Boukhârî 4205, Muslim 2704)"
+      "benefit": "Un trésor parmi les trésors du Paradis (Al-Boukhârî 4205, Muslim 2704)",
+      "translation_en": "There is no might nor power except with Allah",
+      "benefit_en": "A treasure from the treasures of Paradise (Al-Bukhari 4205, Muslim 2704)"
     },
     {
       "id": 9,
@@ -71,7 +87,9 @@
       "transliteration": "Allahumma salli 'ala Muhammad",
       "translation": "Ô Allah, prie sur Muhammad",
       "count": 10,
-      "benefit": "Qui prie sur le Prophète ﷺ une fois, Allah prie sur lui dix fois (Muslim 408)"
+      "benefit": "Qui prie sur le Prophète ﷺ une fois, Allah prie sur lui dix fois (Muslim 408)",
+      "translation_en": "O Allah, send prayers upon Muhammad",
+      "benefit_en": "Whoever sends prayers upon the Prophet ﷺ once, Allah sends prayers upon him ten times (Muslim 408)"
     },
     {
       "id": 10,
@@ -79,7 +97,9 @@
       "transliteration": "Subhanallah, walhamdulillah, wa la ilaha illallah, wallahu akbar",
       "translation": "Gloire à Allah, louange à Allah, nulle divinité en dehors d'Allah, Allah est le plus Grand",
       "count": 33,
-      "benefit": "Les paroles les plus aimées d'Allah (Muslim 2137)"
+      "benefit": "Les paroles les plus aimées d'Allah (Muslim 2137)",
+      "translation_en": "Glory be to Allah, praise be to Allah, none has the right to be worshipped but Allah, Allah is the Greatest",
+      "benefit_en": "The words most beloved to Allah (Muslim 2137)"
     },
     {
       "id": 11,
@@ -87,7 +107,9 @@
       "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar",
       "translation": "Seigneur, accorde-nous une belle part ici-bas et une belle part dans l'au-delà, et protège-nous du châtiment du Feu",
       "count": 10,
-      "benefit": "L'invocation que le Prophète ﷺ faisait le plus souvent (Al-Boukhârî 6389 ; Coran 2:201)"
+      "benefit": "L'invocation que le Prophète ﷺ faisait le plus souvent (Al-Boukhârî 6389 ; Coran 2:201)",
+      "translation_en": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire",
+      "benefit_en": "The supplication the Prophet ﷺ made most often (Al-Bukhari 6389; Quran 2:201)"
     },
     {
       "id": 12,
@@ -95,7 +117,10 @@
       "transliteration": "Hasbunallahu wa ni'mal-wakil",
       "translation": "Allah nous suffit, Il est notre meilleur garant",
       "count": 33,
-      "benefit": "Parole d'Ibrahim ﷺ jeté dans le feu, et de Muhammad ﷺ face au danger (Al-Boukhârî 4563 ; Coran 3:173)"
+      "benefit": "Parole d'Ibrahim ﷺ jeté dans le feu, et de Muhammad ﷺ face au danger (Al-Boukhârî 4563 ; Coran 3:173)",
+      "translation_en": "Allah is sufficient for us, and He is the best Disposer of affairs",
+      "benefit_en": "Said by Ibrahim ﷺ when thrown into the fire, and by Muhammad ﷺ in the face of danger (Al-Bukhari 4563; Quran 3:173)"
     }
-  ]
+  ],
+  "note_en": "The target shown is a counting aid; only the numbers cited in the source come from the Sunnah."
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../core/i18n/app_lang.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/quran_text.dart';
@@ -10,7 +11,8 @@ import 'quran_surah_screen.dart';
 void openSurah(QuranController controller, int surah, {int ayah = 1}) {
   final info = controller.surahInfo(surah);
   if (info == null) {
-    Get.snackbar('Coran', 'La liste des sourates n\'est pas encore chargée.');
+    Get.snackbar(
+        'Coran'.tr, 'La liste des sourates n\'est pas encore chargée.'.tr);
     return;
   }
   Get.to(() => QuranSurahScreen(surah: info, initialAyah: ayah));
@@ -65,22 +67,25 @@ class QuranScreen extends StatelessWidget {
                         Text('القرآن الكريم',
                             style: AppTextStyles.arabicLarge(
                                 color: AppColors.gold)),
-                        Text('Le Saint Coran',
-                            style:
-                                AppTextStyles.heading2(color: AppColors.white)),
+                        if (!AppLang.isArabic)
+                          Text('Le Saint Coran'.tr,
+                              style: AppTextStyles.heading2(
+                                  color: AppColors.white)),
                         const SizedBox(height: 4),
                         Obx(() {
                           final key = controller.lastRead.value;
                           final parsed = key == null ? null : _parseKey(key);
                           if (parsed == null) return const SizedBox(height: 36);
-                          final info = controller.surahInfo(parsed.$1);
                           return TextButton.icon(
                             onPressed: () => openSurah(controller, parsed.$1,
                                 ayah: parsed.$2),
                             icon: const Icon(Icons.play_arrow_rounded,
                                 color: AppColors.goldLight, size: 18),
                             label: Text(
-                              'Reprendre : ${info?['name'] ?? 'Sourate ${parsed.$1}'}, verset ${parsed.$2}',
+                              'Reprendre : @surah, verset @ayah'.trParams({
+                                'surah': controller.surahName(parsed.$1),
+                                'ayah': '${parsed.$2}',
+                              }),
                               style: AppTextStyles.bodySmall(
                                   color: AppColors.goldLight),
                             ),
@@ -98,10 +103,10 @@ class QuranScreen extends StatelessWidget {
                 labelColor: AppColors.gold,
                 unselectedLabelColor: AppColors.white.withValues(alpha: 0.6),
                 labelStyle: AppTextStyles.bodyMedium(color: AppColors.gold),
-                tabs: const [
-                  Tab(text: 'Sourates'),
-                  Tab(text: 'Juz'),
-                  Tab(text: 'Signets'),
+                tabs: [
+                  Tab(text: 'Sourates'.tr),
+                  Tab(text: 'Juz'.tr),
+                  Tab(text: 'Signets'.tr),
                 ],
               ),
             ),
@@ -144,13 +149,13 @@ class _SurahTab extends StatelessWidget {
                 Text(
                   controller.surahsError.value.isNotEmpty
                       ? controller.surahsError.value
-                      : 'Liste des sourates indisponible.',
+                      : 'Liste des sourates indisponible.'.tr,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton(
                     onPressed: controller.retrySurahs,
-                    child: const Text('Réessayer')),
+                    child: Text('Réessayer'.tr)),
               ],
             ),
           ),
@@ -199,16 +204,19 @@ class _SurahTile extends StatelessWidget {
           ),
         ),
       ),
-      title: Text(surah['name'], style: AppTextStyles.bodyLarge()),
+      title:
+          Text(QuranController.nameOf(surah), style: AppTextStyles.bodyLarge()),
       subtitle: Text(
-        '${surah['type']} • ${surah['verses']} versets',
+        QuranController.surahDetails(surah),
         style: AppTextStyles.bodySmall(),
       ),
-      trailing: Text(
-        surah['nameAr'],
-        style: AppTextStyles.arabicSmall(color: AppColors.primary),
-        textDirection: TextDirection.rtl,
-      ),
+      trailing: AppLang.isArabic
+          ? null
+          : Text(
+              surah['nameAr'],
+              style: AppTextStyles.arabicSmall(color: AppColors.primary),
+              textDirection: TextDirection.rtl,
+            ),
     );
   }
 }
@@ -229,8 +237,8 @@ class _JuzTab extends StatelessWidget {
         itemBuilder: (ctx, i) {
           final (surah, ayah) = QuranText.juzStarts[i];
           final name = loaded
-              ? (controller.surahInfo(surah)?['name'] ?? 'Sourate $surah')
-              : 'Sourate $surah';
+              ? controller.surahName(surah)
+              : 'Sourate @n'.trParams({'n': '$surah'});
           return Container(
             margin: const EdgeInsets.only(bottom: 8),
             decoration: BoxDecoration(
@@ -252,8 +260,11 @@ class _JuzTab extends StatelessWidget {
                       style: AppTextStyles.bodyLarge(color: AppColors.primary)),
                 ),
               ),
-              title: Text('Juz ${i + 1}', style: AppTextStyles.bodyLarge()),
-              subtitle: Text('Commence à $name, verset $ayah',
+              title: Text('Juz @n'.trParams({'n': '${i + 1}'}),
+                  style: AppTextStyles.bodyLarge()),
+              subtitle: Text(
+                  'Commence à @surah, verset @ayah'
+                      .trParams({'surah': name, 'ayah': '$ayah'}),
                   style: AppTextStyles.bodySmall()),
               trailing: const Icon(Icons.chevron_right_rounded,
                   color: AppColors.textSecondaryLight),
@@ -280,9 +291,9 @@ class _BookmarksTab extends StatelessWidget {
             children: [
               const Text('🔖', style: TextStyle(fontSize: 64)),
               const SizedBox(height: 16),
-              Text('Aucun signet', style: AppTextStyles.heading3()),
+              Text('Aucun signet'.tr, style: AppTextStyles.heading3()),
               const SizedBox(height: 8),
-              Text('Touchez l\'icône signet à côté d\'un verset',
+              Text('Touchez l\'icône signet à côté d\'un verset'.tr,
                   style: AppTextStyles.bodyMedium()),
             ],
           ),
@@ -296,14 +307,15 @@ class _BookmarksTab extends StatelessWidget {
           final parsed = _parseKey(key);
           if (parsed == null) return const SizedBox.shrink();
           final name = loaded
-              ? (controller.surahInfo(parsed.$1)?['name'] ??
-                  'Sourate ${parsed.$1}')
-              : 'Sourate ${parsed.$1}';
+              ? controller.surahName(parsed.$1)
+              : 'Sourate @n'.trParams({'n': '${parsed.$1}'});
           return ListTile(
             leading:
                 const Icon(Icons.bookmark_rounded, color: AppColors.primary),
-            title: Text('$name, verset ${parsed.$2}'),
-            subtitle: Text('Coran $key', style: AppTextStyles.caption()),
+            title: Text('@surah, verset @ayah'
+                .trParams({'surah': name, 'ayah': '${parsed.$2}'})),
+            subtitle: Text('Coran @key'.trParams({'key': key}),
+                style: AppTextStyles.caption()),
             onTap: () => openSurah(controller, parsed.$1, ayah: parsed.$2),
             trailing: IconButton(
               icon: const Icon(Icons.delete_outline_rounded),

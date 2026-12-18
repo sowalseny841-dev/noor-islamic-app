@@ -1,6 +1,6 @@
 class AppConstants {
   static const String appName = 'Noor';
-  static const String appVersion = '2.1.0';
+  static const String appVersion = '2.2.0';
 
   // Default location (Conakry, Guinea)
   static const double defaultLatitude = 9.5370;

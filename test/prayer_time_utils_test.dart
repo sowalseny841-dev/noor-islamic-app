@@ -126,9 +126,10 @@ void main() {
   test('formatCountdown', () {
     expect(
         PrayerTimeUtils.formatCountdown(const Duration(hours: 2, minutes: 5)),
-        '2h 05min');
-    expect(PrayerTimeUtils.formatCountdown(const Duration(minutes: 7)), '7min');
+        '2 h 05 min');
     expect(
-        PrayerTimeUtils.formatCountdown(const Duration(seconds: 20)), '< 1min');
+        PrayerTimeUtils.formatCountdown(const Duration(minutes: 7)), '7 min');
+    expect(PrayerTimeUtils.formatCountdown(const Duration(seconds: 20)),
+        '< 1 min');
   });
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../core/i18n/app_lang.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -78,7 +79,7 @@ class HomeScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'As-salamu Alaykum 🌙',
+                              'As-salamu Alaykum 🌙'.tr,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTextStyles.heading3(
@@ -87,7 +88,8 @@ class HomeScreen extends StatelessWidget {
                             const SizedBox(height: 4),
                             Obx(() => Text(
                                   prayer.usingDefaultLocation.value
-                                      ? '${prayer.cityName.value} (position par défaut)'
+                                      ? '@city (position par défaut)'.trParams(
+                                          {'city': prayer.cityName.value})
                                       : prayer.cityName.value,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -135,12 +137,17 @@ class HomeScreen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Prochaine prière',
+                                Text('Prochaine prière'.tr,
                                     style: AppTextStyles.bodySmall(
                                         color:
                                             AppColors.white.withOpacity(0.7))),
                                 Text(
-                                    '$next à ${prayer.nextPrayerTime.value} · dans $countdown',
+                                    '@prayer à @time · dans @countdown'
+                                        .trParams({
+                                      'prayer': next.tr,
+                                      'time': prayer.nextPrayerTime.value,
+                                      'countdown': countdown,
+                                    }),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: AppTextStyles.bodyMedium(
@@ -193,14 +200,15 @@ class HomeScreen extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Prière actuelle',
+                Text('Prière actuelle'.tr,
                     style: AppTextStyles.bodySmall(
                         color: AppColors.white.withOpacity(0.8))),
-                Text(activeP.name,
+                Text(activeP.name.tr,
                     style: AppTextStyles.heading2(color: AppColors.white)),
-                Text(activeP.nameAr,
-                    style:
-                        AppTextStyles.arabicSmall(color: AppColors.goldLight)),
+                if (!AppLang.isArabic)
+                  Text(activeP.nameAr,
+                      style: AppTextStyles.arabicSmall(
+                          color: AppColors.goldLight)),
               ],
             ),
             const Spacer(),
@@ -217,42 +225,42 @@ class HomeScreen extends StatelessWidget {
   Widget _buildFeatureGrid(BuildContext context) {
     final features = [
       _Feature(
-          'Coran',
+          'Coran'.tr,
           'القرآن',
           '📖',
           AppColors.primaryDark,
           () => Navigator.push(
               context, MaterialPageRoute(builder: (_) => const QuranScreen()))),
       _Feature(
-          'Azkar',
+          'Azkar'.tr,
           'الأذكار',
           '🌿',
           const Color(0xFF2D6A4F),
           () => Navigator.push(context,
               MaterialPageRoute(builder: (_) => const AzkarListScreen()))),
       _Feature(
-          'Tasbih',
+          'Tasbih'.tr,
           'التسبيح',
           '📿',
           const Color(0xFF1A472A),
           () => Navigator.push(context,
               MaterialPageRoute(builder: (_) => const TasbihScreen()))),
       _Feature(
-          'Qibla',
+          'Qibla'.tr,
           'القبلة',
           '🧭',
           const Color(0xFF386641),
           () => Navigator.push(
               context, MaterialPageRoute(builder: (_) => const QiblaScreen()))),
       _Feature(
-          'Calendrier',
+          'Calendrier'.tr,
           'التقويم',
           '📅',
           const Color(0xFF357A38),
           () => Navigator.push(context,
               MaterialPageRoute(builder: (_) => const CalendarScreen()))),
       _Feature(
-          '99 Noms',
+          '99 Noms'.tr,
           'أسماء الله',
           '✨',
           const Color(0xFF1E5631),
@@ -263,7 +271,7 @@ class HomeScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Fonctionnalités', style: AppTextStyles.heading3()),
+        Text('Fonctionnalités'.tr, style: AppTextStyles.heading3()),
         const SizedBox(height: 12),
         GridView.builder(
           physics: const NeverScrollableScrollPhysics(),
@@ -314,7 +322,7 @@ class HomeScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Verset du jour',
+              Text('Verset du jour'.tr,
                   style: AppTextStyles.bodySmall(color: AppColors.goldLight)),
               const Icon(Icons.bookmark_border_rounded,
                   color: AppColors.gold, size: 20),
@@ -327,13 +335,18 @@ class HomeScreen extends StatelessWidget {
                 .copyWith(fontSize: 24),
             textDirection: TextDirection.rtl,
           ),
-          const SizedBox(height: 8),
-          Text(
-            '« ${verse.translation} »',
-            style: AppTextStyles.bodyMedium(
-                color: AppColors.white.withOpacity(0.85)),
-            textAlign: TextAlign.center,
-          ),
+          if (!AppLang.isArabic) ...[
+            const SizedBox(height: 8),
+            Text(
+              '« @text »'.trParams({
+                'text': AppLang.content(
+                    fr: verse.translation, en: verse.translationEn),
+              }),
+              style: AppTextStyles.bodyMedium(
+                  color: AppColors.white.withOpacity(0.85)),
+              textAlign: TextAlign.center,
+            ),
+          ],
           const SizedBox(height: 4),
           Text(
             '— ${verse.reference}',

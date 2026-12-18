@@ -158,7 +158,7 @@ class PrayerController extends GetxController {
           await _notifications.schedulePrayerNotification(
             // Identifiant stable : 1000 + jour * 10 + prière.
             id: 1000 + d * 10 + p.index,
-            prayerName: p.nameFr,
+            prayerName: p.label,
             prayerTime: _format(time),
             scheduledTime: time,
           );

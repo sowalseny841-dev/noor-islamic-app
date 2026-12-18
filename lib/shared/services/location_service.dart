@@ -24,7 +24,7 @@ class LocationService extends GetxService {
         ),
       );
 
-      String city = 'Ma position';
+      String city = 'Ma position'.tr;
       try {
         final placemarks = await placemarkFromCoordinates(
           position.latitude,
@@ -33,7 +33,7 @@ class LocationService extends GetxService {
         if (placemarks.isNotEmpty) {
           city = placemarks.first.locality ??
               placemarks.first.subAdministrativeArea ??
-              'Ma position';
+              'Ma position'.tr;
         }
       } catch (_) {}
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import '../../../../core/i18n/app_lang.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared/services/storage_service.dart';
@@ -17,32 +18,36 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  final List<_OnboardingData> _pages = [
-    _OnboardingData(
-      title: 'Rappels de Prière',
-      titleAr: 'أوقات الصلاة',
-      description:
-          'Recevez les horaires de prière précis basés sur votre localisation avec des rappels Azan personnalisables.',
-      icon: '🕌',
-      gradientColors: [const Color(0xFF003A1F), const Color(0xFF006B3C)],
-    ),
-    _OnboardingData(
-      title: 'Le Saint Coran',
-      titleAr: 'القرآن الكريم',
-      description:
-          'Lisez et écoutez le Coran complet avec traduction française et récitations de célèbres récitateurs.',
-      icon: '📖',
-      gradientColors: [const Color(0xFF1A0A00), const Color(0xFF4A2000)],
-    ),
-    _OnboardingData(
-      title: 'Azkar & Tasbih',
-      titleAr: 'الأذكار والتسبيح',
-      description:
-          'Suivez vos azkar quotidiens du matin et du soir, et utilisez le tasbih électronique.',
-      icon: '📿',
-      gradientColors: [const Color(0xFF001A3A), const Color(0xFF003A7A)],
-    ),
-  ];
+  // Getter : les textes suivent la langue choisie sur cet écran.
+  List<_OnboardingData> get _pages => [
+        _OnboardingData(
+          title: 'Rappels de Prière'.tr,
+          titleAr: 'أوقات الصلاة',
+          description:
+              'Recevez les horaires de prière précis basés sur votre localisation avec des rappels Azan personnalisables.'
+                  .tr,
+          icon: '🕌',
+          gradientColors: [const Color(0xFF003A1F), const Color(0xFF006B3C)],
+        ),
+        _OnboardingData(
+          title: 'Le Saint Coran'.tr,
+          titleAr: 'القرآن الكريم',
+          description:
+              'Lisez et écoutez le Coran complet avec traduction française et récitations de célèbres récitateurs.'
+                  .tr,
+          icon: '📖',
+          gradientColors: [const Color(0xFF1A0A00), const Color(0xFF4A2000)],
+        ),
+        _OnboardingData(
+          title: 'Azkar & Tasbih'.tr,
+          titleAr: 'الأذكار والتسبيح',
+          description:
+              'Suivez vos azkar quotidiens du matin et du soir, et utilisez le tasbih électronique.'
+                  .tr,
+          icon: '📿',
+          gradientColors: [const Color(0xFF001A3A), const Color(0xFF003A7A)],
+        ),
+      ];
 
   void _nextPage() {
     if (_currentPage < _pages.length - 1) {
@@ -73,6 +78,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             itemBuilder: (context, index) {
               return _OnboardingPage(data: _pages[index]);
             },
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            left: 0,
+            child: SafeArea(
+              child: Align(
+                alignment: AlignmentDirectional.topEnd,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: _LanguageMenu(onChanged: () => setState(() {})),
+                ),
+              ),
+            ),
           ),
           Positioned(
             bottom: 0,
@@ -116,7 +135,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 TextButton(
                   onPressed: _finish,
                   child: Text(
-                    'Passer',
+                    'Passer'.tr,
                     style: AppTextStyles.bodyMedium(
                       color: AppColors.white.withOpacity(0.7),
                     ),
@@ -242,17 +261,18 @@ class _OnboardingPage extends StatelessWidget {
                       .scale(duration: 500.ms, curve: Curves.elasticOut)
                       .fadeIn(),
                   const SizedBox(height: 40),
-                  // Arabic title
-                  Text(
-                    data.titleAr,
-                    style: AppTextStyles.arabicLarge(
-                      color: AppColors.goldLight,
-                    ).copyWith(fontSize: 32),
-                    textDirection: TextDirection.rtl,
-                  )
-                      .animate(delay: 200.ms)
-                      .fadeIn(duration: 500.ms)
-                      .slideY(begin: 0.3, end: 0),
+                  // Arabic title (inutile si l'interface est déjà en arabe)
+                  if (!AppLang.isArabic)
+                    Text(
+                      data.titleAr,
+                      style: AppTextStyles.arabicLarge(
+                        color: AppColors.goldLight,
+                      ).copyWith(fontSize: 32),
+                      textDirection: TextDirection.rtl,
+                    )
+                        .animate(delay: 200.ms)
+                        .fadeIn(duration: 500.ms)
+                        .slideY(begin: 0.3, end: 0),
                   const SizedBox(height: 12),
                   // French title
                   Text(
@@ -334,4 +354,47 @@ class _MosquePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// Choix de la langue dès le premier écran.
+class _LanguageMenu extends StatelessWidget {
+  final VoidCallback onChanged;
+
+  const _LanguageMenu({required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton<String>(
+      tooltip: 'Langue'.tr,
+      onSelected: (code) async {
+        await Get.find<StorageService>().setLanguage(code);
+        await Get.updateLocale(AppLang.localeFor(code));
+        onChanged();
+      },
+      itemBuilder: (_) => [
+        for (final code in AppLang.supported)
+          CheckedPopupMenuItem(
+            value: code,
+            checked: AppLang.code == code,
+            child: Text(AppLang.nativeNames[code]!),
+          ),
+      ],
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.language_rounded, color: Colors.white, size: 18),
+            const SizedBox(width: 6),
+            Text(AppLang.nativeNames[AppLang.code]!,
+                style: AppTextStyles.bodyMedium(color: Colors.white)),
+          ],
+        ),
+      ),
+    );
+  }
 }

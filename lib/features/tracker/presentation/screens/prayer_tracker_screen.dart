@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../core/i18n/app_lang.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -22,7 +23,7 @@ class PrayerTrackerScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Suivi des prières'),
+        title: Text('Suivi des prières'.tr),
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.white,
       ),
@@ -41,22 +42,23 @@ class PrayerTrackerScreen extends StatelessWidget {
               children: [
                 _Stat(
                     value: '${done.length}/5',
-                    label: "Aujourd'hui",
+                    label: "Aujourd'hui".tr,
                     color: cardColor),
                 const SizedBox(width: 10),
                 _Stat(
                     value: '$streak',
-                    label: streak > 1 ? 'Jours de suite' : 'Jour de suite',
+                    label:
+                        streak > 1 ? 'Jours de suite'.tr : 'Jour de suite'.tr,
                     color: cardColor),
                 const SizedBox(width: 10),
                 _Stat(
                     value: '$week/35',
-                    label: '7 derniers jours',
+                    label: '7 derniers jours'.tr,
                     color: cardColor),
               ],
             ),
             const SizedBox(height: 20),
-            Text("Aujourd'hui", style: AppTextStyles.heading3()),
+            Text("Aujourd'hui".tr, style: AppTextStyles.heading3()),
             const SizedBox(height: 8),
             for (final p in PrayerTrackerController.obligatory)
               _TodayTile(
@@ -67,10 +69,10 @@ class PrayerTrackerScreen extends StatelessWidget {
                 color: cardColor,
               ),
             const SizedBox(height: 20),
-            Text('$historyDays derniers jours',
+            Text('@n derniers jours'.trParams({'n': '$historyDays'}),
                 style: AppTextStyles.heading3()),
             const SizedBox(height: 4),
-            Text('Touchez un rond pour corriger un oubli.',
+            Text('Touchez un rond pour corriger un oubli.'.tr,
                 style: AppTextStyles.bodySmall(
                     color: AppColors.textSecondaryLight)),
             const SizedBox(height: 8),
@@ -90,7 +92,7 @@ class PrayerTrackerScreen extends StatelessWidget {
                           width: 44,
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
-                            child: Text(p.nameFr,
+                            child: Text(p.label,
                                 maxLines: 1, style: AppTextStyles.caption()),
                           ),
                         ),
@@ -106,7 +108,7 @@ class PrayerTrackerScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Ce suivi reste uniquement sur votre téléphone.',
+              'Ce suivi reste uniquement sur votre téléphone.'.tr,
               textAlign: TextAlign.center,
               style: AppTextStyles.caption(color: AppColors.textSecondaryLight),
             ),
@@ -178,13 +180,14 @@ class _TodayTile extends StatelessWidget {
         onChanged: upcoming && !done ? null : (_) => onTap(),
         activeColor: AppColors.primary,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        title: Text(prayer.nameFr, style: AppTextStyles.bodyLarge()),
+        title: Text(prayer.label, style: AppTextStyles.bodyLarge()),
         subtitle: Text(
           time == null
               ? prayer.nameAr
               : upcoming
-                  ? 'À ${DateFormat.Hm().format(time!)} · pas encore l\'heure'
-                  : 'À ${DateFormat.Hm().format(time!)}',
+                  ? 'À @time · pas encore l\'heure'
+                      .trParams({'time': DateFormat.Hm().format(time!)})
+                  : 'À @time'.trParams({'time': DateFormat.Hm().format(time!)}),
           style: AppTextStyles.bodySmall(color: AppColors.textSecondaryLight),
         ),
       ),
@@ -205,7 +208,7 @@ class _HistoryRow extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            DateFormat('EEE d MMM', 'fr').format(day),
+            DateFormat('EEE d MMM', AppLang.code).format(day),
             style: AppTextStyles.bodySmall(),
           ),
         ),
@@ -215,8 +218,10 @@ class _HistoryRow extends StatelessWidget {
             height: 40,
             child: IconButton(
               padding: EdgeInsets.zero,
-              tooltip:
-                  '${p.nameFr} — ${done.contains(p) ? 'accomplie' : 'non cochée'}',
+              tooltip: '@prayer — @state'.trParams({
+                'prayer': p.label,
+                'state': done.contains(p) ? 'accomplie'.tr : 'non cochée'.tr,
+              }),
               onPressed: () => tracker.toggle(day, p),
               icon: Icon(
                 done.contains(p)

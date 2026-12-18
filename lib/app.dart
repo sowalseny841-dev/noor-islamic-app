@@ -3,6 +3,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/theme/app_theme.dart';
+import 'core/i18n/app_lang.dart';
+import 'core/i18n/translations.dart';
 import 'shared/services/storage_service.dart';
 import 'features/splash/presentation/screens/splash_screen.dart';
 import 'features/onboarding/presentation/screens/onboarding_screen.dart';
@@ -26,9 +28,10 @@ class NoorApp extends StatelessWidget {
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
           themeMode: _getThemeMode(storage.themeMode),
-          locale: const Locale('fr', 'FR'),
+          translations: AppTranslations(),
+          locale: AppLang.localeFor(AppLang.resolve(storage.language)),
           fallbackLocale: const Locale('fr', 'FR'),
-          supportedLocales: const [Locale('fr', 'FR'), Locale('ar')],
+          supportedLocales: AppLang.locales,
           localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../core/i18n/app_lang.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -106,7 +107,7 @@ class PrayerScreen extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              next.isEmpty ? 'Isha' : next,
+                              (next.isEmpty ? 'Isha' : next).tr,
                               style: AppTextStyles.prayerName(
                                   color: AppColors.white),
                             ),
@@ -116,7 +117,10 @@ class PrayerScreen extends StatelessWidget {
                                   color: AppColors.white),
                             ),
                             Text(
-                              'Prière suivante en ${controller.nextPrayerCountdown.value}',
+                              'Prière suivante en @countdown'.trParams({
+                                'countdown':
+                                    controller.nextPrayerCountdown.value
+                              }),
                               style: AppTextStyles.bodySmall(
                                   color: AppColors.white.withOpacity(0.7)),
                             ),
@@ -173,15 +177,16 @@ class PrayerScreen extends StatelessWidget {
 
   Widget _buildQuickAccessGrid(BuildContext context) {
     final items = [
-      _QuickItem('Coran', '📖', () => Get.to(() => const QuranScreen())),
-      _QuickItem('Azkar', '🌿', () => Get.to(() => const AzkarListScreen())),
-      _QuickItem('Tasbih', '📿', () => Get.to(() => const TasbihScreen())),
-      _QuickItem('Qibla', '🧭', () => Get.to(() => const QiblaScreen())),
-      _QuickItem('Suivi', '✅', () => Get.to(() => const PrayerTrackerScreen())),
+      _QuickItem('Coran'.tr, '📖', () => Get.to(() => const QuranScreen())),
+      _QuickItem('Azkar'.tr, '🌿', () => Get.to(() => const AzkarListScreen())),
+      _QuickItem('Tasbih'.tr, '📿', () => Get.to(() => const TasbihScreen())),
+      _QuickItem('Qibla'.tr, '🧭', () => Get.to(() => const QiblaScreen())),
       _QuickItem(
-          'Calendrier', '📅', () => Get.to(() => const CalendarScreen())),
+          'Suivi'.tr, '✅', () => Get.to(() => const PrayerTrackerScreen())),
       _QuickItem(
-          '99 Noms', '✨', () => Get.to(() => const NamesOfAllahScreen())),
+          'Calendrier'.tr, '📅', () => Get.to(() => const CalendarScreen())),
+      _QuickItem(
+          '99 Noms'.tr, '✨', () => Get.to(() => const NamesOfAllahScreen())),
     ];
 
     return GridView.builder(
@@ -273,7 +278,7 @@ class _PrayerTileState extends State<_PrayerTile> {
                 children: [
                   Row(
                     children: [
-                      Text(prayer.name, style: AppTextStyles.bodyLarge()),
+                      Text(prayer.name.tr, style: AppTextStyles.bodyLarge()),
                       if (prayer.isActive) ...[
                         const SizedBox(width: 8),
                         Container(
@@ -283,16 +288,17 @@ class _PrayerTileState extends State<_PrayerTile> {
                             color: prayer.color,
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Text('Actuelle',
+                          child: Text('Actuelle'.tr,
                               style: AppTextStyles.caption(
                                   color: AppColors.white)),
                         ),
                       ]
                     ],
                   ),
-                  Text(prayer.nameAr,
-                      style: AppTextStyles.arabicSmall(
-                          color: AppColors.textSecondaryLight)),
+                  if (!AppLang.isArabic)
+                    Text(prayer.nameAr,
+                        style: AppTextStyles.arabicSmall(
+                            color: AppColors.textSecondaryLight)),
                 ],
               ),
             ),

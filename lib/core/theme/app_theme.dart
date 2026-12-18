@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
+import 'app_text_styles.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
@@ -26,7 +27,7 @@ class AppTheme {
           fontSize: 18,
           fontWeight: FontWeight.w600,
           color: AppColors.white,
-        ),
+        ).withArabicFallback,
         iconTheme: const IconThemeData(color: AppColors.white),
       ),
       cardTheme: CardTheme(
@@ -46,13 +47,14 @@ class AppTheme {
           textStyle: GoogleFonts.poppins(
             fontSize: 16,
             fontWeight: FontWeight.w600,
-          ),
+          ).withArabicFallback,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.primary,
-          textStyle: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+          textStyle: GoogleFonts.poppins(fontWeight: FontWeight.w600)
+              .withArabicFallback,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -79,7 +81,8 @@ class AppTheme {
         type: BottomNavigationBarType.fixed,
       ),
       dividerColor: AppColors.dividerLight,
-      textTheme: GoogleFonts.poppinsTextTheme(),
+      textTheme: GoogleFonts.poppinsTextTheme()
+          .apply(fontFamilyFallback: AppTextStyles.arabicFallback),
     );
   }
 
@@ -105,7 +108,7 @@ class AppTheme {
           fontSize: 18,
           fontWeight: FontWeight.w600,
           color: AppColors.white,
-        ),
+        ).withArabicFallback,
       ),
       cardTheme: CardTheme(
         color: AppColors.cardDark,
@@ -131,7 +134,8 @@ class AppTheme {
         type: BottomNavigationBarType.fixed,
       ),
       dividerColor: AppColors.dividerDark,
-      textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme),
+      textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme)
+          .apply(fontFamilyFallback: AppTextStyles.arabicFallback),
     );
   }
 }

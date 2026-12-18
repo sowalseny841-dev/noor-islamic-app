@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
+import '../../../../core/i18n/app_lang.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/hijri_utils.dart';
@@ -109,7 +110,7 @@ class AzanScreen extends StatelessWidget {
                   Column(
                     children: [
                       Text(
-                        prayerName,
+                        prayerName.tr,
                         style: AppTextStyles.prayerName(color: AppColors.white)
                             .copyWith(fontSize: 24),
                       ).animate().fadeIn(duration: 500.ms),
@@ -165,13 +166,15 @@ class AzanScreen extends StatelessWidget {
                             textAlign: TextAlign.center,
                             textDirection: TextDirection.rtl,
                           ),
-                          const SizedBox(height: 12),
-                          Text(
-                            'Allahu Akbar, Allahu Akbar\nAshadu an la ilaha illallah',
-                            style: AppTextStyles.bodySmall(
-                                color: AppColors.white.withOpacity(0.7)),
-                            textAlign: TextAlign.center,
-                          ),
+                          if (!AppLang.isArabic) ...[
+                            const SizedBox(height: 12),
+                            Text(
+                              'Allahu Akbar, Allahu Akbar\nAshadu an la ilaha illallah',
+                              style: AppTextStyles.bodySmall(
+                                  color: AppColors.white.withOpacity(0.7)),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -196,7 +199,7 @@ class AzanScreen extends StatelessWidget {
                                       ? null
                                       : () => tracker.toggle(day, daily),
                                   child: _DayChip(
-                                    day: DateFormat.E('fr')
+                                    day: DateFormat.E(AppLang.code)
                                         .format(day)
                                         .replaceAll('.', ''),
                                     isActive: tracker.isPrayed(day, daily),
@@ -230,10 +233,10 @@ class AzanScreen extends StatelessWidget {
                             ),
                             child: Text(
                                 done
-                                    ? 'Prière accomplie ✓'
+                                    ? 'Prière accomplie ✓'.tr
                                     : upcoming
-                                        ? "Pas encore l'heure"
-                                        : 'Marquer comme accomplie',
+                                        ? "Pas encore l'heure".tr
+                                        : 'Marquer comme accomplie'.tr,
                                 style: AppTextStyles.button()),
                           );
                         }),
@@ -250,7 +253,7 @@ class AzanScreen extends StatelessWidget {
                             onPressed: () => Get.to(() => const QuranScreen()),
                             icon: const Text('📖',
                                 style: TextStyle(fontSize: 16)),
-                            label: Text('Coran',
+                            label: Text('Coran'.tr,
                                 style: AppTextStyles.bodySmall(
                                     color: AppColors.white)),
                             style: OutlinedButton.styleFrom(
@@ -267,7 +270,7 @@ class AzanScreen extends StatelessWidget {
                             onPressed: () => Get.to(() => const QiblaScreen()),
                             icon: const Text('🧭',
                                 style: TextStyle(fontSize: 16)),
-                            label: Text('Qibla',
+                            label: Text('Qibla'.tr,
                                 style: AppTextStyles.bodySmall(
                                     color: AppColors.white)),
                             style: OutlinedButton.styleFrom(

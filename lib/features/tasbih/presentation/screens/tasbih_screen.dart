@@ -28,7 +28,7 @@ class TasbihScreen extends StatelessWidget {
         title: Obx(() => Column(
               children: [
                 Text(
-                  'Tasbih',
+                  'Tasbih'.tr,
                   style: AppTextStyles.heading3(
                       color: isDark
                           ? AppColors.white
@@ -86,19 +86,23 @@ class TasbihScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       textDirection: TextDirection.rtl,
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      current.translation,
-                      style: AppTextStyles.bodyMedium(),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      current.transliteration,
-                      style: AppTextStyles.bodySmall()
-                          .copyWith(fontStyle: FontStyle.italic),
-                      textAlign: TextAlign.center,
-                    ),
+                    if (current.localTranslation.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      Text(
+                        current.localTranslation,
+                        style: AppTextStyles.bodyMedium(),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                    if (current.localTransliteration.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        current.localTransliteration,
+                        style: AppTextStyles.bodySmall()
+                            .copyWith(fontStyle: FontStyle.italic),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
                   ],
                 ),
               ).animate().fadeIn(duration: 300.ms),
@@ -117,7 +121,10 @@ class TasbihScreen extends StatelessWidget {
                   AppTextStyles.bodyLarge(color: AppColors.textSecondaryLight),
             ),
             Obx(() => Text(
-                  'Tour ${controller.rounds.value} · Total : ${controller.total.value}',
+                  'Tour @round · Total : @total'.trParams({
+                    'round': '${controller.rounds.value}',
+                    'total': '${controller.total.value}',
+                  }),
                   style: AppTextStyles.bodyMedium(),
                 )),
             const Spacer(),
@@ -214,7 +221,8 @@ class TasbihScreen extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-              child: Text('Choisir un Tasbih', style: AppTextStyles.heading3()),
+              child:
+                  Text('Choisir un Tasbih'.tr, style: AppTextStyles.heading3()),
             ),
             Expanded(
               child: Obx(() => ListView.builder(
@@ -240,8 +248,10 @@ class TasbihScreen extends StatelessWidget {
                         title: Text(t.arabic,
                             style: AppTextStyles.arabicSmall(),
                             textDirection: TextDirection.rtl),
-                        subtitle: Text(t.translation,
-                            style: AppTextStyles.bodySmall()),
+                        subtitle: t.localTranslation.isEmpty
+                            ? null
+                            : Text(t.localTranslation,
+                                style: AppTextStyles.bodySmall()),
                         trailing: controller.selectedIndex.value == i
                             ? const Icon(Icons.check_circle_rounded,
                                 color: AppColors.primary)

@@ -1,0 +1,4 @@
+• Noor parle désormais français, anglais et arabe (interface de droite à gauche)
+• Langue du téléphone par défaut, modifiable dans les Réglages
+• Coran avec traduction anglaise (Sahih International) ; azkar, tasbih et 99 noms traduits en anglais
+• Notifications, dates hégiriennes et fêtes dans votre langue

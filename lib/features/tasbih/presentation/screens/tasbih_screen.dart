@@ -52,11 +52,6 @@ class TasbihScreen extends StatelessWidget {
                 color: isDark ? AppColors.white : AppColors.textPrimaryLight),
             onPressed: () => _showTasbihList(context, controller),
           ),
-          IconButton(
-            icon: Icon(Icons.more_horiz_rounded,
-                color: isDark ? AppColors.white : AppColors.textPrimaryLight),
-            onPressed: () {},
-          ),
         ],
       ),
       body: Obx(() {
@@ -138,10 +133,8 @@ class TasbihScreen extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _IconAction(
-                    icon: Icons.palette_outlined,
-                    onTap: () {},
-                  ),
+                  // Équilibre visuel avec le bouton « modifier » à droite.
+                  const SizedBox(width: 48),
                   // Main tap button
                   GestureDetector(
                     onTap: controller.increment,

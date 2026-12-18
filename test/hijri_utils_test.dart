@@ -15,7 +15,8 @@ void main() {
 
   test('1 Muharram 1446 ≈ 7 juillet 2024 (±1 jour)', () {
     final g = const HijriDate(hYear: 1446, hMonth: 1, hDay: 1).toGregorian();
-    expect(g.difference(DateTime(2024, 7, 7)).inDays.abs(), lessThanOrEqualTo(1));
+    expect(
+        g.difference(DateTime(2024, 7, 7)).inDays.abs(), lessThanOrEqualTo(1));
   });
 
   test('le décalage utilisateur décale la date hégirienne', () {

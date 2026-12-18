@@ -169,9 +169,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _SettingsTile(
             icon: Icons.info_outline_rounded,
             title: 'Version',
-            subtitle: AppConstants.appVersion,
-            trailing: const SizedBox.shrink(),
-            onTap: () {},
+            subtitle: '${AppConstants.appVersion} · licences et crédits',
+            onTap: () => showLicensePage(
+              context: context,
+              applicationName: 'Noor',
+              applicationVersion: AppConstants.appVersion,
+            ),
           ),
           _SettingsTile(
             icon: Icons.star_outline_rounded,

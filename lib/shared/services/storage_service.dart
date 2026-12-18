@@ -158,4 +158,24 @@ class StorageService extends GetxService {
       await _prefs.remove(k);
     }
   }
+
+  // --- Suivi des prières (reste sur l'appareil) ---
+
+  static String dayKey(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  /// Prières obligatoires marquées comme accomplies ce jour-là.
+  Set<DailyPrayer> prayedOn(DateTime day) {
+    final names = _prefs.getStringList('prayed_${dayKey(day)}') ?? const [];
+    return {
+      for (final p in DailyPrayer.values)
+        if (p.isObligatory && names.contains(p.name)) p,
+    };
+  }
+
+  Future<void> setPrayedOn(DateTime day, Set<DailyPrayer> prayers) {
+    final key = 'prayed_${dayKey(day)}';
+    if (prayers.isEmpty) return _prefs.remove(key);
+    return _prefs.setStringList(key, [for (final p in prayers) p.name]);
+  }
 }

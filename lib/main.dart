@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -16,6 +17,17 @@ void main() async {
   // Polices embarquées (assets/google_fonts) : aucun téléchargement au
   // lancement, l'interface s'affiche correctement hors ligne.
   GoogleFonts.config.allowRuntimeFetching = false;
+  // Licences des polices embarquées, affichées dans Réglages › Version.
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(
+      ['Amiri', 'Scheherazade New', 'Noto Naskh Arabic'],
+      await rootBundle.loadString('assets/fonts/OFL.txt'),
+    );
+    yield LicenseEntryWithLineBreaks(
+      ['Poppins'],
+      await rootBundle.loadString('assets/google_fonts/OFL.txt'),
+    );
+  });
 
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

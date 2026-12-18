@@ -5,13 +5,16 @@ void main() {
   const uthmaniBasmala = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
 
   test('retire la basmala préfixée au verset 1 (Al-Baqara)', () {
-    expect(QuranText.stripLeadingBasmala('$uthmaniBasmala الٓمٓ', 2, 1), 'الٓمٓ');
+    expect(
+        QuranText.stripLeadingBasmala('$uthmaniBasmala الٓمٓ', 2, 1), 'الٓمٓ');
   });
 
   test('fonctionne aussi avec une orthographe sans alif wasla', () {
     expect(
       QuranText.stripLeadingBasmala(
-          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ', 112, 1),
+          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ',
+          112,
+          1),
       'قُلْ هُوَ اللَّهُ أَحَدٌ',
     );
   });
@@ -23,7 +26,8 @@ void main() {
   test('ne touche ni aux autres versets ni à At-Tawbah', () {
     const v = 'بَرَآءَةٌ مِّنَ ٱللَّهِ وَرَسُولِهِۦٓ';
     expect(QuranText.stripLeadingBasmala(v, 9, 1), v);
-    expect(QuranText.stripLeadingBasmala('$uthmaniBasmala x', 2, 2), '$uthmaniBasmala x');
+    expect(QuranText.stripLeadingBasmala('$uthmaniBasmala x', 2, 2),
+        '$uthmaniBasmala x');
   });
 
   test('en-tête de basmala : ni Al-Fatiha ni At-Tawbah', () {

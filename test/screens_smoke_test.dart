@@ -10,6 +10,7 @@ import 'package:noor_app/features/names/presentation/screens/names_of_allah_scre
 import 'package:noor_app/features/prayer/presentation/controllers/prayer_controller.dart';
 import 'package:noor_app/features/prayer/presentation/screens/prayer_screen.dart';
 import 'package:noor_app/features/settings/presentation/screens/settings_screen.dart';
+import 'package:noor_app/features/tracker/presentation/screens/prayer_tracker_screen.dart';
 import 'package:noor_app/shared/services/location_service.dart';
 import 'package:noor_app/shared/services/notification_service.dart';
 import 'package:noor_app/shared/services/storage_service.dart';
@@ -83,12 +84,23 @@ void main() {
   testWidgets('prière', (t) async {
     await pumpScreen(t, const PrayerScreen());
     expect(find.text('Fajr'), findsWidgets);
+    // Plus aucune tuile factice.
+    for (final dead in ['Mosquée', 'Galerie', 'Dua', 'Traqueur']) {
+      expect(find.text(dead), findsNothing);
+    }
+    expect(find.text('Suivi'), findsOneWidget);
   });
 
   testWidgets('réglages', (t) async {
     await pumpScreen(t, const SettingsScreen());
     expect(find.text('Calcul de Asr'), findsOneWidget);
     expect(find.text('Ligue islamique mondiale'), findsOneWidget);
+  });
+
+  testWidgets('suivi des prières', (t) async {
+    await pumpScreen(t, const PrayerTrackerScreen());
+    expect(find.text('Suivi des prières'), findsOneWidget);
+    expect(find.text('0/5'), findsOneWidget);
   });
 
   testWidgets('calendrier', (t) async {

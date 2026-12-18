@@ -4,9 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [2.1.0] - 2026-12-17
 
+### Ajouté
+- Suivi des prières : cocher les cinq prières accomplies, série de jours
+  consécutifs et historique des 14 derniers jours (stocké sur l'appareil)
+
 ### Supprimé
 - Fil communautaire « Ummah » (contenu fictif) et entrée « Mon profil »
-- Tuiles « Bientôt disponible » (Mosquée, Galerie, Dua)
+- Tuiles « Bientôt disponible » (Mosquée, Galerie, Dua, Traqueur) et
+  boutons sans effet (écran de prière, tasbih)
 - 20 dépendances inutilisées ; permissions Android et iOS non utilisées
 
 ### Corrigé

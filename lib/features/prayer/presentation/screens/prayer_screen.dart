@@ -12,6 +12,11 @@ import '../../../quran/presentation/screens/quran_screen.dart';
 import '../../../tasbih/presentation/screens/tasbih_screen.dart';
 import '../../../calendar/presentation/screens/calendar_screen.dart';
 import '../../../settings/presentation/screens/qibla_screen.dart';
+import '../../../names/presentation/screens/names_of_allah_screen.dart';
+import '../../../tracker/presentation/controllers/prayer_tracker_controller.dart';
+import '../../../tracker/presentation/screens/prayer_tracker_screen.dart';
+import '../../../../core/utils/prayer_time_utils.dart';
+import '../../../../shared/services/storage_service.dart';
 
 class PrayerScreen extends StatelessWidget {
   const PrayerScreen({super.key});
@@ -172,20 +177,18 @@ class PrayerScreen extends StatelessWidget {
       _QuickItem('Azkar', '🌿', () => Get.to(() => const AzkarListScreen())),
       _QuickItem('Tasbih', '📿', () => Get.to(() => const TasbihScreen())),
       _QuickItem('Qibla', '🧭', () => Get.to(() => const QiblaScreen())),
-      _QuickItem('Mosquée', '🕌', () {}),
-      _QuickItem('Traqueur', '✅', () {}),
+      _QuickItem('Suivi', '✅', () => Get.to(() => const PrayerTrackerScreen())),
       _QuickItem(
           'Calendrier', '📅', () => Get.to(() => const CalendarScreen())),
-      _QuickItem('Dua', '🤲', () {}),
-      _QuickItem('Galerie', '🖼️', () {}),
-      _QuickItem('99 Noms', '✨', () {}),
+      _QuickItem(
+          '99 Noms', '✨', () => Get.to(() => const NamesOfAllahScreen())),
     ];
 
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 5,
+        crossAxisCount: 4,
         mainAxisSpacing: 12,
         crossAxisSpacing: 8,
         childAspectRatio: 0.85,
@@ -207,12 +210,21 @@ class _PrayerTile extends StatefulWidget {
 }
 
 class _PrayerTileState extends State<_PrayerTile> {
-  bool _notifEnabled = true;
-
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final prayer = widget.prayer;
+    final daily =
+        DailyPrayer.values.firstWhereOrNull((p) => p.nameFr == prayer.name);
+    final obligatory = daily?.isObligatory ?? false;
+    final notifEnabled = Get.find<StorageService>().notificationsEnabled;
+    final tracker = Get.put(PrayerTrackerController(), permanent: true);
+    final time = daily == null
+        ? null
+        : Get.find<PrayerController>().today?.timeOf(daily);
+    final upcoming = time != null && time.isAfter(DateTime.now());
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
 
     return GestureDetector(
       onTap: () => Get.to(() => AzanScreen(
@@ -286,23 +298,36 @@ class _PrayerTileState extends State<_PrayerTile> {
             ),
             Row(
               children: [
-                if (_notifEnabled)
-                  Icon(Icons.notifications_active_rounded,
-                      color: prayer.color, size: 18)
-                else
-                  Icon(Icons.notifications_off_outlined,
-                      color: AppColors.textSecondaryLight, size: 18),
+                // Le lever du soleil n'est pas une prière : ni adhan ni suivi.
+                if (obligatory)
+                  Icon(
+                      notifEnabled
+                          ? Icons.notifications_active_rounded
+                          : Icons.notifications_off_outlined,
+                      color: notifEnabled
+                          ? prayer.color
+                          : AppColors.textSecondaryLight,
+                      size: 18),
                 const SizedBox(width: 12),
                 Text(prayer.time,
                     style: AppTextStyles.heading3(color: prayer.color)),
                 const SizedBox(width: 8),
-                Checkbox(
-                  value: prayer.isActive,
-                  onChanged: (_) {},
-                  activeColor: prayer.color,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4)),
-                ),
+                if (obligatory)
+                  Obx(() {
+                    final done = tracker.isPrayed(today, daily!);
+                    return Checkbox(
+                      value: done,
+                      // Cocher « prière accomplie » ; impossible avant l'heure.
+                      onChanged: upcoming && !done
+                          ? null
+                          : (_) => tracker.toggle(today, daily),
+                      activeColor: prayer.color,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(4)),
+                    );
+                  })
+                else
+                  const SizedBox(width: 48),
               ],
             ),
           ],

@@ -11,6 +11,7 @@ build/
 # Android
 android/local.properties
 android/.gradle
+android/app/.cxx/
 android/captures/
 android/gradlew
 android/gradlew.bat

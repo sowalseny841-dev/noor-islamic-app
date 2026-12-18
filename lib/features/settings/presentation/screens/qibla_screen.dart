@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,6 +22,13 @@ class _QiblaScreenState extends State<QiblaScreen> {
   late final String _city;
   bool _wasAligned = false;
 
+  /// Certains appareils exposent une boussole qui n'émet jamais d'événement :
+  /// passé ce délai sans mesure, on affiche l'angle sans boussole.
+  static const Duration _sensorTimeout = Duration(seconds: 4);
+  Timer? _sensorTimer;
+  bool _sensorSilent = false;
+  bool _gotHeading = false;
+
   /// Tolérance (en degrés) pour considérer le téléphone aligné sur la Qibla.
   static const double _tolerance = 5;
 
@@ -32,6 +40,15 @@ class _QiblaScreenState extends State<QiblaScreen> {
         PrayerTimeUtils.qiblaDirection(storage.latitude, storage.longitude);
     _defaultLocation = !storage.hasSavedLocation;
     _city = storage.cityName;
+    _sensorTimer = Timer(_sensorTimeout, () {
+      if (!_gotHeading && mounted) setState(() => _sensorSilent = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _sensorTimer?.cancel();
+    super.dispose();
   }
 
   /// Écart signé entre le cap du téléphone et la Qibla, dans [-180, 180].
@@ -87,7 +104,9 @@ class _QiblaScreenState extends State<QiblaScreen> {
                 stream: FlutterCompass.events,
                 builder: (ctx, snap) {
                   final heading = snap.data?.heading;
+                  if (heading != null) _gotHeading = true;
                   if (FlutterCompass.events == null ||
+                      (_sensorSilent && heading == null) ||
                       (snap.connectionState == ConnectionState.active &&
                           heading == null)) {
                     return _NoSensor(qiblaAngle: _qiblaAngle);

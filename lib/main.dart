@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'core/utils/hijri_utils.dart';
 import 'shared/services/storage_service.dart';
@@ -11,6 +12,10 @@ import 'app.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Polices embarquées (assets/google_fonts) : aucun téléchargement au
+  // lancement, l'interface s'affiche correctement hors ligne.
+  GoogleFonts.config.allowRuntimeFetching = false;
 
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

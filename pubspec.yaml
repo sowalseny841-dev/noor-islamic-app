@@ -70,6 +70,7 @@ flutter:
     - assets/fonts/
     - assets/audio/
     - assets/json/
+    - assets/google_fonts/
 
   fonts:
     - family: Amiri

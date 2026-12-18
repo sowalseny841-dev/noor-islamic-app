@@ -110,6 +110,16 @@ class _CalendarScreenState extends State<CalendarScreen>
     final firstWeekday = firstDayOfMonth.weekday % 7;
     final hijriMonth = HijriDate.fromGregorian(
         DateTime(_selectedDate.year, _selectedDate.month));
+    // Un mois grégorien chevauche presque toujours deux mois hégiriens.
+    final hijriEnd = HijriDate.fromGregorian(
+        DateTime(_selectedDate.year, _selectedDate.month, daysInMonth));
+    final hijriLabel = hijriMonth.hMonth == hijriEnd.hMonth
+        ? '${HijriUtils.getMonthNameAr(hijriMonth.hMonth)} ${hijriMonth.hYear}'
+        : hijriMonth.hYear == hijriEnd.hYear
+            ? '${HijriUtils.getMonthNameAr(hijriMonth.hMonth)} – '
+                '${HijriUtils.getMonthNameAr(hijriEnd.hMonth)} ${hijriEnd.hYear}'
+            : '${HijriUtils.getMonthNameAr(hijriMonth.hMonth)} ${hijriMonth.hYear} – '
+                '${HijriUtils.getMonthNameAr(hijriEnd.hMonth)} ${hijriEnd.hYear}';
 
     return Container(
       decoration: BoxDecoration(
@@ -152,7 +162,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                       ],
                     ),
                     Text(
-                      '${HijriUtils.getMonthNameAr(hijriMonth.hMonth)} ${hijriMonth.hYear}',
+                      hijriLabel,
                       style: AppTextStyles.bodySmall(color: AppColors.primary),
                     ),
                   ],

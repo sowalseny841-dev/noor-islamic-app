@@ -31,7 +31,8 @@ class AzkarListScreen extends StatelessWidget {
                 children: [
                   _buildFavoriteCard(controller, isDark),
                   const SizedBox(height: 20),
-                  Text('La liste de Azkars', style: AppTextStyles.heading3()),
+                  Text('Toutes les catégories',
+                      style: AppTextStyles.heading3()),
                   const SizedBox(height: 12),
                   ...controller.categories.asMap().entries.map((e) =>
                       _AzkarCategoryTile(
@@ -82,7 +83,7 @@ class AzkarListScreen extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                'Duae et zikr basé sur les\nhadiths et le coran',
+                'Invocations et dhikr tirés\ndu Coran et de la Sunna',
                 style: AppTextStyles.bodyMedium(
                     color: AppColors.white.withOpacity(0.85)),
                 textAlign: TextAlign.center,
@@ -126,7 +127,7 @@ class AzkarListScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Mon Azkar préférés',
+                  Text('Azkar du matin',
                       style: AppTextStyles.heading3(color: AppColors.white)
                           .copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),

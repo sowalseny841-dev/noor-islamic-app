@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.1] - 2026-12-19
+
+### Corrigé
+- Icône de l'application : le logo Noor (croissant et étoile) s'affiche enfin
+  sur l'écran d'accueil et dans le menu des applications, au lieu d'un carré
+  vert vide. Icône adaptative Android 8+ et icône à thème Android 13+.
+
 ## [2.2.0] - 2026-12-18
 
 ### Ajouté

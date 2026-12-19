@@ -3,7 +3,7 @@ description: Noor - Application Islamique Complète
 
 publish_to: 'none'
 
-version: 2.2.0+3
+version: 2.2.1+4
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

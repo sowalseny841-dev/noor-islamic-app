@@ -46,3 +46,4 @@ Thumbs.db
 # Android signing secrets
 android/key.properties
 android/app/noor-release.keystore
+store/launcher_preview_512.png

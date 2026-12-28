@@ -243,66 +243,70 @@ class QuranController extends GetxController {
     ayahsError.value = '';
     currentAyahs.clear();
 
-    // Le nom historique (sans suffixe) correspond à la traduction française :
-    // on le garde pour ne pas invalider les caches hors-ligne existants.
-    final suffix = edition == 'fr.hamidullah'
-        ? ''
-        : '_${edition.isEmpty ? 'ar' : edition}';
-    final cache =
-        await _file('quran_v${_cacheVersion}_surah_$surahNumber$suffix.json');
     try {
-      if (await cache.exists()) {
-        currentAyahs.value = (jsonDecode(await cache.readAsString()) as List)
-            .map((e) => Ayah.fromJson(e as Map<String, dynamic>))
-            .toList();
-        loadedSurahNumber.value = surahNumber;
-        _loadedEdition = edition;
-        return;
+      // Le nom historique (sans suffixe) correspond à la traduction française :
+      // on le garde pour ne pas invalider les caches hors-ligne existants.
+      final suffix = edition == 'fr.hamidullah'
+          ? ''
+          : '_${edition.isEmpty ? 'ar' : edition}';
+      final cache =
+          await _file('quran_v${_cacheVersion}_surah_$surahNumber$suffix.json');
+      try {
+        if (await cache.exists()) {
+          currentAyahs.value = (jsonDecode(await cache.readAsString()) as List)
+              .map((e) => Ayah.fromJson(e as Map<String, dynamic>))
+              .toList();
+          loadedSurahNumber.value = surahNumber;
+          _loadedEdition = edition;
+          return;
+        }
+      } catch (_) {
+        // Cache illisible : on recharge depuis le réseau.
       }
-    } catch (_) {
-      // Cache illisible : on recharge depuis le réseau.
-    }
 
-    try {
-      final response = await _dio.get(
-        edition.isEmpty
-            ? '/surah/$surahNumber/editions/quran-uthmani'
-            : '/surah/$surahNumber/editions/quran-uthmani,$edition',
-      );
-      if (response.statusCode == 200 && response.data['code'] == 200) {
-        final editions = response.data['data'] as List;
-        final arabicAyahs = editions[0]['ayahs'] as List;
-        final translated =
-            edition.isEmpty ? null : editions[1]['ayahs'] as List;
-        currentAyahs.value = List.generate(arabicAyahs.length, (i) {
-          final a = arabicAyahs[i];
-          final n = a['numberInSurah'] as int;
-          return Ayah(
-            surah: surahNumber,
-            numberInSurah: n,
-            globalNumber: a['number'] as int,
-            juz: a['juz'] as int,
-            // L'édition uthmani inclut la basmala dans le verset 1 de chaque
-            // sourate (sauf Al-Fatiha, où elle est le verset 1) : on l'affiche
-            // à part, en en-tête, pour ne pas la dupliquer.
-            arabic: QuranText.stripLeadingBasmala(
-                a['text'] as String, surahNumber, n),
-            translation:
-                translated == null ? '' : translated[i]['text'] as String,
-          );
-        });
-        loadedSurahNumber.value = surahNumber;
-        _loadedEdition = edition;
-        // Mise en cache automatique pour la lecture hors-ligne.
-        await cache.writeAsString(
-            jsonEncode(currentAyahs.map((a) => a.toJson()).toList()));
+      try {
+        final response = await _dio.get(
+          edition.isEmpty
+              ? '/surah/$surahNumber/editions/quran-uthmani'
+              : '/surah/$surahNumber/editions/quran-uthmani,$edition',
+        );
+        if (response.statusCode == 200 && response.data['code'] == 200) {
+          final editions = response.data['data'] as List;
+          final arabicAyahs = editions[0]['ayahs'] as List;
+          final translated =
+              edition.isEmpty ? null : editions[1]['ayahs'] as List;
+          currentAyahs.value = List.generate(arabicAyahs.length, (i) {
+            final a = arabicAyahs[i];
+            final n = a['numberInSurah'] as int;
+            return Ayah(
+              surah: surahNumber,
+              numberInSurah: n,
+              globalNumber: a['number'] as int,
+              juz: a['juz'] as int,
+              // L'édition uthmani inclut la basmala dans le verset 1 de chaque
+              // sourate (sauf Al-Fatiha, où elle est le verset 1) : on l'affiche
+              // à part, en en-tête, pour ne pas la dupliquer.
+              arabic: QuranText.stripLeadingBasmala(
+                  a['text'] as String, surahNumber, n),
+              translation:
+                  translated == null ? '' : translated[i]['text'] as String,
+            );
+          });
+          loadedSurahNumber.value = surahNumber;
+          _loadedEdition = edition;
+          // Mise en cache automatique pour la lecture hors-ligne.
+          await cache.writeAsString(
+              jsonEncode(currentAyahs.map((a) => a.toJson()).toList()));
+        }
+      } on DioException {
+        ayahsError.value =
+            'Impossible de charger les versets. Vérifiez votre connexion.'.tr;
+      } catch (_) {
+        ayahsError.value = 'Erreur inattendue lors du chargement.'.tr;
       }
-    } on DioException {
-      ayahsError.value =
-          'Impossible de charger les versets. Vérifiez votre connexion.'.tr;
-    } catch (_) {
-      ayahsError.value = 'Erreur inattendue lors du chargement.'.tr;
     } finally {
+      // Le retour anticipé du cache doit aussi lever le chargement, sinon
+      // l'écran de sourate reste bloqué sur l'indicateur.
       isLoadingAyahs.value = false;
     }
   }

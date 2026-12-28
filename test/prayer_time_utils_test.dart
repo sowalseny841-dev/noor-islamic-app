@@ -84,7 +84,7 @@ void main() {
     final tomorrow = PrayerTimeUtils.computeDay(
         latitude: paris.lat,
         longitude: paris.lng,
-        date: date.add(const Duration(days: 1)));
+        date: DateTime(date.year, date.month, date.day + 1));
 
     test('après Isha, la prochaine prière est le Fajr du lendemain', () {
       final now =

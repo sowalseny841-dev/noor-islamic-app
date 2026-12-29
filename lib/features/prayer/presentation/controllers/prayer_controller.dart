@@ -109,7 +109,9 @@ class PrayerController extends GetxController {
     _tomorrow = PrayerTimeUtils.computeDay(
       latitude: _storage.latitude,
       longitude: _storage.longitude,
-      date: now.add(const Duration(days: 1)),
+      // Jour calendaire, pas Duration(days: 1) : un jour de 25 h (fin de
+      // l'heure d'été) ferait retomber « demain » sur aujourd'hui.
+      date: DateTime(now.year, now.month, now.day + 1),
       settings: settings,
     );
     _updateCurrentPrayer();
@@ -158,7 +160,7 @@ class PrayerController extends GetxController {
         final day = PrayerTimeUtils.computeDay(
           latitude: _storage.latitude,
           longitude: _storage.longitude,
-          date: now.add(Duration(days: d)),
+          date: DateTime(now.year, now.month, now.day + d),
           settings: settings,
         );
         for (final p in DailyPrayer.values.where((p) => p.isObligatory)) {

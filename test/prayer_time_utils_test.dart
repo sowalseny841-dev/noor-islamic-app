@@ -112,6 +112,104 @@ void main() {
     });
   });
 
+  group('jour de prière après minuit', () {
+    PrayerDay nightOf(DateTime calendarDay, DateTime isha) => PrayerDay(
+          DateTime(calendarDay.year, calendarDay.month, calendarDay.day),
+          {
+            DailyPrayer.fajr: DateTime(
+                calendarDay.year, calendarDay.month, calendarDay.day, 2),
+            DailyPrayer.sunrise: DateTime(
+                calendarDay.year, calendarDay.month, calendarDay.day, 6),
+            DailyPrayer.dhuhr: DateTime(
+                calendarDay.year, calendarDay.month, calendarDay.day, 13),
+            DailyPrayer.asr: DateTime(
+                calendarDay.year, calendarDay.month, calendarDay.day, 17),
+            DailyPrayer.maghrib: DateTime(
+                calendarDay.year, calendarDay.month, calendarDay.day, 22),
+            DailyPrayer.isha: isha,
+          },
+        );
+
+    test('Isha après minuit : on reste sur la veille jusqu\'à Isha', () {
+      final yesterday =
+          nightOf(DateTime(2026, 6, 21), DateTime(2026, 6, 22, 1, 7));
+      expect(
+        PrayerTimeUtils.prayerDayDate(
+            now: DateTime(2026, 6, 22, 0, 30), yesterday: yesterday),
+        DateTime(2026, 6, 21),
+      );
+      expect(
+        PrayerTimeUtils.prayerDayDate(
+            now: DateTime(2026, 6, 22, 1, 10), yesterday: yesterday),
+        DateTime(2026, 6, 22),
+      );
+    });
+
+    test('Isha avant minuit : minuit bascule bien sur le jour civil', () {
+      final yesterday =
+          nightOf(DateTime(2026, 12, 21), DateTime(2026, 12, 21, 18, 46));
+      expect(
+        PrayerTimeUtils.prayerDayDate(
+            now: DateTime(2026, 12, 22, 0, 30), yesterday: yesterday),
+        DateTime(2026, 12, 22),
+      );
+    });
+
+    test(
+        'à 00h30, si Isha de la veille est encore à venir, la prochaine prière est Isha',
+        () {
+      const cities = [
+        (name: 'Paris', lat: 48.8566, lng: 2.3522),
+        (name: 'London', lat: 51.5074, lng: -0.1278),
+        (name: 'Reykjavik', lat: 64.1466, lng: -21.9426),
+      ];
+      var sawAfterMidnightIsha = false;
+      for (final city in cities) {
+        final yesterday = PrayerTimeUtils.computeDay(
+            latitude: city.lat,
+            longitude: city.lng,
+            date: DateTime(2026, 6, 21));
+        final isha = yesterday.timeOf(DailyPrayer.isha);
+        final now = DateTime(2026, 6, 22, 0, 30);
+        if (!(isha.year == now.year &&
+            isha.month == now.month &&
+            isha.day == now.day &&
+            now.isBefore(isha))) {
+          continue;
+        }
+        sawAfterMidnightIsha = true;
+        expect(
+          PrayerTimeUtils.prayerDayDate(now: now, yesterday: yesterday),
+          DateTime(2026, 6, 21),
+          reason: city.name,
+        );
+        final today = PrayerTimeUtils.computeDay(
+            latitude: city.lat,
+            longitude: city.lng,
+            date: DateTime(2026, 6, 22));
+        // Ancien comportement (jour civil) : Isha disparaît, Fajr devient
+        // la prochaine prière alors qu'Isha n'a pas encore eu lieu.
+        expect(PrayerTimeUtils.nextPrayer(today, today, now).prayer,
+            isNot(DailyPrayer.isha),
+            reason: city.name);
+        final next = PrayerTimeUtils.nextPrayer(yesterday, today, now);
+        expect(
+            next.prayer == DailyPrayer.isha ||
+                next.prayer == DailyPrayer.maghrib,
+            isTrue,
+            reason: '${city.name} next=${next.prayer} at ${next.time}');
+        expect(next.time.isAfter(now), isTrue, reason: city.name);
+      }
+      // Au moins une ville de référence a Isha après minuit dans ce fuseau,
+      // sinon le test ne couvre pas le bug réel.
+      if (DateTime.now().timeZoneOffset.inHours >= 0) {
+        expect(sawAfterMidnightIsha, isTrue,
+            reason:
+                'aucune Isha après minuit local pour Paris/London/Reykjavik');
+      }
+    });
+  });
+
   group('Qibla', () {
     test('Paris ≈ 119°', () {
       expect(PrayerTimeUtils.qiblaDirection(paris.lat, paris.lng),

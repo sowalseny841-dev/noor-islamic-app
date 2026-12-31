@@ -67,8 +67,10 @@ class PrayerController extends GetxController {
   void _tick() {
     final now = DateTime.now();
     currentTime.value = _format(now);
-    // Changement de jour : on recalcule les horaires (et on prolonge les adhans).
-    if (_today != null && !_isSameDay(_today!.date, now)) {
+    // Changement de jour de prière : on recalcule les horaires (et on
+    // prolonge les adhans). Minuit ne suffit pas : Isha peut être encore
+    // à venir.
+    if (_today != null && _needsPrayerDayRollover(now)) {
       _computeTimes();
       _scheduleNotificationsIfEnabled();
       return;
@@ -97,20 +99,36 @@ class PrayerController extends GetxController {
     await _scheduleNotificationsIfEnabled();
   }
 
+  PrayerDay _dayOn(DateTime date, PrayerSettings settings) =>
+      PrayerTimeUtils.computeDay(
+        latitude: _storage.latitude,
+        longitude: _storage.longitude,
+        date: date,
+        settings: settings,
+      );
+
+  DateTime _activePrayerDate(DateTime now, PrayerSettings settings) {
+    final yesterday = _dayOn(
+      DateTime(now.year, now.month, now.day - 1),
+      settings,
+    );
+    return PrayerTimeUtils.prayerDayDate(now: now, yesterday: yesterday);
+  }
+
+  bool _needsPrayerDayRollover(DateTime now) {
+    if (_today == null) return true;
+    final active = _activePrayerDate(now, _storage.prayerSettings);
+    return !_isSameDay(_today!.date, active);
+  }
+
   void _computeTimes() {
     final now = DateTime.now();
     final settings = _storage.prayerSettings;
-    _today = PrayerTimeUtils.computeDay(
-      latitude: _storage.latitude,
-      longitude: _storage.longitude,
-      date: now,
-      settings: settings,
-    );
-    _tomorrow = PrayerTimeUtils.computeDay(
-      latitude: _storage.latitude,
-      longitude: _storage.longitude,
-      date: now.add(const Duration(days: 1)),
-      settings: settings,
+    final prayerDate = _activePrayerDate(now, settings);
+    _today = _dayOn(prayerDate, settings);
+    _tomorrow = _dayOn(
+      DateTime(prayerDate.year, prayerDate.month, prayerDate.day + 1),
+      settings,
     );
     _updateCurrentPrayer();
   }
@@ -154,12 +172,13 @@ class PrayerController extends GetxController {
 
       final now = DateTime.now();
       final settings = _storage.prayerSettings;
+      // Partir du jour de prière actif, pas seulement de la date civile :
+      // après minuit, l'Isha de la veille peut encore être à venir.
+      final start = _activePrayerDate(now, settings);
       for (int d = 0; d < notificationDays; d++) {
-        final day = PrayerTimeUtils.computeDay(
-          latitude: _storage.latitude,
-          longitude: _storage.longitude,
-          date: now.add(Duration(days: d)),
-          settings: settings,
+        final day = _dayOn(
+          DateTime(start.year, start.month, start.day + d),
+          settings,
         );
         for (final p in DailyPrayer.values.where((p) => p.isObligatory)) {
           final time = day.timeOf(p);

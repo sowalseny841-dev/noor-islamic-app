@@ -208,6 +208,26 @@ class PrayerTimeUtils {
     });
   }
 
+  /// Jour de prière encore actif à [now].
+  ///
+  /// En été, Isha (et parfois Maghrib) tombe après minuit. Jusqu'à cette Isha,
+  /// on est encore dans la nuit de la veille : basculer à minuit ferait
+  /// disparaître Isha de l'horaire et annulerait l'adhan déjà programmé.
+  static DateTime prayerDayDate({
+    required DateTime now,
+    required PrayerDay yesterday,
+  }) {
+    final isha = yesterday.timeOf(DailyPrayer.isha);
+    if (now.isBefore(isha) &&
+        isha.year == now.year &&
+        isha.month == now.month &&
+        isha.day == now.day) {
+      return DateTime(
+          yesterday.date.year, yesterday.date.month, yesterday.date.day);
+    }
+    return DateTime(now.year, now.month, now.day);
+  }
+
   /// Prière en cours (null avant le Fajr ou entre le lever du soleil et Dhuhr).
   static DailyPrayer? currentPrayer(PrayerDay day, DateTime now) {
     DailyPrayer? current;

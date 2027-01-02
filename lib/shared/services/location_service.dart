@@ -18,8 +18,10 @@ class LocationService extends GetxService {
       if (permission == LocationPermission.deniedForever) return null;
 
       final position = await Geolocator.getCurrentPosition(
+        // Position approximative (quelques centaines de mètres) : elle suffit
+        // pour les horaires de prière et la Qibla, et protège la vie privée.
         locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
+          accuracy: LocationAccuracy.low,
           timeLimit: Duration(seconds: 10),
         ),
       );

@@ -128,13 +128,13 @@
   <div class="logo">نور</div>
   <h1>Noor — Politique de Confidentialité</h1>
   <p>Application islamique pour Android et iOS</p>
-  <div class="badge">Dernière mise à jour : décembre 2026</div>
+  <div class="badge">Dernière mise à jour : janvier 2027</div>
 </header>
 
 <main>
   <div class="update-date">
     📅 <strong>Date d'entrée en vigueur :</strong> 19 avril 2026 &nbsp;|&nbsp;
-    <strong>Version de l'application :</strong> 1.0.0
+    <strong>Version de l'application :</strong> 2.2.2
   </div>
 
   <p>
@@ -161,8 +161,9 @@
   <ul>
     <li>Traitée <strong>localement sur votre appareil</strong></li>
     <li>Stockée en local uniquement (latitude, longitude, nom de ville)</li>
-    <li>Jamais transmise à nos serveurs</li>
-    <li>Jamais partagée avec des tiers</li>
+    <li>Approximative : Noor ne demande pas la position précise</li>
+    <li>Jamais transmise à nos serveurs (Noor n'a pas de serveur)</li>
+    <li>Transmise uniquement au service de géocodage du système (Google / Apple) pour trouver le nom de votre ville</li>
   </ul>
 
   <h3>1.2 Données stockées localement</h3>
@@ -173,7 +174,7 @@
       <th>Stockage</th>
     </tr>
     <tr>
-      <td>Position GPS (lat/lng)</td>
+      <td>Position approximative (lat/lng)</td>
       <td>Calcul des horaires de prière</td>
       <td>Local (SharedPreferences)</td>
     </tr>
@@ -265,7 +266,7 @@
 
   <h3>Android</h3>
   <ul>
-    <li><strong>ACCESS_FINE_LOCATION</strong> — Calcul précis des horaires de prière</li>
+    <li><strong>ACCESS_COARSE_LOCATION</strong> — Position approximative pour les horaires de prière et la Qibla</li>
     <li><strong>POST_NOTIFICATIONS</strong> — Rappels Azan et Azkar</li>
     <li><strong>SCHEDULE_EXACT_ALARM</strong> — Alarmes précises pour les prières</li>
     <li><strong>VIBRATE</strong> — Retour haptique dans le Tasbih</li>
@@ -287,7 +288,10 @@
   <p>
     Toutes les données de Noor sont stockées localement sur votre appareil.
     Elles sont protégées par les mécanismes de sécurité natifs d'Android et iOS
-    (chiffrement du stockage, sandbox applicatif).
+    (chiffrement du stockage, sandbox applicatif). Les échanges réseau sont chiffrés
+    (HTTPS) ; les serveurs du Coran voient, comme tout site web, l'adresse IP de votre
+    connexion. Si la sauvegarde Android est activée, vos réglages peuvent être inclus
+    dans la sauvegarde chiffrée de votre propre compte Google.
   </p>
   <p>
     Nous recommandons de maintenir votre appareil à jour avec les dernières

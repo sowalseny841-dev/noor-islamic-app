@@ -90,7 +90,7 @@ shared_preferences: ^2.2.3     # Stockage local
 ## Permissions Requises
 
 ### Android (`AndroidManifest.xml`)
-- `ACCESS_FINE_LOCATION` — Géolocalisation pour les horaires de prière
+- `ACCESS_COARSE_LOCATION` — Position approximative pour les horaires de prière et la Qibla
 - `POST_NOTIFICATIONS` — Notifications Azan
 - `SCHEDULE_EXACT_ALARM` — Notifications précises
 - `VIBRATE` — Retour haptique Tasbih

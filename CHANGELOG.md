@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.2] - 2027-01-02
+
+### Sécurité et confidentialité
+- Position approximative uniquement : Noor ne demande plus la position
+  précise (suffisante pour les horaires de prière et la Qibla).
+- Notifications : les récepteurs de la bibliothèque de notifications ne sont
+  plus accessibles aux autres applications (une appli malveillante pouvait
+  afficher une fausse notification au nom de Noor) ; le service d'écoute des
+  notifications n'accepte que le système.
+- Retrait d'un service « appel téléphonique » et d'une permission inutilisés.
+- Release : la version saisie est validée (X.Y.Z), une release sans clé de
+  production est refusée, droits du jeton GitHub réduits au minimum et
+  actions tierces épinglées sur un commit précis.
+- Politique de confidentialité mise à jour (position approximative, adresse
+  IP vue par les serveurs du Coran, sauvegarde Android).
+
 ## [2.2.1] - 2026-12-19
 
 ### Corrigé
